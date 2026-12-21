@@ -53,7 +53,7 @@ export const projects = [
   },
   {
     title: 'Reinforcement learning',
-    context: 'AI3000 coursework, Prof. Easwer Subramanian',
+    context: 'AI3000 coursework, Prof. Easwar Subramanian',
     link: '/projects/reinforcement-learning/',
     points: [
       'Built DQN agents for MountainCar-v0 and Pong-v0 with experience replay and image preprocessing for pixel states.',

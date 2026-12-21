@@ -3,12 +3,11 @@ title: Reinforcement learning agents
 summary: DQN and policy-gradient agents for four Gym environments, including Pong from raw pixels, with experiments on what keeps training stable.
 group: course
 course: AI3000 Reinforcement Learning
-people: Prof. Easwer Subramanian
+people: Prof. Easwar Subramanian
 period: Jul–Nov 2025
 tools: [Python, OpenAI Gym]
 order: 4
 todo:
-  - Check the spelling of the instructor's name (Easwer or Easwar?).
   - Add `repo:` if the code is on GitHub.
 ---
 

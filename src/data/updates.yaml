@@ -14,8 +14,12 @@
   text: Tested my NIFTY options volatility engine on 2024–2026 data it had never seen.
   link: /projects/nifty-volatility-engine/
 
-- date: 2026-11
-  text: Semester GPA of 9.8 out of 10 in my seventh semester (Jul–Nov 2026).
+- date: 2026-12
+  text: Semester GPA of 9.8 out of 10 in my seventh semester.
+  kind: award
+
+- date: 2026-05
+  text: Semester GPA of 9.32 out of 10 in my sixth semester.
   kind: award
 
 - date: 2026
