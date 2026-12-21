@@ -97,13 +97,31 @@ const games = defineCollection({
   }),
 });
 
+// A date written as 2026, 2026-07 or 2026-07-15. Shown as "2026", "Jul 2026" or "Jul 2026".
+const when = z
+  .union([z.date(), z.string(), z.number()])
+  .transform((v, ctx) => {
+    if (v instanceof Date) return { date: v, precision: 'day' as const };
+    const text = String(v).trim();
+    const m = text.match(/^(\d{4})(?:-(\d{1,2}))?(?:-(\d{1,2}))?$/);
+    if (!m) {
+      ctx.addIssue({ code: 'custom', message: `"${text}" is not a date: write 2026, 2026-07 or 2026-07-15` });
+      return z.NEVER;
+    }
+    const [, y, mo, d] = m;
+    return {
+      date: new Date(Date.UTC(+y, mo ? +mo - 1 : 0, d ? +d : 1)),
+      precision: d ? ('day' as const) : mo ? ('month' as const) : ('year' as const),
+    };
+  });
+
 const updates = defineCollection({
   loader: file('./src/data/updates.yaml', {
     parser: (text) =>
       ((parseYaml(text) ?? []) as Record<string, unknown>[]).map((entry, i) => ({ id: `u${i}`, ...entry })),
   }),
   schema: z.object({
-    date: z.coerce.date(),
+    date: when,
     text: z.string(),
     link: z.string().optional(),
     kind: z.enum(['news', 'award']).default('news'),
@@ -131,6 +149,8 @@ const courses = defineCollection({
     grade: z.coerce.string().optional(),
     note: z.string().optional(),
     link: z.string().optional(),
+    // Listed under "Highlights" at the top of /courses.
+    highlight: z.boolean().default(false),
     sample: z.boolean().default(false),
   }),
 });

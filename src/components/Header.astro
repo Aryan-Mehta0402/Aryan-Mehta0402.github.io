@@ -42,7 +42,7 @@ const isCurrent = (item: { href: string; also?: readonly string[] }) =>
 </script>
 
 <style>
-  .site-head { background: var(--sheet); border-block-end: var(--edge) solid var(--ink); position: relative; z-index: 5; }
+  .site-head { background: var(--sheet); border-block-end: var(--edge) solid var(--line); position: relative; z-index: 5; }
   .bar {
     inline-size: min(100% - 2 * var(--side), var(--wide)); margin-inline: auto;
     display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .75rem 2rem;
@@ -52,25 +52,25 @@ const isCurrent = (item: { href: string; also?: readonly string[] }) =>
     font-weight: 900; font-stretch: 125%; font-size: clamp(1.15rem, 1rem + .6vw, 1.45rem);
     letter-spacing: -.02em; text-decoration: none; line-height: 1;
   }
-  .wordmark:hover { background: none; }
+  .wordmark:hover { background: none; color: inherit; }
 
   nav ul { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: .6rem; }
   nav a {
     display: inline-flex; align-items: center; min-block-size: 42px; padding: .3em .95em;
     font-weight: 650; font-stretch: 105%; font-size: var(--step--1); text-decoration: none;
-    background: var(--sheet); border: 2.5px solid var(--ink); border-radius: var(--round-s);
-    box-shadow: 3px 3px 0 var(--ink);
+    background: var(--sheet); border: 2.5px solid var(--line); border-radius: var(--round-s);
+    box-shadow: 3px 3px 0 var(--shade);
   }
-  nav a:hover { background: var(--cobalt); }
-  nav a[aria-current='page'] { background: var(--mustard); }
+  nav a:hover { background: var(--third); color: var(--on); }
+  nav a[aria-current='page'] { background: var(--primary); color: var(--on); }
   @media (prefers-reduced-motion: no-preference) {
     nav a { transition: transform 120ms ease-out, box-shadow 120ms ease-out; }
-    nav a:hover { transform: translate(-1px, -1px); box-shadow: 4px 4px 0 var(--ink); }
+    nav a:hover { transform: translate(-1px, -1px); box-shadow: 4px 4px 0 var(--shade); }
   }
 
   .menu-toggle {
     display: none; min-block-size: 42px; padding: .3em .95em; font: inherit; font-weight: 700; font-size: var(--step--1);
-    background: var(--mustard); border: 2.5px solid var(--ink); border-radius: var(--round-s); box-shadow: 3px 3px 0 var(--ink); cursor: pointer;
+    background: var(--primary); color: var(--on); border: 2.5px solid var(--line); border-radius: var(--round-s); box-shadow: 3px 3px 0 var(--shade); cursor: pointer;
   }
 
   @media (max-width: 760px) {

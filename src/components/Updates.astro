@@ -1,29 +1,27 @@
 ---
-// Dated news from src/data/updates.yaml, newest first.
+// Dated entries from src/data/updates.yaml, newest first, each with a coloured date tag.
 import { getCollection } from 'astro:content';
-import { formatDate, isoDate } from '../lib/content';
+import { byWhenDesc, formatWhen, isoWhen } from '../lib/content';
 
 interface Props {
   limit?: number;
   kind?: 'news' | 'award';
 }
 const { limit, kind } = Astro.props;
-const all = (await getCollection('updates', (u) => !kind || u.data.kind === kind)).sort(
-  (a, b) => b.data.date.getTime() - a.data.date.getTime(),
-);
+const all = (await getCollection('updates', (u) => !kind || u.data.kind === kind)).sort(byWhenDesc);
 const items = limit ? all.slice(0, limit) : all;
-const month = new Intl.DateTimeFormat('en-GB', { month: 'short', year: 'numeric', timeZone: 'UTC' });
+const fills = ['primary', 'second', 'third'];
 ---
 
 {
   items.length > 0 && (
-    <ol class="updates">
-      {items.map((u) => (
+    <ol class="updates block">
+      {items.map((u, i) => (
         <li>
-          <time datetime={isoDate(u.data.date)} title={formatDate(u.data.date)}>
-            {month.format(u.data.date)}
+          <time class={`when ${fills[i % fills.length]}`} datetime={isoWhen(u.data.date)}>
+            {formatWhen(u.data.date)}
           </time>
-          <span>{u.data.link ? <a href={u.data.link}>{u.data.text}</a> : u.data.text}</span>
+          <p>{u.data.link ? <a href={u.data.link}>{u.data.text}</a> : u.data.text}</p>
         </li>
       ))}
     </ol>
@@ -31,8 +29,15 @@ const month = new Intl.DateTimeFormat('en-GB', { month: 'short', year: 'numeric'
 }
 
 <style>
-  .updates { list-style: none; margin: 0; padding: 0; display: grid; gap: .75rem; }
-  .updates li { display: grid; grid-template-columns: 5.5rem minmax(0, 1fr); gap: 1rem; align-items: baseline; }
-  .updates time { font-size: var(--step--1); color: var(--muted); font-variant-numeric: tabular-nums; white-space: nowrap; }
-  @media (max-width: 420px) { .updates li { grid-template-columns: minmax(0, 1fr); gap: .1rem; } }
+  .updates { list-style: none; margin: 0; padding: .4rem clamp(1rem, 3vw, 1.75rem); }
+  .updates li { display: grid; grid-template-columns: 6.5rem minmax(0, 1fr); gap: 1.1rem; align-items: baseline; padding-block: 1rem; }
+  .updates li + li { border-block-start: 2px solid var(--line); }
+  .when {
+    justify-self: start; white-space: nowrap; font-weight: 750; font-size: var(--step--1); font-variant-numeric: tabular-nums;
+    padding: .15em .55em; border: 2px solid var(--line); border-radius: 8px; color: var(--on);
+  }
+  .when.primary { background: var(--primary); }
+  .when.second { background: var(--second); }
+  .when.third { background: var(--third); }
+  @media (width <= 520px) { .updates li { grid-template-columns: minmax(0, 1fr); gap: .45rem; } }
 </style>

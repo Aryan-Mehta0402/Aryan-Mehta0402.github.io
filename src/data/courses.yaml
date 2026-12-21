@@ -1,31 +1,396 @@
-# Courses for /courses, grouped by semester (newest first), then online courses.
-# Only `name` is required. Grades show only if showGrades is true in src/site.config.ts.
+# Courses for /courses, from the Student Portal course list (printed 02 Dec 2026).
+# Grouped by semester on the page (newest first), then online courses. Only `name` is required.
+# Grades are deliberately NOT stored here: this repository is public.
 #
 # - code: AI1001            # optional
 #   name: Course name
 #   semester: 1             # leave out for online / self-study courses
-#   term: Monsoon 2025      # optional label next to the semester
-#   area: Machine learning  # optional; used for the filter buttons
-#   credits: 3              # optional
-#   grade: A                # optional
+#   term: Jul–Nov 2023      # optional label next to the semester
+#   area: AI and ML         # used for the filter buttons
+#   highlight: true         # listed under "Highlights" at the top (the resume's relevant courses)
 #   note: One line on what it covered or what you built.   # optional
-#   link: https://...       # optional: course page, notes or your assignment repo
-#   where: Coursera         # only for courses not at your university
+#   link: /projects/...     # optional: a project page, course page or notes
+#   where: Coursera         # only for courses outside IIT Hyderabad
 
-# The three entries below only show the layout in `npm run dev`. Delete them when you add real courses.
-- code: XX1010
-  name: Example course in mathematics
+- code: AI1001
+  name: Introduction to Modern AI
   semester: 1
-  term: Example term
+  term: Jul–Nov 2023
+  area: AI and ML
+
+- code: CS1010
+  name: Discrete Mathematics
+  semester: 1
+  term: Jul–Nov 2023
+  area: Computer science
+  highlight: true
+
+- code: CY1010
+  name: Environmental Chemistry
+  semester: 1
+  term: Jul–Nov 2023
+  area: Engineering and science
+
+- code: EP1108
+  name: Modern Physics
+  semester: 1
+  term: Jul–Nov 2023
+  area: Engineering and science
+
+- code: ID1063
+  name: Introduction to Programming
+  semester: 1
+  term: Jul–Nov 2023
+  area: Computer science
+
+- code: LA1760
+  name: Communication Skills
+  semester: 1
+  term: Jul–Nov 2023
+  area: Humanities
+
+- code: MA1110
+  name: Calculus-I
+  semester: 1
+  term: Jul–Nov 2023
   area: Mathematics
-  sample: true
-- code: XX2020
-  name: Example course in machine learning
+
+- code: MA1220
+  name: Calculus-II
+  semester: 1
+  term: Jul–Nov 2023
+  area: Mathematics
+
+- code: AI1100
+  name: Artificial Intelligence
   semester: 2
-  area: Machine learning
-  note: A line on what the course covered or what you built for it.
-  sample: true
-- name: Example online course
-  where: Example provider
-  area: Machine learning
-  sample: true
+  term: Jan–Jun 2024
+  area: AI and ML
+
+- code: AI1104
+  name: Programming for AI
+  semester: 2
+  term: Jan–Jun 2024
+  area: Computer science
+
+- code: AI1110
+  name: Probability and Random Variables
+  semester: 2
+  term: Jan–Jun 2024
+  area: Mathematics
+  highlight: true
+
+- code: BM1030
+  name: Bioengineering
+  semester: 2
+  term: Jan–Jun 2024
+  area: Engineering and science
+
+- code: EE1203
+  name: Vector Calculus
+  semester: 2
+  term: Jan–Jun 2024
+  area: Mathematics
+
+- code: ID1054
+  name: Digital Fabrication
+  semester: 2
+  term: Jan–Jun 2024
+  area: Engineering and science
+
+- code: ID4006
+  name: Ethics and Values
+  semester: 2
+  term: Jan–Jun 2024
+  area: Humanities
+
+- code: LA1460
+  name: Science, Technology, and Society
+  semester: 2
+  term: Jan–Jun 2024
+  area: Humanities
+
+- code: LA4013
+  name: Introduction to Anthropology
+  semester: 2
+  term: Jan–Jun 2024
+  area: Humanities
+
+- code: MA1150
+  name: Differential Equations
+  semester: 2
+  term: Jan–Jun 2024
+  area: Mathematics
+
+- code: MA1230
+  name: Series of Functions
+  semester: 2
+  term: Jan–Jun 2024
+  area: Mathematics
+
+- code: CS2323
+  name: Computer Architecture
+  semester: 3
+  term: Jul–Nov 2024
+  area: Computer science
+  highlight: true
+
+- code: CS3510
+  name: Operating Systems I
+  semester: 3
+  term: Jul–Nov 2024
+  area: Computer science
+
+- code: CS3550
+  name: Database Management
+  semester: 3
+  term: Jul–Nov 2024
+  area: Computer science
+  highlight: true
+
+- code: EE1202
+  name: Digital Circuits
+  semester: 3
+  term: Jul–Nov 2024
+  area: Engineering and science
+
+- code: EE2100
+  name: Matrix Theory
+  semester: 3
+  term: Jul–Nov 2024
+  area: Mathematics
+  highlight: true
+
+- code: EE3900
+  name: Linear Systems and Signal processing
+  semester: 3
+  term: Jul–Nov 2024
+  area: Engineering and science
+
+- code: ID2230
+  name: Data Structures & Applications
+  semester: 3
+  term: Jul–Nov 2024
+  area: Computer science
+  highlight: true
+
+- code: LA1950
+  name: Himalaya
+  semester: 3
+  term: Jul–Nov 2024
+  area: Humanities
+
+- code: MA2150
+  name: Introduction to Metric Spaces
+  semester: 3
+  term: Jul–Nov 2024
+  area: Mathematics
+
+- code: AI2000
+  name: Foundations of Machine Learning
+  semester: 4
+  term: Jan–Jun 2025
+  area: AI and ML
+  highlight: true
+  note: Built KNN, linear models, EM for Gaussian mixtures and neural networks from scratch.
+  link: /projects/ml-from-scratch/
+
+- code: AI2101
+  name: Convex Optimization
+  semester: 4
+  term: Jan–Jun 2025
+  area: Mathematics
+  highlight: true
+
+- code: AI5011
+  name: Probabilistic Graphical Models
+  semester: 4
+  term: Jan–Jun 2025
+  area: Mathematics
+  highlight: true
+
+- code: CS2443
+  name: Algorithms
+  semester: 4
+  term: Jan–Jun 2025
+  area: Computer science
+  highlight: true
+
+- code: CS3320
+  name: Compilers-I
+  semester: 4
+  term: Jan–Jun 2025
+  area: Computer science
+
+- code: CS3563
+  name: Introduction to DBMS II
+  semester: 4
+  term: Jan–Jun 2025
+  area: Computer science
+  highlight: true
+
+- code: EM3020
+  name: Introduction to Entrepreneurship
+  semester: 4
+  term: Jan–Jun 2025
+  area: Humanities
+
+- code: LA2010
+  name: Biodiversity Conservation in Wildlife
+  semester: 4
+  term: Jan–Jun 2025
+  area: Humanities
+
+- code: MA4240
+  name: Applied Statistics
+  semester: 4
+  term: Jan–Jun 2025
+  area: Mathematics
+  highlight: true
+
+- code: AI2100
+  name: Deep Learning
+  semester: 5
+  term: Jul–Nov 2025
+  area: AI and ML
+  highlight: true
+
+- code: AI2200
+  name: Concentration Inequalities
+  semester: 5
+  term: Jul–Nov 2025
+  area: Mathematics
+  highlight: true
+
+- code: AI3000
+  name: Reinforcement Learning
+  semester: 5
+  term: Jul–Nov 2025
+  area: AI and ML
+  highlight: true
+  note: Built DQN agents for MountainCar and Pong, and policy-gradient agents for CartPole and LunarLander.
+
+- code: AI4000
+  name: Robotics
+  semester: 5
+  term: Jul–Nov 2025
+  area: AI and ML
+  highlight: true
+
+- code: CS5913
+  name: Security in Intelligent Systems
+  semester: 5
+  term: Jul–Nov 2025
+  area: AI and ML
+
+- code: LA5010
+  name: Macroeconomics
+  semester: 5
+  term: Jul–Nov 2025
+  area: Humanities
+
+- code: MA3060
+  name: Numerical Analysis
+  semester: 5
+  term: Jul–Nov 2025
+  area: Mathematics
+
+- code: MA6150
+  name: Mathematics Behind Machine Learning
+  semester: 5
+  term: Jul–Nov 2025
+  area: Mathematics
+  highlight: true
+
+- code: AI2113
+  name: Optimization-II
+  semester: 6
+  term: Jan–Jun 2026
+  area: Mathematics
+  highlight: true
+
+- code: AI3015
+  name: Mini Project
+  semester: 6
+  term: Jan–Jun 2026
+  area: AI and ML
+
+- code: AI3603
+  name: Computer Vision
+  semester: 6
+  term: Jan–Jun 2026
+  area: AI and ML
+  highlight: true
+  note: Course project on edge-efficient deepfake detection.
+  link: /projects/edge-deepfake-detection/
+
+- code: AI3703
+  name: Natural Language Processing
+  semester: 6
+  term: Jan–Jun 2026
+  area: AI and ML
+  highlight: true
+  note: Course project on classifying LLM reasoning and its safety.
+  link: /projects/reasoning-trajectories/
+
+- code: CS6420
+  name: Topics in Deep Learning
+  semester: 6
+  term: Jan–Jun 2026
+  area: AI and ML
+  highlight: true
+
+- code: EE2101
+  name: Control Systems
+  semester: 6
+  term: Jan–Jun 2026
+  area: Engineering and science
+  highlight: true
+
+- code: EE5903
+  name: Information Theory, Coding and Inference
+  semester: 6
+  term: Jan–Jun 2026
+  area: Mathematics
+  highlight: true
+
+- code: LA2030
+  name: Sustainability
+  semester: 6
+  term: Jan–Jun 2026
+  area: Humanities
+
+- code: AI3403
+  name: Multi-Agent Systems
+  semester: 7
+  term: Jul–Nov 2026
+  area: AI and ML
+  highlight: true
+  note: Course project on the Eclipse election simulator.
+  link: /projects/eclipse-election-simulator/
+
+- code: AI4403
+  name: AI in Finance
+  semester: 7
+  term: Jul–Nov 2026
+  area: AI and ML
+  highlight: true
+
+- code: AI5040
+  name: Game Theory and Mechanism Design
+  semester: 7
+  term: Jul–Nov 2026
+  area: Mathematics
+  highlight: true
+
+- code: CH2110
+  name: Biological Engineering
+  semester: 7
+  term: Jul–Nov 2026
+  area: Engineering and science
+
+- code: EE2200
+  name: Electrical Machines
+  semester: 7
+  term: Jul–Nov 2026
+  area: Engineering and science

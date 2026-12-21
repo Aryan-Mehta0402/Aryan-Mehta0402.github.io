@@ -6,11 +6,9 @@ export const site = {
   // One line, used in <title>, link previews and the footer.
   description:
     'Aryan Mehta studies Artificial Intelligence at IIT Hyderabad. Projects, courses, a blog, and a corner for puzzles, bridge and daily games.',
-  // TODO: add the address you want recruiters to use.
-  email: '',
+  email: 'ai23btech11014@iith.ac.in',
   github: 'https://github.com/Aryan-Mehta0402',
-  // TODO: e.g. 'https://www.linkedin.com/in/your-handle'
-  linkedin: '',
+  linkedin: 'https://www.linkedin.com/in/aryan-mehta-08651b286/',
   // Put your CV at public/cv.pdf. The CV page and the menu link pick it up.
   cvPath: '/cv.pdf',
   // TODO: e.g. 'January 2027'. Shown next to the CV link.

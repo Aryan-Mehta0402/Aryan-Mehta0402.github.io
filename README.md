@@ -68,7 +68,7 @@ Maths works everywhere with `$...$` and `$$...$$` (KaTeX).
 | `log-bridge-hand` | "Log this hand: ..." (a description, PBN or BBO record) |
 | `log-game` | Paste a Connections or Wordle share result |
 | `new-post` | Start or edit a post |
-| `add-update` | News, achievements, or a new "Right now" line |
+| `add-update` | News and achievements (a day, month or year is enough) |
 | `add-courses` | Turn a transcript or course list into the Courses page |
 
 | `frontend-design`, `theme-factory` | From [anthropics/skills](https://github.com/anthropics/skills/tree/main/skills) (Apache 2.0), unmodified. Design direction and colour themes. |

@@ -2,76 +2,122 @@
 import Base from '../layouts/Base.astro';
 import Updates from '../components/Updates.astro';
 import DevNote from '../components/DevNote.astro';
-import { getCollection } from 'astro:content';
-import { site, now } from '../site.config';
+import { site } from '../site.config';
+import { education, research, skills } from '../data/cv';
 
-const awards = await getCollection('updates', (u) => u.data.kind === 'award');
+const degree = education[0];
 ---
 
-<Base title="About" description={`About ${site.name}: background, updates and how to get in touch.`}>
+<Base title="About" description={`About ${site.name}: research, education, achievements and how to get in touch.`}>
   <div class="page">
     <h1 class="page-title">About</h1>
     <p class="page-lede">
-      I’m an undergraduate in the Department of Artificial Intelligence at IIT Hyderabad, working on quantitative research
-      and machine learning.
+      I’m a final-year B.Tech student in Artificial Intelligence at IIT Hyderabad, graduating in 2027. I do research on
+      soccer commentary generation with mentors at IIT Hyderabad and Microsoft, and I’ve played bridge for India at three
+      World Youth Bridge Championships.
     </p>
     <DevNote
       items={[
-        'Add two or three sentences in your own words: your year, what you want to work on, what you are good at.',
-        'Add awards, ranks and competitions to src/data/updates.yaml with kind: award. They show up under Achievements.',
-        'Optional: add a photo at public/images/me.jpg and an <img> here.',
+        'Add a sentence on what you want to do after graduating, in your own words.',
+        'When the soccer commentary survey is public, add its link to src/data/cv.ts and an entry to src/data/updates.yaml.',
       ]}
     />
 
-    <div class="page-body grid">
-      <section>
-        <h2>Right now</h2>
-        <p>{now.text}</p>
-        <p class="muted small">Updated {now.updated}</p>
-      </section>
+    <div class="page-body layout">
+      <div class="main">
+        <section aria-labelledby="research">
+          <h2 id="research">Research</h2>
+          {
+            research.map((r) => (
+              <article class="item">
+                <h3>{r.title}</h3>
+                <p class="with">{r.with}</p>
+                <ul>
+                  {r.points.map((p) => (
+                    <li>{p}</li>
+                  ))}
+                </ul>
+              </article>
+            ))
+          }
+        </section>
 
-      <section>
-        <h2>Updates</h2>
-        <Updates />
-      </section>
+        <section aria-labelledby="education">
+          <h2 id="education">Education</h2>
+          <p class="item">
+            <strong>{degree.degree}</strong>, {degree.school}, {degree.years}. {degree.score}.
+          </p>
+          <p class="more">
+            The <a href="/courses/">courses</a> I’ve taken, and the full record on my <a href="/cv/">CV</a>.
+          </p>
+        </section>
 
-      {
-        awards.length > 0 && (
-          <section>
-            <h2>Achievements</h2>
-            <Updates kind="award" />
-          </section>
-        )
-      }
+        <section aria-labelledby="skills">
+          <h2 id="skills">Skills</h2>
+          <dl class="skills">
+            {
+              skills.map((s) => (
+                <div>
+                  <dt>{s.group}</dt>
+                  <dd>{s.items.join(', ')}</dd>
+                </div>
+              ))
+            }
+          </dl>
+        </section>
 
-      <section>
-        <h2>Away from the desk</h2>
-        <p>
-          I play contract bridge and keep a <a href="/bridge/">diary of hands</a>. I collect <a href="/puzzles/">puzzles</a>,
-          mostly probability and logic, and play daily word games like Connections, <a href="/games/">logged here</a>.
-        </p>
-      </section>
+        <section aria-labelledby="away">
+          <h2 id="away">Away from the desk</h2>
+          <p>
+            Bridge is the big one: I keep a <a href="/bridge/">diary of hands</a> worth remembering.
+            I also collect <a href="/puzzles/">puzzles</a>, mostly probability and logic,
+            and play daily word games like Connections, which I <a href="/games/">log here</a>.
+          </p>
+        </section>
+      </div>
 
-      <section id="contact">
-        <h2>Get in touch</h2>
-        <p>
-          {site.email ? 'Email is the quickest way to reach me.' : 'GitHub is the best place to find me for now.'}
-        </p>
-        <p class="actions">
-          {site.email && <a class="btn" href={`mailto:${site.email}`}>Email me</a>}
-          <a class:list={['btn', { quiet: !!site.email }]} href={site.github}>GitHub</a>
-          {site.linkedin && <a class="btn quiet" href={site.linkedin}>LinkedIn</a>}
-          <a class="btn quiet" href="/cv/">CV</a>
-        </p>
-      </section>
+      <aside class="side" aria-labelledby="achievements">
+        <h2 id="achievements">Achievements</h2>
+        <Updates kind="award" />
+      </aside>
     </div>
+
+    <section class="wide" aria-labelledby="updates">
+      <h2 id="updates">Updates</h2>
+      <Updates kind="news" />
+    </section>
+
+    <section class="contact block" id="contact" aria-labelledby="contact-title">
+      <h2 id="contact-title">Get in touch</h2>
+      <p>Email is the quickest way to reach me.</p>
+      <div class="actions">
+        {site.email && <a class="btn primary" href={`mailto:${site.email}`}>Email me</a>}
+        {site.linkedin && <a class="btn second" href={site.linkedin}>LinkedIn</a>}
+        <a class="btn third" href={site.github}>GitHub</a>
+      </div>
+      {site.email && <p class="address">{site.email}</p>}
+    </section>
   </div>
 </Base>
 
 <style>
-  .grid { display: grid; gap: clamp(2.5rem, 5vw, 4rem); max-inline-size: var(--measure); }
-  section { display: grid; gap: .85rem; align-content: start; }
-  h2 { font-size: var(--step-1); font-weight: 560; }
-  .small { font-size: var(--step--1); }
-  .actions { display: flex; flex-wrap: wrap; gap: .75rem; }
+  .layout { display: grid; gap: clamp(2.5rem, 5vw, 4rem); grid-template-columns: minmax(0, 1fr); align-items: start; }
+  @media (width > 980px) { .layout { grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); } }
+  .main { display: grid; gap: clamp(2.5rem, 5vw, 3.5rem); }
+  section, .side { display: grid; gap: 1rem; align-content: start; }
+  h2 { font-size: var(--step-2); font-weight: 900; font-stretch: 120%; }
+  h3 { font-size: var(--step-1); font-weight: 800; }
+  .item { max-inline-size: var(--measure); }
+  .with { color: var(--muted); font-size: var(--step--1); }
+  ul { margin: 0; padding-inline-start: 1.2em; display: grid; gap: .5rem; }
+  li::marker { color: var(--second); }
+  .more { color: var(--muted); }
+  .skills { display: grid; gap: .75rem; margin: 0; }
+  .skills div { display: grid; gap: .15rem; }
+  .skills dt { font-weight: 700; }
+  .skills dd { margin: 0; color: var(--muted); }
+  .wide { margin-block-start: clamp(3rem, 6vw, 4.5rem); max-inline-size: 54rem; }
+  .contact { margin-block-start: clamp(3rem, 6vw, 4.5rem); padding: clamp(1.5rem, 4vw, 2.5rem); max-inline-size: 54rem; }
+  .actions { display: flex; flex-wrap: wrap; gap: 1rem 1.25rem; margin-block-start: .5rem; }
+  .address { color: var(--muted); font-size: var(--step--1); overflow-wrap: anywhere; }
 </style>

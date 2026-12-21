@@ -1,14 +1,50 @@
-# Dated news for the home page and the About page, newest first is not required (the site sorts).
-# kind: news (default) or award. Awards also appear under "Achievements" on the About page.
+# Dated news for the home page (latest five) and the About page (all of them).
+# date: a year (2026), a month (2026-07) or a day (2026-07-15).
+# kind: news (default) or award. Awards also appear under "Achievements" on the About page and the CV page.
 #
-# - date: 2027-01-15
-#   text: Started a quant research internship at ...
+# - date: 2027-01
+#   text: Started an internship at ...
 #   link: /projects/...        # optional, internal or external
 #   kind: news
+
+- date: 2026-12-21
+  text: Started this site, with projects, courses, puzzles, bridge hands and a games log.
 
 - date: 2026-12-21
   text: Tested my NIFTY options volatility engine on 2024–2026 data it had never seen.
   link: /projects/nifty-volatility-engine/
 
-- date: 2026-12-21
-  text: Started this site, with projects, puzzles, bridge hands and a games log.
+- date: 2026
+  text: Captained India at the World Youth Bridge Championships (under-21) in China.
+  kind: award
+
+- date: 2026
+  text: National bridge champion, under-21 pairs, for the second time.
+  kind: award
+
+- date: 2025
+  text: Represented India at the World Youth Bridge Championships (under-21) in Italy.
+  kind: award
+
+- date: 2024
+  text: National bridge champion, under-21 pairs.
+  kind: award
+
+- date: 2023-07
+  text: Started a B.Tech in Artificial Intelligence at IIT Hyderabad.
+
+- date: 2023
+  text: "JEE Advanced 2023: All India Rank 1285 among about 180,000 candidates."
+  kind: award
+
+- date: 2023
+  text: "JEE Main 2023: All India Rank 796 among about 1.1 million candidates."
+  kind: award
+
+- date: 2019
+  text: Represented India at the World Youth Bridge Championships (under-16) in Croatia.
+  kind: award
+
+- date: 2019
+  text: National bridge champion, under-16 pairs and teams.
+  kind: award
