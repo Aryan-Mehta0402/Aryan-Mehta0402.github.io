@@ -15,7 +15,7 @@ description: Add a dated update or achievement (internship, award, paper, compet
   ```
 
   Use only as much of the date as the user gave: a year-only date shows as "2027". The home page's Announcements shows the latest five of everything; on `/about/`, `kind: award` entries go under Achievements and the rest under Updates. Awards also appear on the CV page.
-- **New project:** add `src/content/projects/<slug>.md` (copy an existing one for the fields; set `group:` to `research`, `course` or `exploration`), and an update pointing to it.
+- **New project:** add `src/content/projects/<slug>.md` (copy an existing one for the fields; set `group:` to `personal`, `course` or `research`), and an update pointing to it.
 - Only record what the user said. Don't round up results or invent names, dates or employers.
 
 Run `npm run build`, commit, and push when the user wants it live.

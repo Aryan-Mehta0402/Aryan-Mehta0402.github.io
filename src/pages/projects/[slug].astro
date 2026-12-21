@@ -12,9 +12,9 @@ export async function getStaticPaths() {
 const { project } = Astro.props;
 const { Content } = await render(project);
 const d = project.data;
-const back = d.group === 'exploration' ? { href: '/fun/#explorations', label: 'Back to Fun' } : { href: '/projects/', label: 'All projects' };
+const back = { href: '/projects/', label: 'All projects' };
 const peopleLabel = d.group === 'research' ? 'Mentors' : 'Instructor';
-const kind = { research: 'Research', course: 'Course project', exploration: 'Exploration' }[d.group];
+const kind = { research: 'Research', course: 'Course project', personal: 'Personal project' }[d.group];
 ---
 
 <Base title={d.title} description={d.summary} type="article">

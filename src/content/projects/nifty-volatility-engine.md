@@ -1,7 +1,7 @@
 ---
 title: NIFTY options volatility engine
 summary: A research engine for NIFTY 50 index options, from raw NSE files to a cost-aware backtest, with a checks report for every stage.
-group: exploration
+group: personal
 period: 2026
 tools: [Python, pandas, NumPy, SciPy, statsmodels, LightGBM, pytest]
 order: 1

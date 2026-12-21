@@ -12,8 +12,8 @@ const projects = defineCollection({
   schema: z.object({
     title: z.string(),
     summary: z.string(),
-    // research and course projects go on /projects; explorations (things built to learn something) on /fun.
-    group: z.enum(['research', 'course', 'exploration']).default('course'),
+    // All projects are on /projects: personal and course projects together, research in its own section.
+    group: z.enum(['personal', 'course', 'research']).default('course'),
     // For course projects: the course, e.g. 'AI3603 Computer Vision'.
     course: z.string().optional(),
     // Instructor for a course project, mentors for research.

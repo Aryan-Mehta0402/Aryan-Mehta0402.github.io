@@ -11,8 +11,13 @@ const { project, fill = 'primary', headingLevel = 'h3' } = Astro.props;
 const d = project.data;
 const href = `/projects/${project.id}/`;
 const band =
-  d.course ??
-  (d.group === 'research' ? (d.people ? `With ${d.people}` : 'Research') : d.group === 'exploration' ? 'Own project' : undefined);
+  d.group === 'course'
+    ? ['Course project', d.course].filter(Boolean).join(' · ')
+    : d.group === 'research'
+      ? d.people
+        ? `Research with ${d.people}`
+        : 'Research'
+      : 'Personal project';
 const Heading = headingLevel;
 ---
 

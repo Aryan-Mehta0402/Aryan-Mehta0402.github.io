@@ -5,34 +5,32 @@ import { getCollection } from 'astro:content';
 import { isVisible } from '../../lib/content';
 
 const all = (await getCollection('projects', isVisible)).sort((a, b) => a.data.order - b.data.order);
+// Personal projects first, then course projects (each card says which it is); research gets its own section.
+const built = [...all.filter((p) => p.data.group === 'personal'), ...all.filter((p) => p.data.group === 'course')];
 const research = all.filter((p) => p.data.group === 'research');
-const course = all.filter((p) => p.data.group === 'course');
 const fills = ['primary', 'second', 'third'] as const;
 ---
 
-<Base title="Projects" description="Course projects and research: multi-agent systems, deepfake detection, LLM reasoning, reinforcement learning and soccer commentary generation.">
+<Base title="Projects" description="Projects and research: an options volatility engine, multi-agent systems, deepfake detection, LLM reasoning, reinforcement learning and soccer commentary generation.">
   <div class="page">
     <h1 class="page-title">Projects</h1>
     <p class="page-lede">
-      Projects I built for my courses, and my research. Each page says what the project does and where the code is.
-      Things I built on my own to learn are on the <a href="/fun/#explorations">Fun</a> page.
+      Things I’ve built, on my own and for courses, and my research. Each page says what the project does and where the
+      code is.
     </p>
 
     {
-      course.length > 0 && (
-        <section class="group page-body" aria-labelledby="course-projects">
-          <h2 id="course-projects">Course projects</h2>
-          <div class="grid">
-            {course.map((p, i) => (
-              <ProjectCard project={p} fill={fills[i % 3]} />
-            ))}
-          </div>
-        </section>
+      built.length > 0 && (
+        <div class="grid page-body">
+          {built.map((p, i) => (
+            <ProjectCard project={p} fill={fills[i % 3]} />
+          ))}
+        </div>
       )
     }
     {
       research.length > 0 && (
-        <section class="group" aria-labelledby="research">
+        <section class="group research-group" aria-labelledby="research">
           <h2 id="research">Research</h2>
           <div class="grid research">
             {research.map((p, i) => (
@@ -48,7 +46,7 @@ const fills = ['primary', 'second', 'third'] as const;
 
 <style>
   .group { display: grid; grid-template-columns: minmax(0, 1fr); gap: 1.25rem; }
-  .group + .group { margin-block-start: clamp(3rem, 6vw, 4.5rem); }
+  .research-group { margin-block-start: clamp(3rem, 6vw, 4.5rem); }
   h2 { font-size: var(--step-2); }
   .grid { display: grid; gap: 1.5rem; grid-template-columns: repeat(auto-fill, minmax(min(100%, 24rem), 1fr)); }
   .grid.research { grid-template-columns: minmax(0, 1fr); max-inline-size: 48rem; }

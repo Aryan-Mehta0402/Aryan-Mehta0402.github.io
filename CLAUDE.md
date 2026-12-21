@@ -12,7 +12,7 @@ Astro 7 static site, published to GitHub Pages by `.github/workflows/deploy.yml`
 ## Layout
 
 - `src/site.config.ts`: name, links, email, photo path, menu, game definitions.
-- Projects have a `group`: `research` and `course` appear on `/projects/`, `exploration` (things built on Aryan's own to learn) on `/fun/`. `course:` and `people:` (instructor or mentors) feed the card band and the facts box.
+- Projects have a `group`: `personal` and `course` projects share one grid on `/projects/` (personal first; each card's band says "Personal project" or "Course project · <course>"), and `research` has its own section below. `course:` and `people:` (instructor or mentors) feed the card band and the facts box. `/fun/` holds only puzzles, bridge and games.
 - `src/content/{projects,posts,puzzles,bridge}/*.md` and `src/data/{games,updates,courses}.yaml`: all content. The content skills in `.claude/skills/` describe each format. Update dates can be a day, a month or a year (`when` in `src/content.config.ts`).
 - Bio: lead with game theory, multi-agent systems, and strategy and problem solving; machine learning and deep learning come second, and the soccer commentary research is mentioned but is not the headline.
 - `src/data/cv.ts`: education, research, course projects and skills from Aryan's resume. The About and CV pages read it; the CV page also lists award updates and `highlight: true` courses.
@@ -25,7 +25,7 @@ Astro 7 static site, published to GitHub Pages by `.github/workflows/deploy.yml`
 
 - **Never invent facts about Aryan**: roles, teammates, results, employers, awards, dates. Use only what is in the repos or what Aryan says; leave a `todo:` item or a `DevNote` for anything missing.
 - The only contact details on the site are the email, LinkedIn and GitHub in `site.config.ts` (Aryan approved the IITH email). Never add a phone number.
-- Never store or show grades: the repo is public. Never put grades in `courses.yaml`; the CGPA appears on About and CV only.
+- Never store or show course grades: the repo is public. Never put grades in `courses.yaml`. The CGPA (About, CV) and any semester GPA Aryan asks for (an award in `updates.yaml`) are the only marks on the site.
 - `draft: true` / `sample: true` hide content from the live build (`src/lib/content.ts`). New posts start as drafts.
 - Design (chosen by Aryan: "bold and playful", palette "Night"): dark navy squared paper (`--paper` #151936, `--sheet` #222851), near-black 3px outlines with offset block shadows, three bright fills with dark text on them (`--primary` orange #ff9a3c, `--second` mint #3ee6c4, `--third` lavender #b49bff), Fraunces Italic (soft, "wonky" variable serif, `--display`) for headings, names and titles; Archivo at normal width for body text, buttons and menus. Type is deliberately modest (Aryan asked for smaller text): body 16–17px, page titles at most about 52px; long text is never styled as a heading. Not the cream/yellow/pink/cyan of the site that inspired it. The home page is an intro plus announcements only; projects, courses, blog and the fun pages each live on their own page. Keep it neat: sentence case, no eyebrow labels, uppercase mono tags, card trios, glows or numbered markers. Aryan is redesigning step by step: show screenshots and wait for feedback before moving to the next page.
 - Headings: two lines at most at 320px. Copy: plain, specific, no slogans (see `.claude/skills/taste-copywriting`).

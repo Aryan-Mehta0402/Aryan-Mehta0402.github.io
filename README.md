@@ -27,7 +27,7 @@ The site is then at https://aryan-mehta0402.github.io.
 | Name, links, email, photo path, menu | `src/site.config.ts` | everywhere |
 | Photo | `public/images/me.jpg` | home page |
 | CV | `src/data/cv.ts` (and `public/cv.pdf` for a download button) | `/cv/`, `/about/` |
-| Projects | `src/content/projects/*.md` (`group: research`, `course` or `exploration`) | `/projects/`, explorations on `/fun/`; each at `/projects/<file name>/` |
+| Projects | `src/content/projects/*.md` (`group: personal`, `course` or `research`) | `/projects/`; each at `/projects/<file name>/` |
 | Posts | `src/content/posts/*.md` | `/blog/<file name>/`, `/rss.xml` |
 | Puzzles | `src/content/puzzles/*.md` | `/puzzles/<file name>/` |
 | Bridge hands | `src/content/bridge/*.md` | `/bridge/<file name>/` |
