@@ -1,5 +1,6 @@
 # Dated news for the home page (latest five) and the About page (all of them).
 # date: a year (2026), a month (2026-07) or a day (2026-07-15).
+# WYBC = World Youth Bridge Championships (spelled out on the home and About pages). One entry per year for bridge results.
 # kind: news (default) or award. The About page lists everything in one "Updates and achievements" list; awards also appear on the CV page.
 #
 # - date: 2027-01
@@ -8,7 +9,7 @@
 #   kind: news
 
 - date: 2026-12-21
-  text: Started this site, with projects, courses, puzzles, bridge hands and a games log.
+  text: Started this site, with my projects, courses, puzzles and bridge hands.
 
 - date: 2026-12-21
   text: Tested my NIFTY options volatility engine on 2024–2026 data it had never seen.
@@ -23,15 +24,11 @@
   kind: award
 
 - date: 2026
-  text: Captained India at the World Youth Bridge Championships (under-21) in China.
-  kind: award
-
-- date: 2026
-  text: National bridge champion, under-21 pairs, for the second time.
+  text: National bridge champion (under-21 pairs, for the second time), and captained India at the WYBC (under-21) in China.
   kind: award
 
 - date: 2025
-  text: Represented India at the World Youth Bridge Championships (under-21) in Italy.
+  text: Represented India at the WYBC (under-21) in Italy.
   kind: award
 
 - date: 2024
@@ -42,17 +39,9 @@
   text: Started a B.Tech in Artificial Intelligence at IIT Hyderabad.
 
 - date: 2023
-  text: "JEE Advanced 2023: All India Rank 1285 among about 180,000 candidates."
-  kind: award
-
-- date: 2023
-  text: "JEE Main 2023: All India Rank 796 among about 1.1 million candidates."
+  text: "JEE 2023: All India Rank 796 in JEE Main (of about 1.1 million candidates) and 1285 in JEE Advanced (of about 180,000)."
   kind: award
 
 - date: 2019
-  text: Represented India at the World Youth Bridge Championships (under-16) in Croatia.
-  kind: award
-
-- date: 2019
-  text: National bridge champion, under-16 pairs and teams.
+  text: National bridge champion (under-16 pairs and teams), and represented India at the WYBC (under-16) in Croatia.
   kind: award

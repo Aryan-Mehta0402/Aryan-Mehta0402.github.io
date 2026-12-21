@@ -15,19 +15,19 @@ const hasPhoto = inPublic(site.photo);
   <div class="home">
     <section class="hero">
       <div class="intro">
-        <h1>Hi, I’m Aryan.</h1>
-        <p class="lede">
+        <h1 class="page-title">Hi, I’m Aryan.</h1>
+        <p>
           I’m a final-year B.Tech student in Artificial Intelligence at IIT Hyderabad.
           Lately I’ve been working on game theory and multi-agent systems, and on strategy and problem solving more generally.
         </p>
-        <p class="more">
+        <p>
           I’ve also built machine learning and deep learning projects, from deepfake detection to reinforcement learning agents,
           and done research on generating soccer commentary from video.
-          Away from the desk I play contract bridge, and have represented India at three World Youth Bridge Championships.
+          Away from the desk I play contract bridge, and have represented India at three World Youth Bridge Championships (WYBC).
         </p>
-        <p class="tour">
+        <p>
           Here you’ll find my <a href="/projects/">projects</a>, the <a href="/courses/">courses</a> I’ve taken,
-          my <a href="/blog/">blog</a>, and <a href="/fun/">a corner for puzzles, bridge hands and daily games</a>.
+          my <a href="/blog/">blog</a>, and <a href="/fun/">a corner for puzzles and bridge</a>.
         </p>
         <div class="actions">
           <a class="btn primary" href="/cv/">Read my CV</a>
@@ -88,11 +88,10 @@ const hasPhoto = inPublic(site.photo);
   }
   @media (width > 880px) { .hero { grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr); } }
 
-  h1 { font-size: clamp(2.3rem, 1.6rem + 3vw, 4rem); font-weight: 650; line-height: 1.02; }
-  .lede { margin-block-start: clamp(1rem, 2vw, 1.5rem); font-size: var(--step-1); line-height: 1.5; max-inline-size: 44ch; }
-  .more { margin-block-start: .9rem; max-inline-size: 56ch; }
-  .tour { margin-block-start: .9rem; max-inline-size: 56ch; color: var(--muted); }
-  .tour a { color: var(--ink); font-weight: 600; }
+  /* Same title style as every other page; the three paragraphs share one size and colour. */
+  .intro p { max-inline-size: 58ch; }
+  .intro h1 + p { margin-block-start: clamp(1rem, 2vw, 1.5rem); }
+  .intro p + p { margin-block-start: .9rem; }
   .actions { display: flex; flex-wrap: wrap; gap: 1rem 1.25rem; margin-block-start: clamp(1.75rem, 3vw, 2.5rem); }
 
   /* ---------- The card stack: photo on the face card ---------- */

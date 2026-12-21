@@ -1,54 +1,30 @@
 ---
-// Every entry in src/data/updates.yaml as a bulleted list, grouped by year, newest first.
-// Used on the About page; the home page uses the boxed Updates list instead.
+// Every entry in src/data/updates.yaml as one bulleted list, newest first, each starting with its date.
+// Used beside the About text; the home page uses the boxed Updates list instead.
 import { getCollection } from 'astro:content';
-import { byWhenDesc, isoWhen } from '../lib/content';
+import { byWhenDesc, formatWhen, isoWhen } from '../lib/content';
 
 const all = (await getCollection('updates')).sort(byWhenDesc);
-const years = [...new Set(all.map((u) => u.data.date.date.getUTCFullYear()))];
-const month = new Intl.DateTimeFormat('en-GB', { month: 'short', timeZone: 'UTC' });
-const fills = ['primary', 'second', 'third'];
 ---
 
-<div class="timeline">
+<ul class="timeline">
   {
-    years.map((y, i) => (
-      <section class={`year ${fills[i % fills.length]}`} aria-label={String(y)}>
-        <h3>{y}</h3>
-        <ul>
-          {all
-            .filter((u) => u.data.date.date.getUTCFullYear() === y)
-            .map((u) => (
-              <li>
-                <time class="month" datetime={isoWhen(u.data.date)}>
-                  {u.data.date.precision === 'year' ? '' : month.format(u.data.date.date)}
-                </time>
-                <p>{u.data.link ? <a href={u.data.link}>{u.data.text}</a> : u.data.text}</p>
-              </li>
-            ))}
-        </ul>
-      </section>
+    all.map((u) => (
+      <li class:list={[u.data.kind]}>
+        <time datetime={isoWhen(u.data.date)}>{formatWhen(u.data.date)}</time>
+        <p>{u.data.link ? <a href={u.data.link}>{u.data.text}</a> : u.data.text}</p>
+      </li>
     ))
   }
-</div>
+</ul>
 
 <style>
-  .timeline { display: grid; gap: 1.75rem; }
-  .year { display: grid; gap: .6rem 1.5rem; grid-template-columns: minmax(0, 1fr); }
-  @media (width > 640px) { .year { grid-template-columns: 4.5rem minmax(0, 1fr); } }
-  h3 { font-size: var(--step-1); line-height: 1.5; }
-  .year.primary h3 { color: var(--primary); }
-  .year.second h3 { color: var(--second); }
-  .year.third h3 { color: var(--third); }
-  ul { list-style: none; margin: 0; padding: 0; display: grid; gap: .65rem; }
-  li { position: relative; padding-inline-start: 1.4rem; display: grid; grid-template-columns: 2.6rem minmax(0, 1fr); gap: .5rem; align-items: baseline; }
+  .timeline { list-style: none; margin: 0; padding: 0; display: grid; gap: .9rem; }
+  li { position: relative; padding-inline-start: 1.35rem; display: grid; gap: .1rem; }
   li::before {
-    content: ''; position: absolute; inset-inline-start: 0; inset-block-start: .5em;
-    inline-size: .6rem; block-size: .6rem; border-radius: 50%; border: 2px solid var(--line);
+    content: ''; position: absolute; inset-inline-start: 0; inset-block-start: .45em;
+    inline-size: .6rem; block-size: .6rem; border-radius: 50%; border: 2px solid var(--line); background: var(--second);
   }
-  .year.primary li::before { background: var(--primary); }
-  .year.second li::before { background: var(--second); }
-  .year.third li::before { background: var(--third); }
-  .month { color: var(--muted); font-size: var(--step--1); font-weight: 650; font-variant-numeric: tabular-nums; }
-  p { max-inline-size: 62ch; }
+  li.award::before { background: var(--primary); }
+  time { font-size: var(--step--1); font-weight: 700; color: var(--muted); font-variant-numeric: tabular-nums; }
 </style>
