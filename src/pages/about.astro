@@ -3,23 +3,14 @@ import Base from '../layouts/Base.astro';
 import Timeline from '../components/Timeline.astro';
 import DevNote from '../components/DevNote.astro';
 import { site } from '../site.config';
-
-// The heading cycles through these (in this order); with reduced motion it stays on the first.
-const likes = ['machine learning', 'game theory', 'multi-agent systems', 'puzzles', 'bridge'];
-const fills = ['primary', 'second', 'third'];
 ---
 
-<Base title="About" description={`About ${site.name}: what I like and what I've worked on, updates and achievements, and how to get in touch.`}>
-  <div class="page">
-    <h1 class="page-title hello">
-      <span class="visually-hidden">I like {likes.slice(0, -1).join(', ')} and {likes.at(-1)}.</span>
-      <span aria-hidden="true">
-        I like <span class="rotator" data-rotator data-words={JSON.stringify(likes)}><span class={`word ${fills[0]}`}>{likes[0]}</span></span>
-      </span>
-    </h1>
-    <p class="page-lede">
+<Base title="About" description={`More about ${site.name}: what I like and what I've worked on, and my updates and achievements.`}>
+  <div class="page about">
+    <h1 class="page-title" data-word-reveal>More about me</h1>
+    <p class="page-lede rise">
       I’m Aryan, a final-year B.Tech student in Artificial Intelligence at IIT Hyderabad, graduating in 2027.
-      Lately I’ve been working on game theory and multi-agent systems, and on strategy and problem solving more generally.
+      I work on machine learning and game theory, and I like games, puzzles and anything that needs a strategy.
     </p>
     <DevNote
       items={[
@@ -29,15 +20,15 @@ const fills = ['primary', 'second', 'third'];
     />
 
     <section class="page-body" aria-labelledby="focus">
-      <h2 id="focus">What I like and what I’ve worked on</h2>
+      <h2 id="focus" data-word-reveal>What I like and what I’ve worked on</h2>
       <dl class="focus">
-        <div>
+        <div class="rise">
           <dt>Machine learning and deep learning</dt>
           <dd>
             Courses and projects in deep learning, reinforcement learning, computer vision and NLP: <a href="/projects/edge-deepfake-detection/">deepfake detection on edge devices</a>, <a href="/projects/reasoning-trajectories/">LLM reasoning and safety</a>, <a href="/projects/reinforcement-learning/">reinforcement learning agents</a> and <a href="/projects/ml-from-scratch/">machine learning from scratch</a>.
           </dd>
         </div>
-        <div>
+        <div class="rise">
           <dt>Game theory and multi-agent systems</dt>
           <dd>
             Last semester I took Game Theory and Mechanism Design and Multi-Agent Systems.
@@ -45,16 +36,15 @@ const fills = ['primary', 'second', 'third'];
             in which hundreds of voters move, meet and react to polls.
           </dd>
         </div>
-        <div>
+        <div class="rise">
           <dt>Strategy and problem solving</dt>
           <dd>
-            I like playing games and solving problems, and over time that has grown into a general interest in strategy.
-            I keep a diary of <a href="/puzzles/">puzzles</a> I’ve solved and enjoyed, and I play board games and contract bridge.
-            At bridge I’ve represented India at three World Youth Bridge Championships (WYBC).
-            There’s more on my <a href="/fun/">Fun</a> page.
+            Playing games and solving problems grew into a general interest in strategy.
+            I keep a diary of <a href="/puzzles/">puzzles</a> I’ve enjoyed, and I play board games and contract bridge,
+            which I’ve played for India. There’s more on my <a href="/fun/">Fun</a> page.
           </dd>
         </div>
-        <div>
+        <div class="rise">
           <dt>Research</dt>
           <dd>
             <a href="/projects/soccer-commentary/">Soccer commentary generation</a>, with Sandipan Dandapat (IIT Hyderabad) and Manish Gupta (Microsoft):
@@ -64,71 +54,93 @@ const fills = ['primary', 'second', 'third'];
       </dl>
     </section>
 
-    <section class="contact block" id="contact" aria-labelledby="contact-title">
-      <h2 id="contact-title">Get in touch</h2>
-      <p>Email is the quickest way to reach me.</p>
-      <div class="actions">
-        {site.email && <a class="btn primary" href={`mailto:${site.email}`}>Email me</a>}
-        {site.linkedin && <a class="btn second" href={site.linkedin}>LinkedIn</a>}
-        <a class="btn third" href={site.github}>GitHub</a>
-      </div>
-      {site.email && <p class="address">{site.email}</p>}
-    </section>
-
     <section class="updates" aria-labelledby="updates">
-      <h2 id="updates">Updates and achievements</h2>
+      <h2 id="updates" data-word-reveal>Updates and achievements</h2>
       <Timeline />
     </section>
   </div>
 </Base>
 
 <script>
-  // Swap the word after "I like" every few seconds: the old word slides up and out, the next one slides in.
-  const rotator = document.querySelector<HTMLElement>('[data-rotator]');
+  // Headings reveal word by word, the intro and each topic fade up, once, as they come into view.
+  // Without JavaScript, or with reduced motion, everything is simply shown.
   const still = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  if (rotator && !still) {
-    const words: string[] = JSON.parse(rotator.dataset.words ?? '[]');
-    const fills = ['primary', 'second', 'third'];
-    const word = rotator.querySelector<HTMLElement>('.word')!;
-    let i = 0;
-    setInterval(() => {
-      if (document.hidden) return;
-      word.classList.add('out');
-      setTimeout(() => {
-        i = (i + 1) % words.length;
-        word.textContent = words[i];
-        word.className = `word ${fills[i % fills.length]} in`;
-        void word.offsetWidth; // start the slide-in from below
-        word.classList.remove('in');
-      }, 260);
-    }, 2400);
+  const headings = [...document.querySelectorAll<HTMLElement>('[data-word-reveal]')];
+  const blocks = [...document.querySelectorAll<HTMLElement>('.rise')];
+
+  function split(el: HTMLElement) {
+    const text = el.textContent ?? '';
+    el.textContent = '';
+    el.setAttribute('aria-label', text.trim());
+    let n = 0;
+    for (const part of text.split(/(\s+)/)) {
+      if (!part.trim()) {
+        el.append(document.createTextNode(part));
+        continue;
+      }
+      const word = document.createElement('span');
+      word.className = 'word';
+      word.setAttribute('aria-hidden', 'true');
+      word.style.setProperty('--i', String(n++));
+      word.textContent = part;
+      el.append(word);
+    }
+    el.classList.add('is-ready');
+  }
+
+  if (still || !('IntersectionObserver' in window)) {
+    [...headings, ...blocks].forEach((el) => el.classList.add('is-ready', 'is-visible'));
+  } else {
+    const io = new IntersectionObserver(
+      (entries) => {
+        for (const e of entries) {
+          if (!e.isIntersecting) continue;
+          e.target.classList.add('is-visible');
+          io.unobserve(e.target);
+        }
+      },
+      { threshold: 0.2, rootMargin: '0px 0px -10% 0px' },
+    );
+    headings.forEach((h) => {
+      split(h);
+      io.observe(h);
+    });
+    blocks.forEach((b, i) => {
+      b.style.setProperty('--d', `${(i % 4) * 0.08}s`);
+      b.classList.add('is-ready');
+      io.observe(b);
+    });
   }
 </script>
 
 <style>
-  .hello { max-inline-size: none; }
-  /* One line for every word, so the heading never changes height (smaller on the narrowest phones). */
-  .rotator { display: block; white-space: nowrap; font-size: min(1em, 8.5vw); }
-  .word { display: inline-block; transition: opacity 260ms ease-out, transform 260ms cubic-bezier(.2, .8, .2, 1); }
-  .word.primary { color: var(--primary); }
-  .word.second { color: var(--second); }
-  .word.third { color: var(--third); }
-  .word.out { opacity: 0; transform: translateY(-.35em); }
-  .word.in { opacity: 0; transform: translateY(.35em); transition: none; }
-
-  section { display: grid; gap: 1.1rem; align-content: start; }
+  /* Everything on this page is centred. */
+  .about { text-align: center; }
+  .about .page-title { margin-inline: auto; }
+  .about .page-lede { margin-inline: auto; }
+  section { display: grid; gap: 1.25rem; justify-items: center; }
   h2 { font-size: var(--step-2); }
-  .focus { margin: 0; display: grid; gap: 1.25rem; max-inline-size: var(--measure); }
+  .focus { margin: 0; display: grid; gap: 1.5rem; max-inline-size: 44rem; }
   .focus dt { font-family: var(--display); font-style: italic; font-weight: 600; font-variation-settings: "SOFT" 100, "WONK" 1; font-size: var(--step-1); color: var(--primary); }
   .focus div:nth-child(3n + 2) dt { color: var(--second); }
   .focus div:nth-child(3n) dt { color: var(--third); }
-  .focus dd { margin: .2rem 0 0; }
+  .focus dd { margin: .25rem 0 0; }
+  .updates { margin-block-start: clamp(3.5rem, 7vw, 5rem); padding-block-start: clamp(2.5rem, 5vw, 3.5rem); border-block-start: var(--edge) solid var(--line); gap: clamp(1.75rem, 3vw, 2.5rem); justify-items: stretch; }
 
-  .contact { margin-block-start: clamp(2.5rem, 5vw, 3.5rem); padding: clamp(1.5rem, 4vw, 2.25rem); max-inline-size: 46rem; }
-  .actions { display: flex; flex-wrap: wrap; gap: 1rem 1.25rem; margin-block-start: .25rem; }
-  .address { color: var(--muted); font-size: var(--step--1); overflow-wrap: anywhere; }
+  /* Word-by-word headings (staggered-word-reveal skill defaults). */
+  :global(html.js) [data-word-reveal]:not(.is-ready) { opacity: 0; }
+  [data-word-reveal] :global(.word) {
+    display: inline-block; opacity: 0; transform: translate3d(0, 20px, 0);
+    transition: opacity .8s cubic-bezier(.16, 1, .3, 1), transform .8s cubic-bezier(.16, 1, .3, 1);
+    transition-delay: calc(var(--i) * .07s);
+  }
+  [data-word-reveal].is-visible :global(.word) { opacity: 1; transform: none; }
 
-  /* The dated list spans the page and sits in the middle of it. */
-  .updates { margin-block-start: clamp(3.5rem, 7vw, 5rem); padding-block-start: clamp(2.5rem, 5vw, 3.5rem); border-block-start: var(--edge) solid var(--line); gap: clamp(1.5rem, 3vw, 2.25rem); }
-  .updates h2 { text-align: center; }
+  /* Intro and topics: a gentle fade-up, slightly after the heading. */
+  :global(html.js) .rise:not(.is-visible) { opacity: 0; transform: translate3d(0, 16px, 0); }
+  .rise { transition: opacity .8s cubic-bezier(.16, 1, .3, 1) calc(var(--d, 0s) + .2s), transform .8s cubic-bezier(.16, 1, .3, 1) calc(var(--d, 0s) + .2s); }
+
+  @media (prefers-reduced-motion: reduce) {
+    :global(html.js) [data-word-reveal]:not(.is-ready), [data-word-reveal] :global(.word), :global(html.js) .rise:not(.is-visible) { opacity: 1; transform: none; transition: none; }
+  }
 </style>

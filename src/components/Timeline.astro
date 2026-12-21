@@ -1,7 +1,8 @@
 ---
-// Every entry in src/data/updates.yaml on one vertical line, newest first: date, dot, text.
-// Used at the bottom of the About page; the home page uses the boxed Updates list instead.
-// Items fade up as they scroll into view (not with reduced motion, and only when JavaScript runs).
+// Every entry in src/data/updates.yaml on one vertical line down the middle, newest first.
+// Entries alternate sides: the text on one side of the line, its date on the other.
+// On phones the line moves to the left edge. Items fade up as they scroll into view
+// (not with reduced motion, and only when JavaScript runs).
 import { getCollection } from 'astro:content';
 import { byWhenDesc, formatWhen, isoWhen } from '../lib/content';
 
@@ -10,8 +11,8 @@ const all = (await getCollection('updates')).sort(byWhenDesc);
 
 <ol class="timeline" data-timeline>
   {
-    all.map((u) => (
-      <li class:list={[u.data.kind]}>
+    all.map((u, i) => (
+      <li class:list={[u.data.kind, i % 2 ? 'left' : 'right']}>
         <time datetime={isoWhen(u.data.date)}>{formatWhen(u.data.date)}</time>
         <span class="dot" aria-hidden="true" />
         <p>{u.data.link ? <a href={u.data.link}>{u.data.text}</a> : u.data.text}</p>
@@ -33,7 +34,7 @@ const all = (await getCollection('updates')).sort(byWhenDesc);
           }
         }
       },
-      { rootMargin: '0px 0px -8% 0px' },
+      { threshold: 0.2, rootMargin: '0px 0px -10% 0px' },
     );
     lists.forEach((list) => {
       list.classList.add('animate');
@@ -44,36 +45,40 @@ const all = (await getCollection('updates')).sort(byWhenDesc);
 
 <style>
   .timeline {
-    --date: 6.5rem; --rail: 1.5rem; --gap: 1.25rem;
-    list-style: none; margin: 0 auto; padding: 0; max-inline-size: 50rem; position: relative;
-    display: grid; gap: 1.5rem;
+    --rail: 1.25rem; --gap: 1.5rem;
+    list-style: none; margin: 0 auto; padding: 0; max-inline-size: 60rem; position: relative;
+    display: grid; gap: 1.75rem;
   }
-  /* The line runs down the middle of the dot column. */
   .timeline::before {
     content: ''; position: absolute; inset-block: .4rem; inline-size: 3px; background: var(--muted); opacity: .35;
-    inset-inline-start: calc(var(--date) + var(--gap) + var(--rail) / 2 - 1.5px);
+    inset-inline-start: calc(50% - 1.5px);
   }
-  li { display: grid; grid-template-columns: var(--date) var(--rail) minmax(0, 1fr); column-gap: var(--gap); align-items: baseline; position: relative; }
-  time { text-align: end; font-weight: 700; font-size: var(--step--1); color: var(--muted); font-variant-numeric: tabular-nums; white-space: nowrap; }
+  li { display: grid; grid-template-columns: minmax(0, 1fr) var(--rail) minmax(0, 1fr); column-gap: var(--gap); align-items: baseline; }
   .dot {
-    justify-self: center; align-self: start; margin-block-start: .3em; position: relative;
-    inline-size: 1rem; block-size: 1rem; border-radius: 50%; border: 2.5px solid var(--line); background: var(--second);
+    grid-column: 2; grid-row: 1; justify-self: center; align-self: start; margin-block-start: .25em;
+    inline-size: 1.1rem; block-size: 1.1rem; border-radius: 50%; border: 2.5px solid var(--line); background: var(--second);
   }
   li.award .dot { background: var(--primary); }
-  p { max-inline-size: 60ch; }
+  time { grid-row: 1; font-weight: 700; font-size: var(--step--1); color: var(--muted); font-variant-numeric: tabular-nums; white-space: nowrap; }
+  p { grid-row: 1; max-inline-size: 40ch; }
+  /* Text on the right, date on the left ... */
+  li.right time { grid-column: 1; justify-self: end; }
+  li.right p { grid-column: 3; justify-self: start; text-align: start; }
+  /* ... and the other way round on the next entry. */
+  li.left p { grid-column: 1; justify-self: end; text-align: end; }
+  li.left time { grid-column: 3; justify-self: start; }
 
-  @media (width <= 560px) {
-    .timeline { --date: 0rem; --gap: .9rem; }
-    li { grid-template-columns: var(--rail) minmax(0, 1fr); row-gap: .15rem; }
+  @media (width <= 640px) {
     .timeline::before { inset-inline-start: calc(var(--rail) / 2 - 1.5px); }
-    time { grid-column: 2; grid-row: 1; text-align: start; }
-    .dot { grid-column: 1; grid-row: 1; }
-    p { grid-column: 2; }
+    li { grid-template-columns: var(--rail) minmax(0, 1fr); column-gap: .9rem; row-gap: .1rem; }
+    .dot { grid-column: 1; }
+    li.right time, li.left time { grid-column: 2; grid-row: 1; justify-self: start; }
+    li.right p, li.left p { grid-column: 2; grid-row: 2; justify-self: start; text-align: start; }
   }
 
-  /* Scroll-in: only once the script has marked the list. */
-  .timeline.animate li { opacity: 0; transform: translateY(14px); transition: opacity 420ms ease-out, transform 420ms cubic-bezier(.2, .8, .2, 1); }
+  /* Scroll-in: entries rise from below, dots pop. Only once the script has marked the list. */
+  .timeline.animate li { opacity: 0; transform: translate3d(0, 20px, 0); transition: opacity .8s cubic-bezier(.16, 1, .3, 1), transform .8s cubic-bezier(.16, 1, .3, 1); }
   .timeline.animate li.seen { opacity: 1; transform: none; }
-  .timeline.animate li .dot { transform: scale(.4); transition: transform 360ms cubic-bezier(.3, 1.6, .5, 1) 120ms; }
+  .timeline.animate .dot { transform: scale(.3); transition: transform .5s cubic-bezier(.34, 1.56, .64, 1) .15s; }
   .timeline.animate li.seen .dot { transform: scale(1); }
 </style>
