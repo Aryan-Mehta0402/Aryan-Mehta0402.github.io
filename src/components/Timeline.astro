@@ -1,30 +1,79 @@
 ---
-// Every entry in src/data/updates.yaml as one bulleted list, newest first, each starting with its date.
-// Used beside the About text; the home page uses the boxed Updates list instead.
+// Every entry in src/data/updates.yaml on one vertical line, newest first: date, dot, text.
+// Used at the bottom of the About page; the home page uses the boxed Updates list instead.
+// Items fade up as they scroll into view (not with reduced motion, and only when JavaScript runs).
 import { getCollection } from 'astro:content';
 import { byWhenDesc, formatWhen, isoWhen } from '../lib/content';
 
 const all = (await getCollection('updates')).sort(byWhenDesc);
 ---
 
-<ul class="timeline">
+<ol class="timeline" data-timeline>
   {
     all.map((u) => (
       <li class:list={[u.data.kind]}>
         <time datetime={isoWhen(u.data.date)}>{formatWhen(u.data.date)}</time>
+        <span class="dot" aria-hidden="true" />
         <p>{u.data.link ? <a href={u.data.link}>{u.data.text}</a> : u.data.text}</p>
       </li>
     ))
   }
-</ul>
+</ol>
+
+<script>
+  const lists = document.querySelectorAll<HTMLElement>('[data-timeline]');
+  const still = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (!still && 'IntersectionObserver' in window) {
+    const seen = new IntersectionObserver(
+      (entries) => {
+        for (const e of entries) {
+          if (e.isIntersecting) {
+            e.target.classList.add('seen');
+            seen.unobserve(e.target);
+          }
+        }
+      },
+      { rootMargin: '0px 0px -8% 0px' },
+    );
+    lists.forEach((list) => {
+      list.classList.add('animate');
+      list.querySelectorAll('li').forEach((li) => seen.observe(li));
+    });
+  }
+</script>
 
 <style>
-  .timeline { list-style: none; margin: 0; padding: 0; display: grid; gap: .9rem; }
-  li { position: relative; padding-inline-start: 1.35rem; display: grid; gap: .1rem; }
-  li::before {
-    content: ''; position: absolute; inset-inline-start: 0; inset-block-start: .45em;
-    inline-size: .6rem; block-size: .6rem; border-radius: 50%; border: 2px solid var(--line); background: var(--second);
+  .timeline {
+    --date: 6.5rem; --rail: 1.5rem; --gap: 1.25rem;
+    list-style: none; margin: 0 auto; padding: 0; max-inline-size: 50rem; position: relative;
+    display: grid; gap: 1.5rem;
   }
-  li.award::before { background: var(--primary); }
-  time { font-size: var(--step--1); font-weight: 700; color: var(--muted); font-variant-numeric: tabular-nums; }
+  /* The line runs down the middle of the dot column. */
+  .timeline::before {
+    content: ''; position: absolute; inset-block: .4rem; inline-size: 3px; background: var(--muted); opacity: .35;
+    inset-inline-start: calc(var(--date) + var(--gap) + var(--rail) / 2 - 1.5px);
+  }
+  li { display: grid; grid-template-columns: var(--date) var(--rail) minmax(0, 1fr); column-gap: var(--gap); align-items: baseline; position: relative; }
+  time { text-align: end; font-weight: 700; font-size: var(--step--1); color: var(--muted); font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .dot {
+    justify-self: center; align-self: start; margin-block-start: .3em; position: relative;
+    inline-size: 1rem; block-size: 1rem; border-radius: 50%; border: 2.5px solid var(--line); background: var(--second);
+  }
+  li.award .dot { background: var(--primary); }
+  p { max-inline-size: 60ch; }
+
+  @media (width <= 560px) {
+    .timeline { --date: 0rem; --gap: .9rem; }
+    li { grid-template-columns: var(--rail) minmax(0, 1fr); row-gap: .15rem; }
+    .timeline::before { inset-inline-start: calc(var(--rail) / 2 - 1.5px); }
+    time { grid-column: 2; grid-row: 1; text-align: start; }
+    .dot { grid-column: 1; grid-row: 1; }
+    p { grid-column: 2; }
+  }
+
+  /* Scroll-in: only once the script has marked the list. */
+  .timeline.animate li { opacity: 0; transform: translateY(14px); transition: opacity 420ms ease-out, transform 420ms cubic-bezier(.2, .8, .2, 1); }
+  .timeline.animate li.seen { opacity: 1; transform: none; }
+  .timeline.animate li .dot { transform: scale(.4); transition: transform 360ms cubic-bezier(.3, 1.6, .5, 1) 120ms; }
+  .timeline.animate li.seen .dot { transform: scale(1); }
 </style>
