@@ -3,12 +3,10 @@ import Base from '../layouts/Base.astro';
 import Updates from '../components/Updates.astro';
 import DevNote from '../components/DevNote.astro';
 import { site } from '../site.config';
-import { education, research } from '../data/cv';
-
-const degree = education[0];
+import { research } from '../data/cv';
 ---
 
-<Base title="About" description={`About ${site.name}: research, education, achievements and how to get in touch.`}>
+<Base title="About" description={`About ${site.name}: what I work on, research, updates and achievements, and how to get in touch.`}>
   <div class="page">
     <h1 class="page-title">About</h1>
     <p class="page-lede">
@@ -69,28 +67,13 @@ const degree = education[0];
           }
         </section>
 
-        <section aria-labelledby="education">
-          <h2 id="education">Education</h2>
-          <p class="item">
-            <strong>{degree.degree}</strong>, {degree.school}, {degree.years}. {degree.score}.
-          </p>
-          <p class="more">
-            The <a href="/courses/">courses</a> I’ve taken, and the full record on my <a href="/cv/">CV</a>.
-          </p>
-        </section>
-
       </div>
 
-      <aside class="side" aria-labelledby="achievements">
-        <h2 id="achievements">Achievements</h2>
-        <Updates kind="award" />
+      <aside class="side" aria-labelledby="updates">
+        <h2 id="updates">Updates and achievements</h2>
+        <Updates />
       </aside>
     </div>
-
-    <section class="wide" aria-labelledby="updates">
-      <h2 id="updates">Updates</h2>
-      <Updates kind="news" />
-    </section>
 
     <section class="contact block" id="contact" aria-labelledby="contact-title">
       <h2 id="contact-title">Get in touch</h2>
@@ -116,13 +99,11 @@ const degree = education[0];
   .with { color: var(--muted); font-size: var(--step--1); }
   ul { margin: 0; padding-inline-start: 1.2em; display: grid; gap: .5rem; }
   li::marker { color: var(--second); }
-  .more { color: var(--muted); }
   .focus { margin: 0; display: grid; gap: 1.25rem; max-inline-size: var(--measure); }
   .focus dt { font-family: var(--display); font-style: italic; font-weight: 600; font-variation-settings: "SOFT" 100, "WONK" 1; font-size: var(--step-1); color: var(--primary); }
   .focus div:nth-child(2) dt { color: var(--second); }
   .focus div:nth-child(3) dt { color: var(--third); }
   .focus dd { margin: .2rem 0 0; }
-  .wide { margin-block-start: clamp(3rem, 6vw, 4.5rem); max-inline-size: 54rem; }
   .contact { margin-block-start: clamp(3rem, 6vw, 4.5rem); padding: clamp(1.5rem, 4vw, 2.5rem); max-inline-size: 54rem; }
   .actions { display: flex; flex-wrap: wrap; gap: 1rem 1.25rem; margin-block-start: .5rem; }
   .address { color: var(--muted); font-size: var(--step--1); overflow-wrap: anywhere; }
