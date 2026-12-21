@@ -64,7 +64,7 @@
 body { margin: 0; font-size: var(--step-0); line-height: 1.6; font-weight: 400; min-block-size: 100dvh; display: flex; flex-direction: column; overflow-wrap: anywhere; }
 main { display: block; flex: 1 0 auto; }
 img, svg, video { max-inline-size: 100%; }
-h1, h2, h3, h4 { font-weight: 800; font-stretch: 112%; line-height: 1.08; margin: 0; text-wrap: balance; letter-spacing: -.01em; overflow-wrap: anywhere; hyphens: auto; }
+h1, h2, h3, h4 { font-weight: 800; font-stretch: 112%; line-height: 1.08; margin: 0; text-wrap: balance; letter-spacing: -.01em; overflow-wrap: anywhere; }
 p, ul, ol, dl, figure, table, pre, blockquote { margin: 0; }
 p { text-wrap: pretty; }
 
@@ -118,9 +118,11 @@ a:hover { text-decoration-color: var(--on); background: var(--primary); color: v
 /* ---------- Page frame (inner pages) ---------- */
 .page { inline-size: min(100% - 2 * var(--side), var(--wide)); margin-inline: auto; padding-block: clamp(2.5rem, 6vw, 5.5rem) clamp(4rem, 8vw, 7rem); }
 .page-title { font-size: var(--step-3); font-weight: 900; font-stretch: 125%; line-height: .98; max-inline-size: 16ch; }
+/* Titles longer than about 20 characters: narrower and a little smaller, so they stay on two lines. */
+.page-title.long { font-size: clamp(1.8rem, 1.25rem + 2.4vw, 4rem); font-stretch: 108%; max-inline-size: 24ch; }
 .page-lede { margin-block-start: clamp(1rem, 2vw, 1.5rem); font-size: var(--step-1); line-height: 1.45; max-inline-size: 42ch; }
 .page-body { margin-block-start: clamp(2.5rem, 5vw, 4.5rem); }
-.empty { max-inline-size: 46ch; color: var(--muted); }
+.empty { max-inline-size: 36rem; color: var(--muted); padding: 1.25rem 1.5rem; border: var(--edge) dashed var(--muted); border-radius: var(--round); }
 
 /* ---------- Prose ---------- */
 .prose { max-inline-size: var(--measure); }

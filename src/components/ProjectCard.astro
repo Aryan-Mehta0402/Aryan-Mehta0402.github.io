@@ -1,0 +1,61 @@
+---
+// One project as an outlined card: a coloured band with the course (or mentors), then the title, summary and links.
+import type { CollectionEntry } from 'astro:content';
+
+interface Props {
+  project: CollectionEntry<'projects'>;
+  fill?: 'primary' | 'second' | 'third';
+  headingLevel?: 'h2' | 'h3';
+}
+const { project, fill = 'primary', headingLevel = 'h3' } = Astro.props;
+const d = project.data;
+const href = `/projects/${project.id}/`;
+const band =
+  d.course ??
+  (d.group === 'research' ? (d.people ? `With ${d.people}` : 'Research') : d.group === 'exploration' ? 'Own project' : undefined);
+const Heading = headingLevel;
+---
+
+<article class="card block">
+  {
+    band && (
+      <div class={`band ${fill}`}>
+        <span class="band-label">{band}</span>
+        {d.period && <span class="band-when">{d.period}</span>}
+      </div>
+    )
+  }
+  <div class="body">
+    <Heading class="title">
+      <a href={href}>{d.title}</a>
+      {d.draft && <span class="sample-label">Draft</span>}
+    </Heading>
+    <p class="summary">{d.summary}</p>
+    {d.tools.length > 0 && <p class="tools">{d.tools.join(' · ')}</p>}
+    <p class="links">
+      <a href={href} aria-label={`Read more about ${d.title}`}>Read more</a>
+      {d.repo && <a href={d.repo}>Code</a>}
+      {d.demo && <a href={d.demo}>Live demo</a>}
+    </p>
+  </div>
+</article>
+
+<style>
+  .card { display: flex; flex-direction: column; overflow: hidden; }
+  .band {
+    display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: .15rem 1rem;
+    padding: .6rem clamp(1rem, 2.5vw, 1.4rem); color: var(--on); font-weight: 700; font-size: var(--step--1);
+    border-block-end: var(--edge) solid var(--line);
+  }
+  .band.primary { background: var(--primary); }
+  .band.second { background: var(--second); }
+  .band.third { background: var(--third); }
+  .band-when { font-weight: 600; }
+  .body { display: flex; flex-direction: column; gap: .6rem; padding: clamp(1rem, 2.5vw, 1.4rem); flex: 1; }
+  .title { font-size: var(--step-1); font-weight: 850; font-stretch: 112%; line-height: 1.15; }
+  .title a { text-decoration: none; }
+  .title a:hover { text-decoration: underline; text-decoration-thickness: 3px; text-decoration-color: var(--on); }
+  .summary { max-inline-size: 62ch; }
+  .tools { color: var(--muted); font-size: var(--step--1); }
+  .links { display: flex; flex-wrap: wrap; gap: .5rem 1.25rem; margin-block-start: auto; padding-block-start: .4rem; font-weight: 700; }
+</style>

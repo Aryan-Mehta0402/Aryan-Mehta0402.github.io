@@ -1,0 +1,101 @@
+---
+import Base from '../layouts/Base.astro';
+import ProjectCard from '../components/ProjectCard.astro';
+import { getCollection } from 'astro:content';
+import { isVisible } from '../lib/content';
+
+const puzzles = await getCollection('puzzles', isVisible);
+const hands = await getCollection('bridge', isVisible);
+const games = await getCollection('games', isVisible);
+const explorations = (await getCollection('projects', isVisible))
+  .filter((p) => p.data.group === 'exploration')
+  .sort((a, b) => a.data.order - b.data.order);
+
+const count = (n: number, one: string, many: string) => (n === 0 ? 'First entries soon' : `${n} ${n === 1 ? one : many}`);
+
+const corners = [
+  {
+    href: '/puzzles/',
+    name: 'Puzzles',
+    text: 'Probability and logic problems I’ve enjoyed, with hints, full solutions and an answer checker.',
+    count: count(puzzles.length, 'puzzle', 'puzzles'),
+    fill: 'primary',
+  },
+  {
+    href: '/bridge/',
+    name: 'Bridge',
+    text: 'A diary of hands worth remembering: the deal, the auction, and what happened at the table.',
+    count: count(hands.length, 'hand', 'hands'),
+    fill: 'second',
+  },
+  {
+    href: '/games/',
+    name: 'Daily games',
+    text: 'My results in Connections, Wordle and other daily puzzles, with running stats.',
+    count: count(games.length, 'result', 'results'),
+    fill: 'third',
+  },
+];
+---
+
+<Base title="Fun" description="Puzzles, a bridge diary, daily game results, and side projects built to learn something.">
+  <div class="page">
+    <h1 class="page-title">Fun</h1>
+    <p class="page-lede">What I do when I’m not studying: puzzles, bridge and daily games, plus a few things I built to learn a subject properly.</p>
+
+    <ul class="corners page-body">
+      {
+        corners.map((c) => (
+          <li>
+            <a class={`corner block ${c.fill}`} href={c.href}>
+              <span class="name">{c.name}</span>
+              <span class="text">{c.text}</span>
+              <span class="count">{c.count}</span>
+            </a>
+          </li>
+        ))
+      }
+    </ul>
+
+    {
+      explorations.length > 0 && (
+        <section class="explorations" id="explorations" aria-labelledby="explorations-title">
+          <h2 id="explorations-title">Explorations</h2>
+          <p class="intro">Projects I took on outside my courses, to understand a subject by building something in it.</p>
+          <div class="grid">
+            {explorations.map((p, i) => (
+              <ProjectCard project={p} fill={(['third', 'primary', 'second'] as const)[i % 3]} />
+            ))}
+          </div>
+        </section>
+      )
+    }
+  </div>
+</Base>
+
+<style>
+  .corners { list-style: none; margin-inline: 0; padding: 0; display: grid; gap: 1.25rem; max-inline-size: 60rem; }
+  .corner {
+    display: grid; gap: .35rem 2rem; align-items: center;
+    padding: clamp(1.1rem, 3vw, 1.75rem) clamp(1.1rem, 3vw, 2rem);
+    color: var(--on); text-decoration: none;
+  }
+  @media (width > 760px) { .corner { grid-template-columns: 15rem minmax(0, 1fr) auto; } }
+  .corner.primary { background: var(--primary); }
+  .corner.second { background: var(--second); }
+  .corner.third { background: var(--third); }
+  .corner:hover { color: var(--on); transform: translate(-2px, -2px); box-shadow: calc(var(--lift) + 3px) calc(var(--lift) + 3px) 0 var(--shade); }
+  .corner.primary:hover { background: var(--primary); }
+  .corner.second:hover { background: var(--second); }
+  .corner.third:hover { background: var(--third); }
+  @media (prefers-reduced-motion: no-preference) { .corner { transition: transform 120ms ease-out, box-shadow 120ms ease-out; } }
+  .name { font-size: var(--step-2); font-weight: 900; font-stretch: 120%; line-height: 1.05; }
+  .text { max-inline-size: 52ch; font-weight: 500; }
+  .count { font-weight: 800; font-size: var(--step--1); white-space: nowrap; }
+  .count::after { content: ' →'; }
+
+  .explorations { margin-block-start: clamp(3.5rem, 7vw, 5rem); display: grid; grid-template-columns: minmax(0, 1fr); gap: 1rem; scroll-margin-block-start: 2rem; }
+  h2 { font-size: var(--step-2); font-weight: 900; font-stretch: 120%; }
+  .intro { color: var(--muted); max-inline-size: 60ch; }
+  .grid { display: grid; gap: 1.5rem; grid-template-columns: minmax(0, 1fr); max-inline-size: 48rem; margin-block-start: .5rem; }
+</style>

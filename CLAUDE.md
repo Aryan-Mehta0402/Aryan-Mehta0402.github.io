@@ -12,10 +12,11 @@ Astro 7 static site, published to GitHub Pages by `.github/workflows/deploy.yml`
 ## Layout
 
 - `src/site.config.ts`: name, links, email, photo path, menu, game definitions.
+- Projects have a `group`: `research` and `course` appear on `/projects/`, `exploration` (things built on Aryan's own to learn) on `/fun/`. `course:` and `people:` (instructor or mentors) feed the card band and the facts box.
 - `src/content/{projects,posts,puzzles,bridge}/*.md` and `src/data/{games,updates,courses}.yaml`: all content. The content skills in `.claude/skills/` describe each format. Update dates can be a day, a month or a year (`when` in `src/content.config.ts`).
 - `src/data/cv.ts`: education, research, course projects and skills from Aryan's resume. The About and CV pages read it; the CV page also lists award updates and `highlight: true` courses.
 - `src/lib/`: `bridge.ts` (PBN parsing, auction layout), `games.ts` (share-text parsing), `vix.ts` (chart data), `content.ts` (draft filter, date formatting), `rehype-reveal.mjs` (Hint/Solution/Answer headings become `<details class="reveal">` in puzzles and bridge; `!S !H !D !C` become suit symbols).
-- `src/components/`: `Header` (menu; folds behind a button under 760px), `Footer`, `VixChart` and `VariantPlot` (volatility charts, currently unused), `Puzzle` (answer check, solved state in localStorage), `BridgeDeal`, `Updates`, `DevNote` (dev-only TODO box).
+- `src/components/`: `Header` (menu; folds behind a button under 760px), `Footer`, `ProjectCard` (used by `/projects/` and `/fun/`), `VixChart` and `VariantPlot` (volatility charts, currently unused), `Puzzle` (answer check, solved state in localStorage), `BridgeDeal`, `Updates`, `DevNote` (dev-only TODO box).
 - `src/styles/global.css`: colour tokens by role (`--paper`, `--sheet`, `--ink`, `--muted`, `--line`, `--shade`, `--on`, `--primary`, `--second`, `--third`), the outlined `.block` shape, `.btn` (with `.primary`, `.second`, `.third`), prose and list styles.
 - `src/data/vix-replica.csv`: exported from the private NIFTY volatility engine repo (`reports/surface/vix_replica_variants.csv`, column `all_traded_roll2`). Never edit by hand.
 

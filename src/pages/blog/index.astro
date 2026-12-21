@@ -6,10 +6,10 @@ import { isVisible, byDateDesc, formatDate, isoDate } from '../../lib/content';
 const posts = (await getCollection('posts', isVisible)).sort(byDateDesc);
 ---
 
-<Base title="Writing" description="Notes on projects, markets, puzzles and things I'm learning.">
+<Base title="Blog" description="Notes on projects, puzzles, bridge and things I'm learning.">
   <div class="page">
-    <h1 class="page-title">Writing</h1>
-    <p class="page-lede">Notes on projects, markets, puzzles and whatever I’m learning. <a href="/rss.xml">RSS</a> if you want new posts.</p>
+    <h1 class="page-title">Blog</h1>
+    <p class="page-lede">Notes on projects, puzzles, bridge and whatever I’m learning. <a href="/rss.xml">RSS</a> if you want new posts.</p>
     <div class="page-body">
       {
         posts.length === 0 ? (

@@ -269,6 +269,7 @@
   area: AI and ML
   highlight: true
   note: Built DQN agents for MountainCar and Pong, and policy-gradient agents for CartPole and LunarLander.
+  link: /projects/reinforcement-learning/
 
 - code: AI4000
   name: Robotics

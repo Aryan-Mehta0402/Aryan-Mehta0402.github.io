@@ -177,13 +177,13 @@ const cSuit = cm && cm[2].length === 1 && cm[2].toUpperCase() !== 'N' ? (cm[2].t
   .hand { min-inline-size: 6.5rem; }
   .hand .seat { font-size: var(--step--1); color: var(--muted); }
   .hand .hcp { color: var(--muted); }
-  .hand.you .seat { color: var(--green); font-weight: 560; }
+  .hand.you .seat { color: var(--second); font-weight: 700; }
   .cards { list-style: none; padding: 0; margin: .15rem 0 0; line-height: 1.4; white-space: nowrap; }
   .cards .suit { display: inline-block; inline-size: 1.1em; }
   .face-down, .unknown { margin-block-start: .25rem; color: var(--muted); font-style: normal; }
   .table {
     grid-area: table; position: relative; inline-size: 4.75rem; aspect-ratio: 1;
-    background: var(--green); border-radius: 4px; color: var(--paper); font-size: .8rem; font-weight: 560;
+    background: var(--green); border: 2px solid var(--line); border-radius: 6px; color: var(--ink); font-size: .8rem; font-weight: 700;
   }
   .table span { position: absolute; }
   .table .vul { color: #ffb4ab; }

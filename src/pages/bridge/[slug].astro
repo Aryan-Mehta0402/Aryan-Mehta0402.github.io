@@ -22,7 +22,7 @@ const d = deal.data;
       {d.tags.length > 0 && <span>{d.tags.join(', ')}</span>}
       {d.sample && <span class="sample-label">Sample, replace with your own</span>}
     </p>
-    <h1 class="page-title">{d.title}</h1>
+    <h1 class:list={['page-title', { long: d.title.length > 20 }]}>{d.title}</h1>
     <div class="page-body">
       <BridgeDeal {...d} where={deal.id} />
       <div class="prose story">

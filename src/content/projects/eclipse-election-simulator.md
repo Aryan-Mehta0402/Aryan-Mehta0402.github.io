@@ -1,11 +1,15 @@
 ---
-title: Eclipse, a multi-agent election simulator
+title: Eclipse election simulator
 summary: Simulates hundreds of moving voters and seven ways of influencing an election, from the command line or in the browser with no install.
+group: course
+course: AI3403 Multi-Agent Systems
 role: Team project
+period: Jul–Nov 2026
 tools: [Python, Pyodide, JavaScript]
 repo: https://github.com/splittersplatter/Multi_Agent_System
-order: 4
+order: 1
 todo:
+  - Confirm this was the AI3403 course project, and add the instructor as `people:`.
   - Add your role and teammates.
   - If the browser version is published on GitHub Pages, add its address as `demo:`.
 ---

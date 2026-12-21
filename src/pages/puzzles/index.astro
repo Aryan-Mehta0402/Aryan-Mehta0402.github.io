@@ -23,7 +23,7 @@ const levels = (['easy', 'medium', 'hard'] as const).filter((l) => puzzles.some(
     <div class="page-body layout">
       <aside class="controls" aria-label="Filter puzzles">
         <p class="progress" data-progress>{puzzles.length} puzzles</p>
-        <button type="button" class="btn" data-random>Give me a random unsolved one</button>
+        <button type="button" class="btn second" data-random>Give me a random unsolved one</button>
 
         <fieldset>
           <legend>Difficulty</legend>
@@ -73,25 +73,24 @@ const levels = (['easy', 'medium', 'hard'] as const).filter((l) => puzzles.some(
     .controls { position: sticky; inset-block-start: 1.5rem; }
   }
   .controls { display: grid; gap: 1.25rem; align-content: start; }
-  .progress { font-size: var(--step-1); font-weight: 560; }
+  .progress { font-size: var(--step-1); font-weight: 850; font-stretch: 112%; }
   fieldset { border: 0; padding: 0; margin: 0; display: grid; gap: .5rem; }
   legend { font-size: var(--step--1); color: var(--muted); padding: 0; margin-block-end: .5rem; }
   .choices { display: flex; flex-wrap: wrap; gap: .4rem; }
   .chip {
-    min-block-size: 40px; padding: .3rem .8rem; border-radius: 3px; cursor: pointer;
-    font: inherit; font-size: var(--step--1); color: var(--ink); background: transparent; border: 1.5px solid var(--line);
+    min-block-size: 40px; padding: .3rem .85rem; border-radius: 999px; cursor: pointer;
+    font: inherit; font-weight: 650; font-size: var(--step--1); color: var(--ink); background: var(--sheet); border: 2.5px solid var(--line);
   }
-  .chip:hover { border-color: var(--ink); }
+  .chip:hover { background: var(--third); color: var(--on); }
   @media (max-width: 960px) {
     .choices { flex-wrap: nowrap; overflow-x: auto; padding-block-end: .25rem; scrollbar-width: thin; }
     .chip { flex: none; }
   }
-  .chip[aria-pressed="true"] { background: var(--ink); border-color: var(--ink); color: var(--paper); }
+  .chip[aria-pressed="true"] { background: var(--primary); color: var(--on); box-shadow: 3px 3px 0 var(--shade); }
   .toggle { display: flex; gap: .6rem; align-items: center; min-block-size: 44px; font-size: var(--step--1); cursor: pointer; }
-  .toggle input { inline-size: 1.15rem; block-size: 1.15rem; accent-color: var(--green); margin: 0; }
+  .toggle input { inline-size: 1.15rem; block-size: 1.15rem; accent-color: var(--primary); margin: 0; }
   .small { font-size: var(--step--1); }
-  .list { border-block-start: 1px solid var(--line); }
-  .list > :global(.puzzle) { border-block-end: 1px solid var(--line); }
+  .list { display: grid; gap: 1.75rem; }
   .list > :global(.puzzle[hidden]) { display: none; }
 </style>
 

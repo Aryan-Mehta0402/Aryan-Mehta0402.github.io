@@ -1,13 +1,16 @@
 ---
-title: Reasoning trajectories, human or AI?
+title: LLM reasoning and safety
 summary: Two classifiers for step-by-step maths reasoning. One tells human from model-written solutions; the other flags unsafe steps.
+group: course
+course: AI3703 Natural Language Processing
+people: Prof. Maunendra DeSarkar
 role: Group project
+period: Jan–Jun 2026
 tools: [Python, PyTorch, Hugging Face Transformers, scikit-learn]
 repo: https://github.com/Saran416/Assessing-Reasoning-Trajectory
-order: 2
+order: 3
 todo:
   - Say what you built in the team (role field and a line in the text), and credit your teammates by name.
-  - Add the course name and semester to `period`.
 ---
 
 The project analyses reasoning trajectories for maths problems with two goals: say whether a solution was written by a person or a language model, and judge whether a model’s reasoning contains unsafe content.

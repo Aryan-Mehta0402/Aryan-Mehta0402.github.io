@@ -12,6 +12,12 @@ const projects = defineCollection({
   schema: z.object({
     title: z.string(),
     summary: z.string(),
+    // research and course projects go on /projects; explorations (things built to learn something) on /fun.
+    group: z.enum(['research', 'course', 'exploration']).default('course'),
+    // For course projects: the course, e.g. 'AI3603 Computer Vision'.
+    course: z.string().optional(),
+    // Instructor for a course project, mentors for research.
+    people: z.string().optional(),
     // Shown on the project list and the project page, e.g. 'Solo', 'Team of 3, I built the model'.
     role: z.string().optional(),
     period: z.coerce.string().optional(),

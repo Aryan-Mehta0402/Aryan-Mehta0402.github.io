@@ -20,7 +20,7 @@ const d = post.data;
       {d.tags.length > 0 && <span>{d.tags.join(', ')}</span>}
       {(d.draft || d.sample) && <span class="sample-label">{d.sample ? 'Sample' : 'Draft'}</span>}
     </p>
-    <h1 class="page-title">{d.title}</h1>
+    <h1 class:list={['page-title', { long: d.title.length > 20 }]}>{d.title}</h1>
     {d.summary && <p class="page-lede">{d.summary}</p>}
     <div class="page-body prose">
       <Content />

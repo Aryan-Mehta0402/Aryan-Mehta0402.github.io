@@ -12,42 +12,52 @@ export async function getStaticPaths() {
 const { project } = Astro.props;
 const { Content } = await render(project);
 const d = project.data;
+const back = d.group === 'exploration' ? { href: '/fun/#explorations', label: 'Back to Fun' } : { href: '/projects/', label: 'All projects' };
+const peopleLabel = d.group === 'research' ? 'Mentors' : 'Instructor';
+const kind = { research: 'Research', course: 'Course project', exploration: 'Exploration' }[d.group];
 ---
 
 <Base title={d.title} description={d.summary} type="article">
   <article class="page">
-    <h1 class="page-title">{d.title}</h1>
+    <h1 class:list={['page-title', { long: d.title.length > 20 }]}>{d.title}</h1>
     <p class="page-lede">{d.summary}</p>
-    <dl class="facts">
+
+    <dl class="facts block">
+      <div><dt>Type</dt><dd>{kind}</dd></div>
+      {d.course && (<div><dt>Course</dt><dd>{d.course}</dd></div>)}
+      {d.people && (<div><dt>{peopleLabel}</dt><dd>{d.people}</dd></div>)}
       {d.role && (<div><dt>Role</dt><dd>{d.role}</dd></div>)}
       {d.period && (<div><dt>When</dt><dd>{d.period}</dd></div>)}
       {d.tools.length > 0 && (<div><dt>Tools</dt><dd>{d.tools.join(', ')}</dd></div>)}
-      {
-        (d.repo || d.demo || d.report) && (
-          <div>
-            <dt>Links</dt>
-            <dd class="links">
-              {d.repo && <a href={d.repo}>Code</a>}
-              {d.demo && <a href={d.demo}>Live demo</a>}
-              {d.report && <a href={d.report}>Report (PDF)</a>}
-            </dd>
-          </div>
-        )
-      }
     </dl>
+
+    {
+      (d.repo || d.demo || d.report) && (
+        <p class="actions">
+          {d.repo && <a class="btn primary" href={d.repo}>View the code</a>}
+          {d.demo && <a class="btn second" href={d.demo}>Live demo</a>}
+          {d.report && <a class="btn third" href={d.report}>Report (PDF)</a>}
+        </p>
+      )
+    }
+
     <DevNote items={d.todo} />
     <div class="page-body prose">
       <Content />
     </div>
-    <p class="back"><a href="/projects/">All work</a></p>
+    <p class="back"><a class="btn" href={back.href}>{back.label}</a></p>
   </article>
 </Base>
 
 <style>
-  .facts { display: flex; flex-wrap: wrap; gap: 1rem clamp(1.5rem, 4vw, 4rem); margin-block-start: clamp(1.5rem, 3vw, 2.5rem); font-size: var(--step--1); }
-  .facts div { display: grid; gap: .15rem; max-inline-size: 34ch; align-content: start; }
+  .facts {
+    display: flex; flex-wrap: wrap; gap: 1rem clamp(1.5rem, 4vw, 3rem);
+    margin-block-start: clamp(1.75rem, 3vw, 2.5rem); padding: 1rem clamp(1rem, 2.5vw, 1.5rem);
+    max-inline-size: 60rem; font-size: var(--step--1);
+  }
+  .facts div { display: grid; gap: .1rem; max-inline-size: 34ch; align-content: start; }
   .facts dt { color: var(--muted); }
-  .facts dd { margin: 0; }
-  .links { display: flex; gap: 1rem; flex-wrap: wrap; }
+  .facts dd { margin: 0; font-weight: 650; }
+  .actions { display: flex; flex-wrap: wrap; gap: 1rem; margin-block-start: 1.5rem; }
   .back { margin-block-start: clamp(3rem, 6vw, 5rem); }
 </style>

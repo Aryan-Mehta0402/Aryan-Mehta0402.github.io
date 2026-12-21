@@ -118,19 +118,28 @@ const days = [...new Set(plays.map((p) => isoDate(p.data.date)))];
 </Base>
 
 <style>
-  .totals { display: flex; flex-wrap: wrap; gap: 1.5rem clamp(2rem, 6vw, 6rem); margin: 0 0 clamp(2.5rem, 6vw, 5rem); }
-  .totals div { display: grid; gap: .25rem; }
-  .totals dt { font-size: var(--step-1); font-weight: 560; }
+  .totals { display: flex; flex-wrap: wrap; gap: 1.25rem; margin: 0 0 clamp(2.5rem, 6vw, 4rem); }
+  .totals div {
+    display: grid; gap: .25rem; min-inline-size: 14rem; padding: 1rem 1.25rem;
+    background: var(--sheet); border: var(--edge) solid var(--line); border-radius: var(--round); box-shadow: var(--lift) var(--lift) 0 var(--shade);
+  }
+  .totals div:nth-child(3n + 1) { border-block-start: 10px solid var(--primary); }
+  .totals div:nth-child(3n + 2) { border-block-start: 10px solid var(--second); }
+  .totals div:nth-child(3n) { border-block-start: 10px solid var(--third); }
+  .totals dt { font-size: var(--step-1); font-weight: 850; font-stretch: 112%; }
   .totals dd { margin: 0; color: var(--muted); font-variant-numeric: tabular-nums; }
   .totals strong { color: var(--ink); font-weight: 600; }
   .detail { display: block; font-size: var(--step--1); }
-  .log { list-style: none; padding: 0; margin: 0; border-block-start: 1px solid var(--line); }
-  .log > li { display: grid; gap: 1rem 3rem; padding-block: 1.5rem; border-block-end: 1px solid var(--line); }
+  .log { list-style: none; padding: 0; margin: 0; display: grid; gap: 1.25rem; max-inline-size: 60rem; }
+  .log > li {
+    display: grid; gap: 1rem 3rem; padding: 1.25rem clamp(1rem, 3vw, 1.75rem);
+    background: var(--sheet); border: var(--edge) solid var(--line); border-radius: var(--round); box-shadow: var(--lift) var(--lift) 0 var(--shade);
+  }
   @media (width > 760px) { .log > li { grid-template-columns: 10rem minmax(0, 1fr); } }
-  .log h2 { font-size: var(--step-0); font-weight: 560; }
+  .log h2 { font-size: var(--step-0); font-weight: 800; }
   .day { display: flex; flex-wrap: wrap; gap: 2rem 3rem; }
   .play { display: grid; gap: .6rem; align-content: start; }
-  .play h3 { font-size: var(--step-0); font-weight: 560; }
+  .play h3 { font-size: var(--step-0); font-weight: 800; }
   .grid { display: grid; gap: 4px; inline-size: max-content; }
   .grid-row { display: flex; gap: 4px; }
   .sq { inline-size: 1.4rem; block-size: 1.4rem; border-radius: 3px; display: inline-block; }

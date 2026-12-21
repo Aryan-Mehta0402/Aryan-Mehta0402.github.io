@@ -1,6 +1,6 @@
 # aryan-mehta0402.github.io
 
-My personal site: projects, a CV, writing, a puzzle collection, a bridge diary and a log of daily games.
+My personal site: projects, courses, a CV, a blog, a puzzle collection, a bridge diary and a log of daily games.
 Built with [Astro](https://astro.build) and published to GitHub Pages on every push to `main`.
 
 ## Run it locally
@@ -26,8 +26,8 @@ The site is then at https://aryan-mehta0402.github.io.
 | --- | --- | --- |
 | Name, links, email, photo path, menu | `src/site.config.ts` | everywhere |
 | Photo | `public/images/me.jpg` | home page |
-| CV | `public/cv.pdf` | `/cv/` |
-| Projects | `src/content/projects/*.md` | `/projects/<file name>/` |
+| CV | `src/data/cv.ts` (and `public/cv.pdf` for a download button) | `/cv/`, `/about/` |
+| Projects | `src/content/projects/*.md` (`group: research`, `course` or `exploration`) | `/projects/`, explorations on `/fun/`; each at `/projects/<file name>/` |
 | Posts | `src/content/posts/*.md` | `/blog/<file name>/`, `/rss.xml` |
 | Puzzles | `src/content/puzzles/*.md` | `/puzzles/<file name>/` |
 | Bridge hands | `src/content/bridge/*.md` | `/bridge/<file name>/` |
