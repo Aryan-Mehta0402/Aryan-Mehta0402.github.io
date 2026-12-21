@@ -61,8 +61,8 @@ const isCurrent = (item: { href: string; also?: readonly string[] }) =>
     background: var(--sheet); border: 2.5px solid var(--ink); border-radius: var(--round-s);
     box-shadow: 3px 3px 0 var(--ink);
   }
-  nav a:hover { background: var(--sky); }
-  nav a[aria-current='page'] { background: var(--sun); }
+  nav a:hover { background: var(--cobalt); }
+  nav a[aria-current='page'] { background: var(--mustard); }
   @media (prefers-reduced-motion: no-preference) {
     nav a { transition: transform 120ms ease-out, box-shadow 120ms ease-out; }
     nav a:hover { transform: translate(-1px, -1px); box-shadow: 4px 4px 0 var(--ink); }
@@ -70,7 +70,7 @@ const isCurrent = (item: { href: string; also?: readonly string[] }) =>
 
   .menu-toggle {
     display: none; min-block-size: 42px; padding: .3em .95em; font: inherit; font-weight: 700; font-size: var(--step--1);
-    background: var(--sun); border: 2.5px solid var(--ink); border-radius: var(--round-s); box-shadow: 3px 3px 0 var(--ink); cursor: pointer;
+    background: var(--mustard); border: 2.5px solid var(--ink); border-radius: var(--round-s); box-shadow: 3px 3px 0 var(--ink); cursor: pointer;
   }
 
   @media (max-width: 760px) {

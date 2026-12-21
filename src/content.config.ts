@@ -110,4 +110,29 @@ const updates = defineCollection({
   }),
 });
 
-export const collections = { projects, posts, puzzles, bridge, games, updates };
+// Courses: one entry per course in src/data/courses.yaml, grouped by semester on /courses.
+const courses = defineCollection({
+  loader: file('./src/data/courses.yaml', {
+    parser: (text) =>
+      ((parseYaml(text) ?? []) as Record<string, unknown>[]).map((entry, i) => ({ id: `c${i}`, ...entry })),
+  }),
+  schema: z.object({
+    name: z.string(),
+    code: z.coerce.string().optional(),
+    // Semester number at university. Leave out for online or self-study courses.
+    semester: z.number().int().positive().optional(),
+    // Optional label shown next to the semester, e.g. "Monsoon 2025".
+    term: z.coerce.string().optional(),
+    // Where it was taken; leave out for courses at your university.
+    where: z.string().optional(),
+    area: z.string().optional(),
+    credits: z.number().optional(),
+    // Shown only if showGrades is true in src/site.config.ts.
+    grade: z.coerce.string().optional(),
+    note: z.string().optional(),
+    link: z.string().optional(),
+    sample: z.boolean().default(false),
+  }),
+});
+
+export const collections = { projects, posts, puzzles, bridge, games, updates, courses };

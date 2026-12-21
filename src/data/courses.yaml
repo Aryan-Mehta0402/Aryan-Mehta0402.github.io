@@ -1,0 +1,31 @@
+# Courses for /courses, grouped by semester (newest first), then online courses.
+# Only `name` is required. Grades show only if showGrades is true in src/site.config.ts.
+#
+# - code: AI1001            # optional
+#   name: Course name
+#   semester: 1             # leave out for online / self-study courses
+#   term: Monsoon 2025      # optional label next to the semester
+#   area: Machine learning  # optional; used for the filter buttons
+#   credits: 3              # optional
+#   grade: A                # optional
+#   note: One line on what it covered or what you built.   # optional
+#   link: https://...       # optional: course page, notes or your assignment repo
+#   where: Coursera         # only for courses not at your university
+
+# The three entries below only show the layout in `npm run dev`. Delete them when you add real courses.
+- code: XX1010
+  name: Example course in mathematics
+  semester: 1
+  term: Example term
+  area: Mathematics
+  sample: true
+- code: XX2020
+  name: Example course in machine learning
+  semester: 2
+  area: Machine learning
+  note: A line on what the course covered or what you built for it.
+  sample: true
+- name: Example online course
+  where: Example provider
+  area: Machine learning
+  sample: true

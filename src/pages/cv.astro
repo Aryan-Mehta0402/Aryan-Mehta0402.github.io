@@ -13,27 +13,35 @@ const hasPdf = fs.existsSync(path.join(process.cwd(), 'public', site.cvPath.repl
   <div class="page">
     <h1 class="page-title">CV</h1>
     <p class="page-lede">
-      {hasPdf ? 'One page, as a PDF.' : 'The PDF goes up here shortly.'}
-      {site.cvUpdated && ` Last updated ${site.cvUpdated}.`}
+      {hasPdf ? 'My CV as a PDF.' : 'My CV goes up here shortly.'}
+      {hasPdf && site.cvUpdated && ` Last updated ${site.cvUpdated}.`}
     </p>
-    <DevNote items={hasPdf ? [] : ['Copy your CV to public/cv.pdf. This page and the menu link pick it up automatically.']} />
+    <DevNote
+      items={[
+        hasPdf ? '' : 'Copy your CV to public/cv.pdf. This page and the home-page button pick it up automatically.',
+        site.cvUpdated ? '' : 'Set cvUpdated in src/site.config.ts (for example "January 2027") so readers know it is current.',
+      ].filter(Boolean)}
+    />
+
     <div class="page-body">
       {
         hasPdf ? (
           <>
-            <p class="actions">
-              <a class="btn" href={site.cvPath} download>Download PDF</a>
-              <a class="btn quiet" href={site.cvPath}>Open in a new tab</a>
-            </p>
-            <object class="pdf" data={site.cvPath} type="application/pdf" aria-label="CV (PDF)">
-              <p>
-                Your browser can’t show the PDF here. <a href={site.cvPath}>Open the CV</a>.
-              </p>
-            </object>
+            <div class="actions">
+              <a class="btn mustard" href={site.cvPath} download="Aryan-Mehta-CV.pdf">Download PDF</a>
+              <a class="btn" href={site.cvPath} target="_blank" rel="noopener">Open in a new tab</a>
+            </div>
+            <div class="viewer block">
+              <object data={site.cvPath} type="application/pdf" aria-label={`CV of ${site.name} (PDF)`}>
+                <p class="fallback">
+                  Your browser can’t show the PDF here. <a href={site.cvPath}>Open the CV</a> instead.
+                </p>
+              </object>
+            </div>
           </>
         ) : (
           <p class="empty">
-            Meanwhile, the <a href="/projects/">work page</a> covers the main projects
+            In the meantime, my <a href="/projects/">projects</a> and <a href="/courses/">courses</a> cover most of it
             {site.email ? <>, and you can <a href={`mailto:${site.email}`}>email me</a> for a copy.</> : '.'}
           </p>
         )
@@ -43,7 +51,10 @@ const hasPdf = fs.existsSync(path.join(process.cwd(), 'public', site.cvPath.repl
 </Base>
 
 <style>
-  .actions { display: flex; flex-wrap: wrap; gap: .75rem; margin-block-end: 1.5rem; }
-  .pdf { inline-size: 100%; max-inline-size: 60rem; block-size: min(130vh, 80rem); border: 1px solid var(--line); background: var(--sheet); }
-  @media (max-width: 760px) { .pdf { display: none; } }
+  .actions { display: flex; flex-wrap: wrap; gap: 1rem 1.25rem; margin-block-end: clamp(1.75rem, 3vw, 2.5rem); }
+  .viewer { max-inline-size: 60rem; overflow: hidden; padding: 0; }
+  .viewer object { display: block; inline-size: 100%; block-size: min(125vh, 78rem); }
+  .fallback { padding: 1.5rem; }
+  /* Phones open PDFs in their own viewer, so the buttons are enough there. */
+  @media (max-width: 760px) { .viewer { display: none; } }
 </style>

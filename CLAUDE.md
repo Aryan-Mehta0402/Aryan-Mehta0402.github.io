@@ -20,10 +20,10 @@ Astro 7 static site, published to GitHub Pages by `.github/workflows/deploy.yml`
 
 ## Rules
 
-- **Never invent facts about Aryan**: roles, teammates, results, employers, awards, dates. Use only what is in the repos or what he says; leave a `todo:` item or a `DevNote` for anything missing.
-- Keep his email out of the code unless he adds it himself in `site.config.ts`.
+- **Never invent facts about Aryan**: roles, teammates, results, employers, awards, dates. Use only what is in the repos or what Aryan says; leave a `todo:` item or a `DevNote` for anything missing.
+- Keep Aryan's email out of the code unless Aryan adds it to `site.config.ts`.
 - `draft: true` / `sample: true` hide content from the live build (`src/lib/content.ts`). New posts start as drafts.
-- Design (chosen by Aryan: "bold and playful"): cream squared-paper background, black 3px outlines with offset block shadows, three bright inks (`--sun` yellow, `--pink`, `--sky`), Archivo throughout (expanded width for headings). The home page is an intro plus announcements only; projects, courses, blog and the fun pages each live on their own page. Keep it neat: sentence case, no eyebrow labels, uppercase mono tags, card trios, glows or numbered markers. He is redesigning step by step: show screenshots and wait for feedback before moving to the next page.
+- Design (chosen by Aryan: "bold and playful", palette "card table"): pale felt-green squared paper (`--paper`), black 3px outlines with offset block shadows, three bright inks (`--mustard`, `--coral`, `--cobalt`), Archivo throughout (expanded width for headings). Not the cream/yellow/pink/cyan of the site that inspired it. The home page is an intro plus announcements only; projects, courses, blog and the fun pages each live on their own page. Keep it neat: sentence case, no eyebrow labels, uppercase mono tags, card trios, glows or numbered markers. Aryan is redesigning step by step: show screenshots and wait for feedback before moving to the next page.
 - Headings: two lines at most at 320px. Copy: plain, specific, no slogans (see `.claude/skills/taste-copywriting`).
 - Don't modify the upstream skills in `.claude/skills/` (Taste Skill, Anthropic's `frontend-design` and `theme-factory`, and Meng To's skills); they are copied unchanged from their repos.
 - Commit messages: short and plain, e.g. `Add puzzle: Two heads in a row`.

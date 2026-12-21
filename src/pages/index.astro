@@ -14,7 +14,7 @@ const updates = (await getCollection('updates'))
   .sort((a, b) => b.data.date.getTime() - a.data.date.getTime())
   .slice(0, 5);
 const month = new Intl.DateTimeFormat('en-GB', { month: 'short', year: 'numeric', timeZone: 'UTC' });
-const inks = ['sun', 'pink', 'sky'];
+const inks = ['mustard', 'coral', 'cobalt'];
 ---
 
 <Base>
@@ -31,12 +31,12 @@ const inks = ['sun', 'pink', 'sky'];
           my <a href="/blog/">blog</a>, and <a href="/fun/">a corner for puzzles, bridge hands and daily games</a>.
         </p>
         <div class="actions">
-          <a class="btn sun" href="/cv/">Read my CV</a>
+          <a class="btn mustard" href="/cv/">Read my CV</a>
           {
             site.email ? (
-              <a class="btn pink" href={`mailto:${site.email}`}>Email me</a>
+              <a class="btn coral" href={`mailto:${site.email}`}>Email me</a>
             ) : (
-              <a class="btn pink" href={site.github}>See my GitHub</a>
+              <a class="btn coral" href={site.github}>See my GitHub</a>
             )
           }
         </div>
@@ -65,7 +65,7 @@ const inks = ['sun', 'pink', 'sky'];
       items={[
         'Rewrite the two intro sentences in your own words (your year, what you are looking for next).',
         hasPhoto ? '' : 'Add a photo at public/images/me.jpg (portrait or square). It replaces the AM card.',
-        site.email ? '' : 'Add your email in src/site.config.ts; the pink button then becomes “Email me”.',
+        site.email ? '' : 'Add your email in src/site.config.ts; the second button then becomes “Email me”.',
       ].filter(Boolean)}
     />
 
@@ -117,10 +117,10 @@ const inks = ['sun', 'pink', 'sky'];
   .card { position: absolute; inset: 0; border: var(--edge) solid var(--ink); border-radius: 18px; box-shadow: 6px 6px 0 var(--ink); }
   .back { background-image: repeating-linear-gradient(45deg, transparent 0 9px, rgb(255 255 255 / .45) 9px 12px); }
   .back::after { content: ""; position: absolute; inset: 10px; border: 2px solid rgb(255 255 255 / .8); border-radius: 10px; }
-  .one { background-color: var(--sky); transform: translate(7%, -4%) rotate(8deg); }
-  .two { background-color: var(--pink); transform: translate(-7%, 2%) rotate(-8deg); }
+  .one { background-color: var(--cobalt); transform: translate(7%, -4%) rotate(8deg); }
+  .two { background-color: var(--coral); transform: translate(-7%, 2%) rotate(-8deg); }
   .face { background: var(--sheet); transform: rotate(-2deg); padding: 2.6rem 1.6rem; display: grid; }
-  .picture { border: 2.5px solid var(--ink); border-radius: 10px; overflow: hidden; background: var(--sun); display: grid; place-items: center; }
+  .picture { border: 2.5px solid var(--ink); border-radius: 10px; overflow: hidden; background: var(--mustard); display: grid; place-items: center; }
   .picture img { inline-size: 100%; block-size: 100%; object-fit: cover; display: block; }
   .monogram { font-weight: 900; font-stretch: 125%; font-size: clamp(3.5rem, 2rem + 5vw, 5.5rem); letter-spacing: -.04em; line-height: 1; }
   .index { position: absolute; display: grid; justify-items: center; font-weight: 900; font-size: 1.25rem; line-height: 1; gap: .1rem; }
@@ -148,8 +148,8 @@ const inks = ['sun', 'pink', 'sky'];
     justify-self: start; white-space: nowrap; font-weight: 750; font-size: var(--step--1); font-variant-numeric: tabular-nums;
     padding: .2em .6em; border: 2px solid var(--ink); border-radius: 8px;
   }
-  .date.sun { background: var(--sun); }
-  .date.pink { background: var(--pink); }
-  .date.sky { background: var(--sky); }
+  .date.mustard { background: var(--mustard); }
+  .date.coral { background: var(--coral); }
+  .date.cobalt { background: var(--cobalt); }
   @media (width <= 520px) { .news-list li { grid-template-columns: minmax(0, 1fr); gap: .5rem; } }
 </style>

@@ -1,0 +1,167 @@
+---
+import { getCollection } from 'astro:content';
+import Base from '../layouts/Base.astro';
+import DevNote from '../components/DevNote.astro';
+import { site } from '../site.config';
+import { isVisible } from '../lib/content';
+
+const courses = await getCollection('courses', isVisible);
+
+// One group per semester, newest first, then everything taken elsewhere.
+type Group = { key: string; title: string; sub?: string; items: typeof courses };
+const bySemester = new Map<number, typeof courses>();
+const elsewhere: typeof courses = [];
+for (const c of courses) {
+  if (c.data.semester) bySemester.set(c.data.semester, [...(bySemester.get(c.data.semester) ?? []), c]);
+  else elsewhere.push(c);
+}
+const groups: Group[] = [...bySemester.entries()]
+  .sort((a, b) => b[0] - a[0])
+  .map(([n, items]) => ({
+    key: `semester-${n}`,
+    title: `Semester ${n}`,
+    sub: items.find((c) => c.data.term)?.data.term,
+    items,
+  }));
+if (elsewhere.length) groups.push({ key: 'online', title: 'Online and self-study', items: elsewhere });
+
+const areas = [...new Set(courses.map((c) => c.data.area).filter(Boolean))] as string[];
+const inks = ['mustard', 'coral', 'cobalt'];
+const total = courses.length;
+---
+
+<Base title="Courses" description={`Courses ${site.name} has taken at ${site.university} and online.`}>
+  <div class="page">
+    <h1 class="page-title">Courses</h1>
+    <p class="page-lede">What I’ve studied at {site.university} and online, newest first.</p>
+
+    <DevNote
+      items={[
+        'Add your courses to src/data/courses.yaml (the format is at the top of the file), then delete the three example entries.',
+        'Grades are hidden. To show them, set showGrades: true in src/site.config.ts.',
+      ]}
+    />
+
+    <div class="page-body">
+      {
+        total === 0 ? (
+          <p class="empty">The course list goes up here shortly.</p>
+        ) : (
+          <>
+            {areas.length > 1 && (
+              <div class="filters" role="group" aria-label="Show courses by area" data-filters>
+                <button class="chip" type="button" aria-pressed="true" data-area="">
+                  All <span class="count">{total}</span>
+                </button>
+                {areas.map((a) => (
+                  <button class="chip" type="button" aria-pressed="false" data-area={a}>
+                    {a} <span class="count">{courses.filter((c) => c.data.area === a).length}</span>
+                  </button>
+                ))}
+              </div>
+            )}
+
+            <div class="groups">
+              {groups.map((g, i) => (
+                <section class="group block" aria-labelledby={g.key} data-group>
+                  <header class={`group-head ${inks[i % inks.length]}`}>
+                    <h2 id={g.key}>{g.title}</h2>
+                    {g.sub && <span class="term">{g.sub}</span>}
+                  </header>
+                  <ul class="list">
+                    {g.items.map((c) => (
+                      <li class="course" data-area={c.data.area ?? ''}>
+                        <span class="code">{c.data.code}</span>
+                        <div class="body">
+                          <p class="name">
+                            {c.data.link ? <a href={c.data.link}>{c.data.name}</a> : c.data.name}
+                            {c.data.sample && <span class="sample-label">Sample</span>}
+                          </p>
+                          {(c.data.note || c.data.where) && (
+                            <p class="note">
+                              {c.data.where && <span>{c.data.where}. </span>}
+                              {c.data.note}
+                            </p>
+                          )}
+                          <div class="meta">
+                            {c.data.area && <span class="area">{c.data.area}</span>}
+                            {c.data.credits && <span>{c.data.credits} credits</span>}
+                            {site.showGrades && c.data.grade && <span class="grade">Grade {c.data.grade}</span>}
+                          </div>
+                        </div>
+                      </li>
+                    ))}
+                  </ul>
+                </section>
+              ))}
+            </div>
+          </>
+        )
+      }
+    </div>
+  </div>
+</Base>
+
+<script>
+  // Area filter: hide courses from other areas, and semesters left empty.
+  const bar = document.querySelector<HTMLElement>('[data-filters]');
+  if (bar) {
+    const chips = [...bar.querySelectorAll<HTMLButtonElement>('[data-area]')];
+    bar.addEventListener('click', (e) => {
+      const chip = (e.target as HTMLElement).closest<HTMLButtonElement>('[data-area]');
+      if (!chip) return;
+      const area = chip.dataset.area ?? '';
+      chips.forEach((c) => c.setAttribute('aria-pressed', String(c === chip)));
+      document.querySelectorAll<HTMLElement>('[data-group]').forEach((group) => {
+        let shown = 0;
+        group.querySelectorAll<HTMLElement>('.course').forEach((li) => {
+          const show = !area || li.dataset.area === area;
+          li.hidden = !show;
+          if (show) shown++;
+        });
+        group.hidden = shown === 0;
+      });
+    });
+  }
+</script>
+
+<style>
+  .filters { display: flex; flex-wrap: wrap; gap: .6rem; margin-block-end: clamp(1.75rem, 3vw, 2.5rem); }
+  .chip {
+    display: inline-flex; align-items: center; gap: .45em; min-block-size: 42px; padding: .3em .9em;
+    font: inherit; font-weight: 650; font-size: var(--step--1); color: var(--ink);
+    background: var(--sheet); border: 2.5px solid var(--ink); border-radius: 999px; cursor: pointer;
+  }
+  .chip[aria-pressed='true'] { background: var(--mustard); box-shadow: 3px 3px 0 var(--ink); }
+  .chip:hover { background: var(--cobalt); }
+  .chip .count { font-variant-numeric: tabular-nums; font-weight: 500; }
+
+  .groups { display: grid; gap: clamp(1.75rem, 3.5vw, 2.75rem); max-inline-size: 56rem; }
+  .group { overflow: hidden; }
+  .group[hidden] { display: none; }
+  .group-head {
+    display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: .25rem 1.5rem;
+    padding: .9rem clamp(1rem, 3vw, 1.75rem); border-block-end: var(--edge) solid var(--ink);
+  }
+  .group-head.mustard { background: var(--mustard); }
+  .group-head.coral { background: var(--coral); }
+  .group-head.cobalt { background: var(--cobalt); }
+  .group-head h2 { font-size: var(--step-1); font-weight: 900; font-stretch: 120%; }
+  .term { font-weight: 600; font-size: var(--step--1); }
+
+  .list { list-style: none; margin: 0; padding: 0 clamp(1rem, 3vw, 1.75rem); }
+  .course { padding-block: 1rem; display: grid; grid-template-columns: minmax(0, 1fr); gap: .2rem 1rem; }
+  @media (width > 640px) { .course { grid-template-columns: 6rem minmax(0, 1fr); } }
+  .course + .course { border-block-start: 2px solid var(--ink); }
+  .course[hidden] { display: none; }
+  .code { font-weight: 800; font-variant-numeric: tabular-nums; padding-block-start: .1em; }
+  .code:empty { display: none; }
+  @media (width > 640px) { .code:empty { display: block; } }
+  .body { display: grid; gap: .35rem; }
+  .name { font-weight: 650; display: flex; flex-wrap: wrap; gap: .5rem; align-items: baseline; }
+  .note { color: var(--muted); max-inline-size: 60ch; font-size: var(--step--1); }
+  .meta { display: flex; flex-wrap: wrap; gap: .4rem 1rem; align-items: center; font-size: var(--step--1); color: var(--muted); }
+  .meta:empty { display: none; }
+  .area { color: var(--ink); font-weight: 600; padding: .05em .55em; border: 2px solid var(--ink); border-radius: 999px; background: var(--paper); }
+  .grade { color: var(--ink); font-weight: 700; }
+</style>

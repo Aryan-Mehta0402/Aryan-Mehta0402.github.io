@@ -33,6 +33,7 @@ The site is then at https://aryan-mehta0402.github.io.
 | Bridge hands | `src/content/bridge/*.md` | `/bridge/<file name>/` |
 | Daily game results | `src/data/games.yaml` | `/games/` |
 | Dated updates and achievements | `src/data/updates.yaml` | home page, `/about/` |
+| Courses | `src/data/courses.yaml` | `/courses/` |
 | Home page | `src/pages/index.astro` | `/` |
 | Colours and type | `src/styles/global.css` | |
 
@@ -68,6 +69,7 @@ Maths works everywhere with `$...$` and `$$...$$` (KaTeX).
 | `log-game` | Paste a Connections or Wordle share result |
 | `new-post` | Start or edit a post |
 | `add-update` | News, achievements, or a new "Right now" line |
+| `add-courses` | Turn a transcript or course list into the Courses page |
 
 | `frontend-design`, `theme-factory` | From [anthropics/skills](https://github.com/anthropics/skills/tree/main/skills) (Apache 2.0), unmodified. Design direction and colour themes. |
 | `no-ai-design-slop`, `audit-ai-design-slop`, `build-awwwards-quality-sites`, `animation-systems`, `staggered-word-reveal`, `scroll-progress-timeline`, `beautiful-shadows` | From [mengto/skills](https://github.com/mengto/skills) (MIT), unmodified. Picked from its 119 web-design skills; the rest are 3D, WebGL and video skills a personal site doesn't need. |

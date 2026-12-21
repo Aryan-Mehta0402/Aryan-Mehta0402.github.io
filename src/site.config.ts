@@ -17,6 +17,10 @@ export const site = {
   cvUpdated: '',
   // Put a square-ish photo at public/images/me.jpg; the home page picks it up.
   photo: '/images/me.jpg',
+  // University shown on the Courses page for courses without a `where`.
+  university: 'IIT Hyderabad',
+  // Show grades on the Courses page (only for courses that list one).
+  showGrades: false,
 };
 
 // One or two sentences on what you're doing right now. Shown on the home page; keep it current.

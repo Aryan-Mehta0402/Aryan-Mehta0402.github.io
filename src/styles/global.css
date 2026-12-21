@@ -9,15 +9,16 @@
 }
 
 :root {
-  /* Bold and playful: cream paper, black ink outlines, three bright inks. */
-  --paper: #fff6e3;      /* page */
+  /* Bold and playful, from the card table: pale felt-green paper, black ink outlines,
+     and three bright inks (mustard, coral red, cobalt blue). */
+  --paper: #edf2e6;      /* page */
   --sheet: #ffffff;      /* cards and panels */
   --ink: #141414;        /* text, outlines, block shadows */
-  --muted: #4d4a44;      /* secondary text, still AA on paper and white */
+  --muted: #46493f;      /* secondary text, still AA on paper and white */
   --line: #141414;
-  --sun: #ffd23f;        /* yellow: primary buttons, current page */
-  --pink: #ff86bd;
-  --sky: #45d0f0;
+  --mustard: #f5b83d;    /* primary buttons, current page */
+  --coral: #ff7a5c;      /* link underlines, second buttons */
+  --cobalt: #6c8cff;     /* hover, third accent */
   --grid: rgb(20 20 20 / 0.055);
 
   /* Older names still used by the puzzle and bridge components. */
@@ -61,8 +62,8 @@ h1, h2, h3, h4 { font-weight: 800; font-stretch: 112%; line-height: 1.08; margin
 p, ul, ol, dl, figure, table, pre, blockquote { margin: 0; }
 p { text-wrap: pretty; }
 
-a { color: inherit; text-decoration-thickness: 2px; text-underline-offset: .18em; text-decoration-color: var(--pink); }
-a:hover { text-decoration-color: var(--ink); background: color-mix(in srgb, var(--sun) 55%, transparent); }
+a { color: inherit; text-decoration-thickness: 2px; text-underline-offset: .18em; text-decoration-color: var(--coral); }
+a:hover { text-decoration-color: var(--ink); background: color-mix(in srgb, var(--mustard) 55%, transparent); }
 :focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; border-radius: 4px; }
 
 .skip { position: absolute; inset-inline-start: var(--side); inset-block-start: -4rem; background: var(--ink); color: var(--paper); padding: .5rem .75rem; z-index: 10; }
@@ -98,12 +99,12 @@ a:hover { text-decoration-color: var(--ink); background: color-mix(in srgb, var(
 }
 .btn:hover { background: var(--sheet); transform: translate(-1px, -1px); box-shadow: 6px 6px 0 var(--ink); }
 .btn:active { transform: translate(3px, 3px); box-shadow: 1px 1px 0 var(--ink); }
-.btn.sun, .btn.sun:hover { background: var(--sun); }
-.btn.pink, .btn.pink:hover { background: var(--pink); }
-.btn.sky, .btn.sky:hover { background: var(--sky); }
+.btn.mustard, .btn.mustard:hover { background: var(--mustard); }
+.btn.coral, .btn.coral:hover { background: var(--coral); }
+.btn.cobalt, .btn.cobalt:hover { background: var(--cobalt); }
 .btn.quiet { box-shadow: none; }
 .btn.quiet:hover { box-shadow: 3px 3px 0 var(--ink); }
-.btn[aria-pressed="true"] { background: var(--sun); }
+.btn[aria-pressed="true"] { background: var(--mustard); }
 @media (prefers-reduced-motion: no-preference) {
   .btn { transition: transform 120ms ease-out, box-shadow 120ms ease-out, background-color 120ms ease-out; }
 }
@@ -123,7 +124,7 @@ a:hover { text-decoration-color: var(--ink); background: color-mix(in srgb, var(
 .prose h2 + *, .prose h3 + * { margin-block-start: .7em; }
 .prose ul, .prose ol { padding-inline-start: 1.25em; }
 .prose li + li { margin-block-start: .35em; }
-.prose blockquote { padding: .25em 0 .25em 1em; border-inline-start: 6px solid var(--sky); }
+.prose blockquote { padding: .25em 0 .25em 1em; border-inline-start: 6px solid var(--cobalt); }
 .prose code { font-family: ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace; font-size: .88em; background: var(--sheet); padding: .1em .35em; border: 1.5px solid var(--ink); border-radius: 5px; }
 .prose pre { background: var(--sheet) !important; padding: 1rem 1.25rem; overflow-x: auto; border: var(--edge) solid var(--ink); border-radius: var(--round-s); font-size: .9rem; line-height: 1.5; }
 .prose pre code { background: none; padding: 0; border: 0; font-size: inherit; }
@@ -144,7 +145,7 @@ details.reveal > summary {
 details.reveal > summary::-webkit-details-marker { display: none; }
 details.reveal > summary::after {
   content: "Show"; font-weight: 600; font-size: var(--step--1);
-  padding: .1em .6em; border: 2px solid var(--ink); border-radius: 6px; background: var(--sun);
+  padding: .1em .6em; border: 2px solid var(--ink); border-radius: 6px; background: var(--mustard);
 }
 details.reveal[open] > summary::after { content: "Hide"; background: var(--sheet); }
 details.reveal[open] { background: var(--green-tint); padding: .25rem 1.25rem 1.25rem; border: var(--edge) solid var(--ink); border-radius: var(--round-s); }
@@ -154,7 +155,7 @@ details.reveal > summary + * { margin-block-start: .25em; }
 /* ---------- Dev-only notes ---------- */
 .dev-note { overflow-wrap: anywhere; margin-block: 1.5rem; padding: 1rem 1.25rem; background: #fff; border: 2px dashed #9a6b00; border-radius: var(--round-s); max-inline-size: var(--measure); font-size: var(--step--1); }
 .dev-note ul { margin: .4rem 0 0; padding-inline-start: 1.2em; }
-.sample-label { display: inline-block; font-size: var(--step--1); font-weight: 700; background: var(--sun); border: 2px solid var(--ink); padding: 0 .45em; border-radius: 6px; }
+.sample-label { display: inline-block; font-size: var(--step--1); font-weight: 700; background: var(--mustard); border: 2px solid var(--ink); padding: 0 .45em; border-radius: 6px; }
 
 /* ---------- Shared list rows (projects, posts, deals) ---------- */
 .rows { list-style: none; padding: 0; margin: 0; border-block-start: var(--edge) solid var(--ink); }
@@ -171,7 +172,7 @@ details.reveal > summary + * { margin-block-start: .25em; }
 .row-link .row-title { font-size: var(--step-1); font-weight: 800; font-stretch: 110%; line-height: 1.2; }
 .row-link .row-text { color: var(--muted); max-inline-size: 60ch; }
 .row-link .row-meta { color: var(--muted); font-size: var(--step--1); white-space: nowrap; }
-.row-link:hover .row-title { text-decoration: underline; text-decoration-thickness: 3px; text-decoration-color: var(--pink); text-underline-offset: .18em; }
+.row-link:hover .row-title { text-decoration: underline; text-decoration-thickness: 3px; text-decoration-color: var(--coral); text-underline-offset: .18em; }
 
 @media print {
   .site-head, .site-foot, .skip { display: none; }
