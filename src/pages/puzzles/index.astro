@@ -73,7 +73,7 @@ const levels = (['easy', 'medium', 'hard'] as const).filter((l) => puzzles.some(
     .controls { position: sticky; inset-block-start: 1.5rem; }
   }
   .controls { display: grid; gap: 1.25rem; align-content: start; }
-  .progress { font-size: var(--step-1); font-weight: 850; font-stretch: 112%; }
+  .progress { font-family: var(--display); font-style: italic; font-variation-settings: "SOFT" 100, "WONK" 1; font-size: var(--step-1); font-weight: 600; }
   fieldset { border: 0; padding: 0; margin: 0; display: grid; gap: .5rem; }
   legend { font-size: var(--step--1); color: var(--muted); padding: 0; margin-block-end: .5rem; }
   .choices { display: flex; flex-wrap: wrap; gap: .4rem; }

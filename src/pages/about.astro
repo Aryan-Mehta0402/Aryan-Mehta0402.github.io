@@ -12,9 +12,8 @@ const degree = education[0];
   <div class="page">
     <h1 class="page-title">About</h1>
     <p class="page-lede">
-      I’m a final-year B.Tech student in Artificial Intelligence at IIT Hyderabad, graduating in 2027. I do research on
-      soccer commentary generation with mentors at IIT Hyderabad and Microsoft, and I’ve played bridge for India at three
-      World Youth Bridge Championships.
+      I’m a final-year B.Tech student in Artificial Intelligence at IIT Hyderabad, graduating in 2027.
+      Lately I’ve been working on game theory and multi-agent systems, and on strategy and problem solving more generally.
     </p>
     <DevNote
       items={[
@@ -25,6 +24,34 @@ const degree = education[0];
 
     <div class="page-body layout">
       <div class="main">
+        <section aria-labelledby="focus">
+          <h2 id="focus">What I work on</h2>
+          <dl class="focus">
+            <div>
+              <dt>Game theory and multi-agent systems</dt>
+              <dd>
+                Last semester I took Game Theory and Mechanism Design and Multi-Agent Systems,
+                and worked on <a href="/projects/eclipse-election-simulator/">Eclipse</a>, an election simulator in which
+                hundreds of voters move, meet and react to polls.
+              </dd>
+            </div>
+            <div>
+              <dt>Strategy and problem solving</dt>
+              <dd>
+                Contract bridge, which I’ve played for India at three World Youth Bridge Championships.
+                I keep a <a href="/bridge/">diary of hands</a> worth remembering. I also collect <a href="/puzzles/">probability and logic puzzles</a>,
+                and play daily games like Connections, which I <a href="/games/">log here</a>.
+              </dd>
+            </div>
+            <div>
+              <dt>Machine learning and deep learning</dt>
+              <dd>
+                Courses and projects in deep learning, reinforcement learning, computer vision and NLP: <a href="/projects/edge-deepfake-detection/">deepfake detection on edge devices</a>, <a href="/projects/reasoning-trajectories/">LLM reasoning and safety</a>, <a href="/projects/reinforcement-learning/">reinforcement learning agents</a> and <a href="/projects/ml-from-scratch/">machine learning from scratch</a>.
+              </dd>
+            </div>
+          </dl>
+        </section>
+
         <section aria-labelledby="research">
           <h2 id="research">Research</h2>
           {
@@ -66,14 +93,6 @@ const degree = education[0];
           </dl>
         </section>
 
-        <section aria-labelledby="away">
-          <h2 id="away">Away from the desk</h2>
-          <p>
-            Bridge is the big one: I keep a <a href="/bridge/">diary of hands</a> worth remembering.
-            I also collect <a href="/puzzles/">puzzles</a>, mostly probability and logic,
-            and play daily word games like Connections, which I <a href="/games/">log here</a>.
-          </p>
-        </section>
       </div>
 
       <aside class="side" aria-labelledby="achievements">
@@ -105,13 +124,18 @@ const degree = education[0];
   @media (width > 980px) { .layout { grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); } }
   .main { display: grid; gap: clamp(2.5rem, 5vw, 3.5rem); }
   section, .side { display: grid; gap: 1rem; align-content: start; }
-  h2 { font-size: var(--step-2); font-weight: 900; font-stretch: 120%; }
-  h3 { font-size: var(--step-1); font-weight: 800; }
+  h2 { font-size: var(--step-2); }
+  h3 { font-size: var(--step-1); }
   .item { max-inline-size: var(--measure); }
   .with { color: var(--muted); font-size: var(--step--1); }
   ul { margin: 0; padding-inline-start: 1.2em; display: grid; gap: .5rem; }
   li::marker { color: var(--second); }
   .more { color: var(--muted); }
+  .focus { margin: 0; display: grid; gap: 1.25rem; max-inline-size: var(--measure); }
+  .focus dt { font-family: var(--display); font-style: italic; font-weight: 600; font-variation-settings: "SOFT" 100, "WONK" 1; font-size: var(--step-1); color: var(--primary); }
+  .focus div:nth-child(2) dt { color: var(--second); }
+  .focus div:nth-child(3) dt { color: var(--third); }
+  .focus dd { margin: .2rem 0 0; }
   .skills { display: grid; gap: .75rem; margin: 0; }
   .skills div { display: grid; gap: .15rem; }
   .skills dt { font-weight: 700; }

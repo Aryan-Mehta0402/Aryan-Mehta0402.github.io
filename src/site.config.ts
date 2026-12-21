@@ -5,7 +5,7 @@ export const site = {
   name: 'Aryan Mehta',
   // One line, used in <title>, link previews and the footer.
   description:
-    'Aryan Mehta studies Artificial Intelligence at IIT Hyderabad. Projects, courses, a blog, and a corner for puzzles, bridge and daily games.',
+    'Aryan Mehta studies Artificial Intelligence at IIT Hyderabad and works on game theory, multi-agent systems and machine learning. Projects, courses, a blog, and a corner for puzzles, bridge and daily games.',
   email: 'ai23btech11014@iith.ac.in',
   github: 'https://github.com/Aryan-Mehta0402',
   linkedin: 'https://www.linkedin.com/in/aryan-mehta-08651b286/',

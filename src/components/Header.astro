@@ -49,15 +49,15 @@ const isCurrent = (item: { href: string; also?: readonly string[] }) =>
     padding-block: .9rem;
   }
   .wordmark {
-    font-weight: 900; font-stretch: 125%; font-size: clamp(1.15rem, 1rem + .6vw, 1.45rem);
-    letter-spacing: -.02em; text-decoration: none; line-height: 1;
+    font-family: var(--display); font-style: italic; font-weight: 650; font-variation-settings: "SOFT" 100, "WONK" 1;
+    font-size: clamp(1.2rem, 1.1rem + .4vw, 1.4rem); text-decoration: none; line-height: 1;
   }
   .wordmark:hover { background: none; color: inherit; }
 
   nav ul { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: .6rem; }
   nav a {
-    display: inline-flex; align-items: center; min-block-size: 42px; padding: .3em .95em;
-    font-weight: 650; font-stretch: 105%; font-size: var(--step--1); text-decoration: none;
+    display: inline-flex; align-items: center; min-block-size: 40px; padding: .25em .9em;
+    font-weight: 600; font-size: var(--step--1); text-decoration: none;
     background: var(--sheet); border: 2.5px solid var(--line); border-radius: var(--round-s);
     box-shadow: 3px 3px 0 var(--shade);
   }

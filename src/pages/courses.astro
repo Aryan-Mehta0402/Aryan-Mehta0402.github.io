@@ -166,7 +166,7 @@ const fills = ['primary', 'second', 'third'];
 </script>
 
 <style>
-  h2 { font-size: var(--step-2); font-weight: 900; font-stretch: 120%; }
+  h2 { font-size: var(--step-2); }
 
   /* Highlights */
   .highlights { display: grid; grid-template-columns: minmax(0, 1fr); gap: 1.25rem; }
@@ -175,7 +175,7 @@ const fills = ['primary', 'second', 'third'];
   .area-box.primary { background: var(--primary); }
   .area-box.second { background: var(--second); }
   .area-box.third { background: var(--third); }
-  .area-box h3 { font-size: var(--step-0); font-weight: 900; font-stretch: 115%; margin-block-end: .6rem; }
+  .area-box h3 { font-size: var(--step-1); font-weight: 650; margin-block-end: .5rem; }
   .area-box ul { margin: 0; padding-inline-start: 1.1em; display: grid; gap: .3rem; font-size: var(--step--1); font-weight: 550; }
   .area-box a { color: inherit; text-decoration-color: currentColor; }
 
@@ -207,7 +207,7 @@ const fills = ['primary', 'second', 'third'];
   .group-head.second { background: var(--second); }
   .group-head.third { background: var(--third); }
   .group-head:focus-visible { outline: 3px solid var(--ink); outline-offset: -6px; }
-  .title { font-size: var(--step-1); font-weight: 900; font-stretch: 118%; }
+  .title { font-family: var(--display); font-style: italic; font-variation-settings: "SOFT" 100, "WONK" 1; font-size: var(--step-1); font-weight: 650; }
   .sub { display: flex; flex-wrap: wrap; gap: .25rem 1rem; font-weight: 650; font-size: var(--step--1); }
 
   .list { list-style: none; margin: 0; padding: 0 clamp(1rem, 3vw, 1.5rem); }

@@ -80,7 +80,7 @@ const corners = [
     padding: clamp(1.1rem, 3vw, 1.75rem) clamp(1.1rem, 3vw, 2rem);
     color: var(--on); text-decoration: none;
   }
-  @media (width > 760px) { .corner { grid-template-columns: 15rem minmax(0, 1fr) auto; } }
+  @media (width > 760px) { .corner { grid-template-columns: 12rem minmax(0, 1fr) auto; } }
   .corner.primary { background: var(--primary); }
   .corner.second { background: var(--second); }
   .corner.third { background: var(--third); }
@@ -89,13 +89,13 @@ const corners = [
   .corner.second:hover { background: var(--second); }
   .corner.third:hover { background: var(--third); }
   @media (prefers-reduced-motion: no-preference) { .corner { transition: transform 120ms ease-out, box-shadow 120ms ease-out; } }
-  .name { font-size: var(--step-2); font-weight: 900; font-stretch: 120%; line-height: 1.05; }
+  .name { font-family: var(--display); font-style: italic; font-variation-settings: "SOFT" 100, "WONK" 1; font-size: var(--step-2); font-weight: 650; line-height: 1.1; }
   .text { max-inline-size: 52ch; font-weight: 500; }
   .count { font-weight: 800; font-size: var(--step--1); white-space: nowrap; }
   .count::after { content: ' →'; }
 
   .explorations { margin-block-start: clamp(3.5rem, 7vw, 5rem); display: grid; grid-template-columns: minmax(0, 1fr); gap: 1rem; scroll-margin-block-start: 2rem; }
-  h2 { font-size: var(--step-2); font-weight: 900; font-stretch: 120%; }
+  h2 { font-size: var(--step-2); }
   .intro { color: var(--muted); max-inline-size: 60ch; }
   .grid { display: grid; gap: 1.5rem; grid-template-columns: minmax(0, 1fr); max-inline-size: 48rem; margin-block-start: .5rem; }
 </style>

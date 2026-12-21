@@ -17,9 +17,13 @@ const hasPhoto = inPublic(site.photo);
       <div class="intro">
         <h1>Hi, I’m Aryan.</h1>
         <p class="lede">
-          I’m a final-year B.Tech student in Artificial Intelligence at IIT Hyderabad. I work on machine learning, most
-          recently on generating soccer commentary from broadcast video. I also play contract bridge, and have represented
-          India at three World Youth Bridge Championships.
+          I’m a final-year B.Tech student in Artificial Intelligence at IIT Hyderabad.
+          Lately I’ve been working on game theory and multi-agent systems, and on strategy and problem solving more generally.
+        </p>
+        <p class="more">
+          I’ve also built machine learning and deep learning projects, from deepfake detection to reinforcement learning agents,
+          and done research on generating soccer commentary from video.
+          Away from the desk I play contract bridge, and have represented India at three World Youth Bridge Championships.
         </p>
         <p class="tour">
           Here you’ll find my <a href="/projects/">projects</a>, the <a href="/courses/">courses</a> I’ve taken,
@@ -84,10 +88,10 @@ const hasPhoto = inPublic(site.photo);
   }
   @media (width > 880px) { .hero { grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr); } }
 
-  h1 { font-size: clamp(2.2rem, .9rem + 7.4vw, 6.4rem); font-weight: 900; font-stretch: 125%; line-height: .95; letter-spacing: -.03em; }
-  @media (width <= 420px) { h1 { font-stretch: 108%; } }
-  .lede { margin-block-start: clamp(1.25rem, 2.5vw, 2rem); font-size: var(--step-1); line-height: 1.45; max-inline-size: 38ch; }
-  .tour { margin-block-start: 1rem; max-inline-size: 46ch; color: var(--muted); }
+  h1 { font-size: clamp(2.3rem, 1.6rem + 3vw, 4rem); font-weight: 650; line-height: 1.02; }
+  .lede { margin-block-start: clamp(1rem, 2vw, 1.5rem); font-size: var(--step-1); line-height: 1.5; max-inline-size: 44ch; }
+  .more { margin-block-start: .9rem; max-inline-size: 56ch; }
+  .tour { margin-block-start: .9rem; max-inline-size: 56ch; color: var(--muted); }
   .tour a { color: var(--ink); font-weight: 600; }
   .actions { display: flex; flex-wrap: wrap; gap: 1rem 1.25rem; margin-block-start: clamp(1.75rem, 3vw, 2.5rem); }
 
@@ -101,7 +105,7 @@ const hasPhoto = inPublic(site.photo);
   .face { background: var(--sheet); transform: rotate(-2deg); padding: 2.6rem 1.6rem; display: grid; }
   .picture { border: 2.5px solid var(--line); border-radius: 10px; overflow: hidden; background: var(--primary); color: var(--on); display: grid; place-items: center; }
   .picture img { inline-size: 100%; block-size: 100%; object-fit: cover; display: block; }
-  .monogram { font-weight: 900; font-stretch: 125%; font-size: clamp(3.5rem, 2rem + 5vw, 5.5rem); letter-spacing: -.04em; line-height: 1; }
+  .monogram { font-family: var(--display); font-style: italic; font-variation-settings: "SOFT" 100, "WONK" 1; font-weight: 700; font-size: clamp(3.25rem, 2rem + 4vw, 5rem); line-height: 1; }
   .index { position: absolute; display: grid; justify-items: center; font-weight: 900; font-size: 1.25rem; line-height: 1; gap: .1rem; }
   .index .suit { font-size: 1.1rem; }
   .top { inset-block-start: .55rem; inset-inline-start: .6rem; }
@@ -117,7 +121,6 @@ const hasPhoto = inPublic(site.photo);
   /* ---------- Announcements ---------- */
   .news { padding-block: clamp(1rem, 3vw, 2rem) clamp(1rem, 4vw, 3rem); max-inline-size: 54rem; }
   .news-head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: .5rem 2rem; margin-block-end: 1.5rem; }
-  .news-head h2 { font-size: var(--step-2); font-weight: 900; font-stretch: 125%; hyphens: auto; }
-  @media (width <= 420px) { .news-head h2 { font-stretch: 105%; } }
+  .news-head h2 { font-size: var(--step-2); }
   .news-head a { font-weight: 650; }
 </style>

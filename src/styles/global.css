@@ -7,6 +7,14 @@
   font-style: normal;
   font-display: swap;
 }
+/* Fraunces Italic (variable weight, softness, "wonk" and optical size), SIL Open Font License: see /fonts/OFL-fraunces.txt */
+@font-face {
+  font-family: "Fraunces";
+  src: url("/fonts/fraunces-italic.woff2") format("woff2-variations"), url("/fonts/fraunces-italic.woff2") format("woff2");
+  font-weight: 100 900;
+  font-style: italic;
+  font-display: swap;
+}
 
 :root {
   /* Colour roles. A theme only changes these values.
@@ -40,11 +48,14 @@
   --side: clamp(1.25rem, 5vw, 5rem);
   --wide: 72rem;
   --measure: 66ch;
-  --step--1: clamp(.875rem, .85rem + .12vw, .95rem);
-  --step-0: clamp(1.0625rem, 1rem + .25vw, 1.1875rem);
-  --step-1: clamp(1.25rem, 1.12rem + .55vw, 1.6rem);
-  --step-2: clamp(1.6rem, 1.3rem + 1.3vw, 2.5rem);
-  --step-3: clamp(2.4rem, 1.6rem + 3.6vw, 5rem);
+  --step--1: clamp(.8125rem, .8rem + .08vw, .875rem);
+  --step-0: clamp(1rem, .97rem + .12vw, 1.0625rem);
+  --step-1: clamp(1.0625rem, 1rem + .3vw, 1.25rem);
+  --step-2: clamp(1.35rem, 1.2rem + .7vw, 1.8rem);
+  --step-3: clamp(2rem, 1.55rem + 2vw, 3.25rem);
+
+  /* Headings, names and titles: a soft, slightly wonky italic serif. Body text stays in Archivo. */
+  --display: "Fraunces", "Iowan Old Style", Georgia, serif;
 
   color-scheme: dark;
   font-family: "Archivo", system-ui, sans-serif;
@@ -64,7 +75,10 @@
 body { margin: 0; font-size: var(--step-0); line-height: 1.6; font-weight: 400; min-block-size: 100dvh; display: flex; flex-direction: column; overflow-wrap: anywhere; }
 main { display: block; flex: 1 0 auto; }
 img, svg, video { max-inline-size: 100%; }
-h1, h2, h3, h4 { font-weight: 800; font-stretch: 112%; line-height: 1.08; margin: 0; text-wrap: balance; letter-spacing: -.01em; overflow-wrap: anywhere; }
+h1, h2, h3, h4 {
+  font-family: var(--display); font-style: italic; font-weight: 600; font-variation-settings: "SOFT" 100, "WONK" 1;
+  line-height: 1.12; margin: 0; text-wrap: balance; overflow-wrap: anywhere;
+}
 p, ul, ol, dl, figure, table, pre, blockquote { margin: 0; }
 p { text-wrap: pretty; }
 
@@ -96,8 +110,8 @@ a:hover { text-decoration-color: var(--on); background: var(--primary); color: v
 /* ---------- Buttons ---------- */
 .btn {
   display: inline-flex; align-items: center; justify-content: center; gap: .5em;
-  min-block-size: 48px; padding: .6em 1.25em;
-  font: inherit; font-weight: 700; font-stretch: 108%; font-size: var(--step-0); line-height: 1.15;
+  min-block-size: 44px; padding: .55em 1.15em;
+  font: inherit; font-weight: 650; font-size: var(--step-0); line-height: 1.15;
   color: var(--ink); background: var(--sheet);
   border: var(--edge) solid var(--line); border-radius: var(--round-s);
   box-shadow: 4px 4px 0 var(--shade);
@@ -116,12 +130,12 @@ a:hover { text-decoration-color: var(--on); background: var(--primary); color: v
 }
 
 /* ---------- Page frame (inner pages) ---------- */
-.page { inline-size: min(100% - 2 * var(--side), var(--wide)); margin-inline: auto; padding-block: clamp(2.5rem, 6vw, 5.5rem) clamp(4rem, 8vw, 7rem); }
-.page-title { font-size: var(--step-3); font-weight: 900; font-stretch: 125%; line-height: .98; max-inline-size: 16ch; }
+.page { inline-size: min(100% - 2 * var(--side), var(--wide)); margin-inline: auto; padding-block: clamp(2rem, 5vw, 4rem) clamp(3.5rem, 7vw, 6rem); }
+.page-title { font-size: var(--step-3); font-weight: 650; line-height: 1.05; max-inline-size: 18ch; }
 /* Titles longer than about 20 characters: narrower and a little smaller, so they stay on two lines. */
-.page-title.long { font-size: clamp(1.8rem, 1.25rem + 2.4vw, 4rem); font-stretch: 108%; max-inline-size: 24ch; }
-.page-lede { margin-block-start: clamp(1rem, 2vw, 1.5rem); font-size: var(--step-1); line-height: 1.45; max-inline-size: 42ch; }
-.page-body { margin-block-start: clamp(2.5rem, 5vw, 4.5rem); }
+.page-title.long { font-size: clamp(1.75rem, 1.4rem + 1.6vw, 2.75rem); max-inline-size: 26ch; }
+.page-lede { margin-block-start: clamp(.9rem, 1.6vw, 1.25rem); font-size: var(--step-1); line-height: 1.5; max-inline-size: 52ch; color: var(--muted); }
+.page-body { margin-block-start: clamp(2rem, 4vw, 3.25rem); }
 .empty { max-inline-size: 36rem; color: var(--muted); padding: 1.25rem 1.5rem; border: var(--edge) dashed var(--muted); border-radius: var(--round); }
 
 /* ---------- Prose ---------- */
@@ -177,7 +191,7 @@ details.reveal > summary + * { margin-block-start: .25em; }
 @media (width > 760px) {
   .row-link { grid-template-columns: minmax(12rem, 2fr) minmax(0, 3fr) auto; align-items: baseline; }
 }
-.row-link .row-title { font-size: var(--step-1); font-weight: 800; font-stretch: 110%; line-height: 1.2; }
+.row-link .row-title { font-family: var(--display); font-style: italic; font-size: var(--step-1); font-weight: 600; line-height: 1.2; }
 .row-link .row-text { color: var(--muted); max-inline-size: 60ch; }
 .row-link .row-meta { color: var(--muted); font-size: var(--step--1); white-space: nowrap; }
 .row-link:hover .row-title { text-decoration: underline; text-decoration-thickness: 3px; text-decoration-color: var(--second); text-underline-offset: .18em; }

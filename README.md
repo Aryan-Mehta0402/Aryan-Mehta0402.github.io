@@ -78,4 +78,4 @@ To update a skill, replace its folder with the new version from its repository; 
 
 ## Credits
 
-Archivo by the Archivo Project Authors, SIL Open Font License (`public/fonts/OFL-archivo.txt`).
+Archivo by the Archivo Project Authors, SIL Open Font License (`public/fonts/OFL-archivo.txt`). Fraunces by the Fraunces Project Authors, SIL Open Font License (`public/fonts/OFL-fraunces.txt`).
