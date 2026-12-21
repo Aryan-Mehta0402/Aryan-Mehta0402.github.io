@@ -6,7 +6,7 @@ tags: [meta]
 sample: true
 ---
 
-Each post is one Markdown file in `src/content/posts/`. The file name becomes the address: `my-first-post.md` is published at `/writing/my-first-post/`. Delete this file once you have a real post.
+Each post is one Markdown file in `src/content/posts/`. The file name becomes the address: `my-first-post.md` is published at `/blog/my-first-post/`. Delete this file once you have a real post.
 
 ## The top of the file
 

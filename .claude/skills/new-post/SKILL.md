@@ -1,11 +1,11 @@
 ---
 name: new-post
-description: Create or edit a blog post for the site's /writing page. Use when the user wants to write, draft or publish a post, or turn notes into one.
+description: Create or edit a blog post for the site's /blog page. Use when the user wants to write, draft or publish a post, or turn notes into one.
 ---
 
 # Write a post
 
-Posts are Markdown files in `src/content/posts/<slug>.md`, published at `/writing/<slug>/` and in `/rss.xml`.
+Posts are Markdown files in `src/content/posts/<slug>.md`, published at `/blog/<slug>/` and in `/rss.xml`.
 
 ```markdown
 ---

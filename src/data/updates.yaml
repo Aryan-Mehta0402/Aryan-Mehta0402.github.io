@@ -7,7 +7,7 @@
 #   kind: news
 
 - date: 2026-12-21
-  text: Ran the one-time out-of-sample test (2024–2026) of my NIFTY options volatility engine.
+  text: Tested my NIFTY options volatility engine on 2024–2026 data it had never seen.
   link: /projects/nifty-volatility-engine/
 
 - date: 2026-12-21

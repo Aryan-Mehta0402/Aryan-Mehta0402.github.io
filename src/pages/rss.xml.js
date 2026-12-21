@@ -7,14 +7,14 @@ export async function GET(context) {
     (a, b) => b.data.date.getTime() - a.data.date.getTime(),
   );
   return rss({
-    title: `${site.name}: writing`,
+    title: `${site.name}: blog`,
     description: site.description,
     site: context.site,
     items: posts.map((p) => ({
       title: p.data.title,
       pubDate: p.data.date,
       description: p.data.summary ?? '',
-      link: `/writing/${p.id}/`,
+      link: `/blog/${p.id}/`,
     })),
   });
 }

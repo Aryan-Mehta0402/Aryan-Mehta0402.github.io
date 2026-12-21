@@ -5,7 +5,7 @@ export const site = {
   name: 'Aryan Mehta',
   // One line, used in <title>, link previews and the footer.
   description:
-    'AI undergraduate at IIT Hyderabad working on volatility research and machine learning. Projects, puzzles, bridge hands and writing.',
+    'Aryan Mehta studies Artificial Intelligence at IIT Hyderabad. Projects, courses, a blog, and a corner for puzzles, bridge and daily games.',
   // TODO: add the address you want recruiters to use.
   email: '',
   github: 'https://github.com/Aryan-Mehta0402',
@@ -15,6 +15,8 @@ export const site = {
   cvPath: '/cv.pdf',
   // TODO: e.g. 'January 2027'. Shown next to the CV link.
   cvUpdated: '',
+  // Put a square-ish photo at public/images/me.jpg; the home page picks it up.
+  photo: '/images/me.jpg',
 };
 
 // One or two sentences on what you're doing right now. Shown on the home page; keep it current.
@@ -24,12 +26,12 @@ export const now = {
 };
 
 export const menu = [
-  { href: '/projects/', label: 'Work' },
-  { href: '/writing/', label: 'Writing' },
-  { href: '/puzzles/', label: 'Puzzles' },
-  { href: '/bridge/', label: 'Bridge' },
-  { href: '/games/', label: 'Games' },
   { href: '/about/', label: 'About' },
+  { href: '/projects/', label: 'Projects' },
+  { href: '/courses/', label: 'Courses' },
+  { href: '/blog/', label: 'Blog' },
+  // Puzzles, the bridge diary and the games log live under one menu item.
+  { href: '/fun/', label: 'Fun', also: ['/puzzles/', '/bridge/', '/games/'] },
   { href: '/cv/', label: 'CV' },
 ];
 

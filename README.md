@@ -24,10 +24,11 @@ The site is then at https://aryan-mehta0402.github.io.
 
 | What | File | Address |
 | --- | --- | --- |
-| Name, links, email, "Right now", menu | `src/site.config.ts` | everywhere |
+| Name, links, email, photo path, menu | `src/site.config.ts` | everywhere |
+| Photo | `public/images/me.jpg` | home page |
 | CV | `public/cv.pdf` | `/cv/` |
 | Projects | `src/content/projects/*.md` | `/projects/<file name>/` |
-| Posts | `src/content/posts/*.md` | `/writing/<file name>/`, `/rss.xml` |
+| Posts | `src/content/posts/*.md` | `/blog/<file name>/`, `/rss.xml` |
 | Puzzles | `src/content/puzzles/*.md` | `/puzzles/<file name>/` |
 | Bridge hands | `src/content/bridge/*.md` | `/bridge/<file name>/` |
 | Daily game results | `src/data/games.yaml` | `/games/` |
@@ -68,9 +69,11 @@ Maths works everywhere with `$...$` and `$$...$$` (KaTeX).
 | `new-post` | Start or edit a post |
 | `add-update` | News, achievements, or a new "Right now" line |
 
-To update the Taste Skill, replace both folders with the new release from its GitHub releases page; don't edit them in place.
+| `frontend-design`, `theme-factory` | From [anthropics/skills](https://github.com/anthropics/skills/tree/main/skills) (Apache 2.0), unmodified. Design direction and colour themes. |
+| `no-ai-design-slop`, `audit-ai-design-slop`, `build-awwwards-quality-sites`, `animation-systems`, `staggered-word-reveal`, `scroll-progress-timeline`, `beautiful-shadows` | From [mengto/skills](https://github.com/mengto/skills) (MIT), unmodified. Picked from its 119 web-design skills; the rest are 3D, WebGL and video skills a personal site doesn't need. |
+
+To update a skill, replace its folder with the new version from its repository; don't edit them in place.
 
 ## Credits
 
-Instrument Sans by the Instrument Sans Project Authors, SIL Open Font License (`public/fonts/OFL.txt`).
-The home-page chart is India VIX rebuilt from NIFTY option closes by my volatility engine, plotted against the official index.
+Archivo by the Archivo Project Authors, SIL Open Font License (`public/fonts/OFL-archivo.txt`).

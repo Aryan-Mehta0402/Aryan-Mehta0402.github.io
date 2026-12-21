@@ -1,15 +1,45 @@
 ---
-import { site } from '../site.config';
+import { site, menu } from '../site.config';
 const year = new Date().getFullYear();
+const contact = [
+  site.email && { href: `mailto:${site.email}`, label: 'Email' },
+  site.github && { href: site.github, label: 'GitHub' },
+  site.linkedin && { href: site.linkedin, label: 'LinkedIn' },
+  { href: '/rss.xml', label: 'RSS' },
+].filter(Boolean) as { href: string; label: string }[];
 ---
 
 <footer class="site-foot">
-  <span>© {year} {site.name}</span>
-  <span class="links">
-    {site.email && <a href={`mailto:${site.email}`}>Email</a>}
-    {site.github && <a href={site.github}>GitHub</a>}
-    {site.linkedin && <a href={site.linkedin}>LinkedIn</a>}
-    <a href="/rss.xml">RSS</a>
-  </span>
-  <span>Set in Instrument Sans. Built with Astro, hosted on GitHub Pages.</span>
+  <div class="inner">
+    <div class="sign">
+      <a class="name" href="/">{site.name}</a>
+      <ul class="contact">
+        {contact.map((c) => <li><a href={c.href}>{c.label}</a></li>)}
+      </ul>
+    </div>
+    <nav aria-label="Footer">
+      <ul>
+        {menu.map((item) => <li><a href={item.href}>{item.label}</a></li>)}
+      </ul>
+    </nav>
+    <p class="small">© {year} {site.name}. Built with Astro, hosted on GitHub Pages.</p>
+  </div>
 </footer>
+
+<style>
+  .site-foot { background: var(--ink); color: var(--paper); margin-block-start: clamp(3rem, 6vw, 5rem); }
+  .inner {
+    inline-size: min(100% - 2 * var(--side), var(--wide)); margin-inline: auto;
+    padding-block: clamp(2.5rem, 5vw, 4rem) 2rem;
+    display: grid; gap: 2rem 3rem; grid-template-columns: minmax(0, 1fr);
+  }
+  @media (width > 760px) { .inner { grid-template-columns: minmax(0, 1fr) auto; align-items: start; } }
+  .name { font-weight: 900; font-stretch: 125%; font-size: var(--step-2); text-decoration: none; line-height: 1; }
+  a:hover { background: none; color: var(--sun); }
+  ul { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: .5rem 1.5rem; }
+  .contact { margin-block-start: 1.25rem; }
+  .contact a { font-weight: 650; text-decoration-color: var(--pink); }
+  nav a { text-decoration: none; font-size: var(--step--1); }
+  nav a:hover { text-decoration: underline; text-decoration-color: var(--sun); }
+  .small { grid-column: 1 / -1; font-size: var(--step--1); color: color-mix(in srgb, var(--paper) 70%, var(--ink)); border-block-start: 1px solid color-mix(in srgb, var(--paper) 25%, var(--ink)); padding-block-start: 1.25rem; }
+</style>

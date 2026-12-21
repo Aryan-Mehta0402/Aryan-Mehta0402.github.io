@@ -1,7 +1,6 @@
 ---
 import 'katex/dist/katex.min.css';
 import '../styles/global.css';
-import '../styles/menu.css';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 import { site } from '../site.config';
@@ -9,12 +8,10 @@ import { site } from '../site.config';
 interface Props {
   title?: string;
   description?: string;
-  // The home page draws its own menu inside the opening.
-  bare?: boolean;
   type?: 'website' | 'article';
 }
 
-const { title, description = site.description, bare = false, type = 'website' } = Astro.props;
+const { title, description = site.description, type = 'website' } = Astro.props;
 const fullTitle = title ? `${title} · ${site.name}` : `${site.name}`;
 const canonical = new URL(Astro.url.pathname, Astro.site);
 ---
@@ -28,21 +25,20 @@ const canonical = new URL(Astro.url.pathname, Astro.site);
     <meta name="description" content={description} />
     <link rel="canonical" href={canonical} />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
-    <link rel="preload" href="/fonts/instrument-sans.woff2" as="font" type="font/woff2" crossorigin />
-    <link rel="alternate" type="application/rss+xml" title={`${site.name}: writing`} href="/rss.xml" />
+    <link rel="preload" href="/fonts/archivo.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="alternate" type="application/rss+xml" title={`${site.name}: blog`} href="/rss.xml" />
     <link rel="sitemap" href="/sitemap-index.xml" />
-    <meta name="theme-color" content="#f3f2ec" />
+    <meta name="theme-color" content="#fff6e3" />
     <meta property="og:type" content={type} />
     <meta property="og:title" content={fullTitle} />
     <meta property="og:description" content={description} />
     <meta property="og:url" content={canonical} />
     <meta name="twitter:card" content="summary" />
-    <script is:inline defer src="/js/menu.js"></script>
     <slot name="head" />
   </head>
   <body>
     <a class="skip" href="#main">Skip to content</a>
-    {!bare && <Header />}
+    <Header />
     <main id="main">
       <slot />
     </main>

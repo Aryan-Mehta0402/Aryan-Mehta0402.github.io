@@ -1,7 +1,83 @@
 ---
-import Menu from './Menu.astro';
+import { site, menu } from '../site.config';
+
+const path = Astro.url.pathname;
+const isCurrent = (item: { href: string; also?: readonly string[] }) =>
+  path.startsWith(item.href) || (item.also ?? []).some((p) => path.startsWith(p));
 ---
 
-<header class="site-head">
-  <Menu />
+<header class="site-head" data-head>
+  <div class="bar">
+    <a class="wordmark" href="/" rel="home" aria-current={path === '/' ? 'page' : undefined}>{site.name}</a>
+    <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav">Menu</button>
+    <nav id="site-nav" aria-label="Main">
+      <ul>
+        {
+          menu.map((item) => (
+            <li>
+              <a href={item.href} aria-current={isCurrent(item) ? 'page' : undefined}>
+                {item.label}
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+    </nav>
+  </div>
 </header>
+
+<script>
+  // On small screens the menu folds behind a button. Without JavaScript it simply wraps.
+  const head = document.querySelector<HTMLElement>('[data-head]');
+  const button = head?.querySelector<HTMLButtonElement>('.menu-toggle');
+  if (head && button) {
+    head.classList.add('js');
+    button.addEventListener('click', () => {
+      const open = button.getAttribute('aria-expanded') !== 'true';
+      button.setAttribute('aria-expanded', String(open));
+      button.textContent = open ? 'Close' : 'Menu';
+      head.classList.toggle('open', open);
+    });
+  }
+</script>
+
+<style>
+  .site-head { background: var(--sheet); border-block-end: var(--edge) solid var(--ink); position: relative; z-index: 5; }
+  .bar {
+    inline-size: min(100% - 2 * var(--side), var(--wide)); margin-inline: auto;
+    display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .75rem 2rem;
+    padding-block: .9rem;
+  }
+  .wordmark {
+    font-weight: 900; font-stretch: 125%; font-size: clamp(1.15rem, 1rem + .6vw, 1.45rem);
+    letter-spacing: -.02em; text-decoration: none; line-height: 1;
+  }
+  .wordmark:hover { background: none; }
+
+  nav ul { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: .6rem; }
+  nav a {
+    display: inline-flex; align-items: center; min-block-size: 42px; padding: .3em .95em;
+    font-weight: 650; font-stretch: 105%; font-size: var(--step--1); text-decoration: none;
+    background: var(--sheet); border: 2.5px solid var(--ink); border-radius: var(--round-s);
+    box-shadow: 3px 3px 0 var(--ink);
+  }
+  nav a:hover { background: var(--sky); }
+  nav a[aria-current='page'] { background: var(--sun); }
+  @media (prefers-reduced-motion: no-preference) {
+    nav a { transition: transform 120ms ease-out, box-shadow 120ms ease-out; }
+    nav a:hover { transform: translate(-1px, -1px); box-shadow: 4px 4px 0 var(--ink); }
+  }
+
+  .menu-toggle {
+    display: none; min-block-size: 42px; padding: .3em .95em; font: inherit; font-weight: 700; font-size: var(--step--1);
+    background: var(--sun); border: 2.5px solid var(--ink); border-radius: var(--round-s); box-shadow: 3px 3px 0 var(--ink); cursor: pointer;
+  }
+
+  @media (max-width: 760px) {
+    .js .menu-toggle { display: inline-flex; align-items: center; }
+    .js nav { display: none; flex-basis: 100%; }
+    .js.open nav { display: block; padding-block: .5rem .4rem; }
+    .js nav ul { flex-direction: column; }
+    .js nav a { inline-size: 100%; font-size: var(--step-0); min-block-size: 48px; }
+  }
+</style>
