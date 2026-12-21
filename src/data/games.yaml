@@ -1,0 +1,33 @@
+# Daily games log. Add new results at the top; order doesn't matter, the page sorts by date.
+#
+# - date: 2026-12-21
+#   game: Connections          # any name; Connections and Wordle get stats (see src/site.config.ts)
+#   number: 925                # optional puzzle number
+#   result: |                  # paste the share text exactly as the game gives it
+#     🟨🟨🟨🟨
+#     ...
+#   note: optional one-liner
+#
+# Entries with `sample: true` only show in `npm run dev`. Delete them once you add real ones.
+
+- date: 2026-12-21
+  game: Connections
+  sample: true
+  result: |
+    Connections
+    🟨🟨🟨🟨
+    🟩🟦🟩🟩
+    🟩🟩🟩🟩
+    🟦🟦🟦🟦
+    🟪🟪🟪🟪
+  note: Sample entry showing the format.
+
+- date: 2026-12-21
+  game: Wordle
+  sample: true
+  result: |
+    Wordle 3/6
+    ⬛🟨⬛⬛⬛
+    ⬛🟩🟩⬛🟨
+    🟩🟩🟩🟩🟩
+  note: Sample entry showing the format.

@@ -1,0 +1,273 @@
+---
+import '../styles/opening.css';
+import '../styles/flow.css';
+import Base from '../layouts/Base.astro';
+import Menu from '../components/Menu.astro';
+import VixChart from '../components/VixChart.astro';
+import VariantPlot from '../components/VariantPlot.astro';
+import DevNote from '../components/DevNote.astro';
+import Updates from '../components/Updates.astro';
+import { getCollection } from 'astro:content';
+import { site, now } from '../site.config';
+import { vixStats } from '../lib/vix';
+import { isVisible, byDateDesc, formatDate } from '../lib/content';
+
+const projects = (await getCollection('projects', isVisible)).sort((a, b) => a.data.order - b.data.order);
+const puzzles = (await getCollection('puzzles', isVisible)).sort((a, b) => b.data.added.getTime() - a.data.added.getTime());
+const deals = (await getCollection('bridge', isVisible)).sort(byDateDesc);
+const posts = (await getCollection('posts', isVisible)).sort(byDateDesc);
+const plays = await getCollection('games', isVisible);
+
+const rest = projects.filter((p) => !['nifty-volatility-engine', 'reasoning-trajectories'].includes(p.id));
+const preview = rest.find((p) => p.id === 'eclipse-election-simulator') ?? rest[0];
+
+const stages = [
+  { name: 'Data', text: 'Downloads NSE end-of-day files for 2019–2026, validates every trading day and builds one options panel.' },
+  { name: 'Pricing', text: 'Black-76 prices, implied volatilities, Greeks and put–call-parity forwards for each monthly expiry.' },
+  { name: 'Surface', text: 'A daily SVI smile with arbitrage flags, plus India VIX rebuilt from the option strip.' },
+  { name: 'Forecasts', text: 'HAR-RV, LightGBM and implied variance, compared walk-forward on MSE and QLIKE.' },
+  { name: 'Hypotheses', text: 'Is the variance risk premium positive, and does it predict straddle returns? Newey–West errors.' },
+  { name: 'Backtest', text: 'Delta-hedged short straddles that pay Indian taxes, exchange fees and slippage on every trade.' },
+];
+---
+
+<Base bare>
+  <section class="ts-instrument home-open">
+    <Menu />
+    <h1 class="title">Quant research and ML</h1>
+    <p class="context">
+      I’m Aryan Mehta, an AI undergraduate at IIT Hyderabad. The chart is India VIX rebuilt from NIFTY option prices,
+      drawn over the official index from {vixStats.firstYear} to {vixStats.lastYear}.
+    </p>
+    <div class="action">
+      <a class="ts-button" href="/projects/nifty-volatility-engine/"><span>See how it was built</span></a>
+      <a class="quiet-link" href="/cv/">Open my CV</a>
+    </div>
+    <div class="work">
+      <VixChart />
+    </div>
+  </section>
+
+  <div class="dev-wrap">
+    <DevNote
+      items={[
+        'Check the headline: it assumes you are applying for quant research and ML roles.',
+        `Add your email${site.linkedin ? '' : ' and LinkedIn'} in src/site.config.ts, and your CV at public/cv.pdf.`,
+        'Fill in the TODO notes on each project page (your role, teammates, results you want to show).',
+      ]}
+    />
+  </div>
+
+  <div class="ts-flow home-flow">
+    <div class="piece-2">
+      <ol class="work stages" aria-label="Stages of the volatility engine">
+        {
+          stages.map((s) => (
+            <li>
+              <h3>{s.name}</h3>
+              <p>{s.text}</p>
+            </li>
+          ))
+        }
+      </ol>
+      <p class="context">
+        The replica is one output of a six-stage research engine for NIFTY 50 index options. Each stage writes its own
+        checks report. Correlation with the official index:
+        {' '}{vixStats.corr.toFixed(3)} over {vixStats.days.toLocaleString('en-GB')} trading days.
+      </p>
+    </div>
+
+    <section class="piece-3">
+      <h2 class="heading">Open to quant research and ML roles</h2>
+      <p class="context">
+        The work below is the quickest way to see how I approach a problem. My <a href="/cv/">CV</a> has the rest.
+      </p>
+    </section>
+
+    <div class="piece-4">
+      <div class="work">
+        <h2 class="detail-heading">Rules fixed before results</h2>
+        <VariantPlot />
+      </div>
+      <p class="context">
+        There are nine reasonable ways to build the replica. The one used was picked on 2019–2023 data alone, and the
+        2024–2026 column played no part in the choice. Across the whole engine, each test’s protocol was committed before
+        its numbers were computed.
+      </p>
+    </div>
+
+    <section class="piece-5">
+      <h2 class="heading">Spotting AI-written maths solutions</h2>
+      <div class="work">
+        <dl class="compare">
+          <div>
+            <dt>Random forest on text features: length, LaTeX use, hedging phrases</dt>
+            <dd><strong>67%</strong> validation accuracy</dd>
+          </div>
+          <div class="better">
+            <dt>BERT over chunks of the solution, with a BiGRU to read them in order</dt>
+            <dd><strong>97.5%</strong> accuracy, F1 0.984</dd>
+          </div>
+        </dl>
+      </div>
+      <p class="context">
+        A group NLP project on about 87,000 solutions: one task separates human from model-written reasoning, a second
+        flags unsafe steps in a model’s reasoning. <a href="/projects/reasoning-trajectories/">Read the project</a>.
+      </p>
+    </section>
+
+    <div class="piece-6">
+      {
+        preview && (
+          <a class="work preview" href={`/projects/${preview.id}/`}>
+            <span class="preview-title">{preview.data.title}</span>
+            <span class="preview-text">{preview.data.summary}</span>
+          </a>
+        )
+      }
+      <p class="context">Everything else, newest work first. Each page says what I did and links the code.</p>
+      <ul class="records rows">
+        {
+          projects.map((p) => (
+            <li>
+              <a class="row-link" href={`/projects/${p.id}/`}>
+                <span class="row-title">{p.data.title}</span>
+                <span class="row-text">{p.data.summary}</span>
+                <span class="row-meta">{p.data.period}</span>
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+
+    <section class="piece-now">
+      <h2 class="heading">Right now</h2>
+      <p class="context">{now.text}</p>
+      <div class="records">
+        <Updates limit={4} />
+        <p class="more"><a href="/about/">More about me</a></p>
+      </div>
+    </section>
+
+    <section class="piece-7">
+      <h2 class="heading">Puzzles, bridge and daily games</h2>
+      <ul class="records offdesk">
+        <li>
+          <a href="/puzzles/">Puzzles</a>
+          <p>
+            {puzzles.length} problems in probability and logic, each with a hint, a full solution and an answer box to
+            check yourself.{puzzles[0] && <> Newest: <a href={`/puzzles/${puzzles[0].id}/`}>{puzzles[0].data.title}</a>.</>}
+          </p>
+        </li>
+        <li>
+          <a href="/bridge/">Bridge</a>
+          <p>
+            Hands I’ve played or want to remember, with the auction, the lead and what happened.
+            {deals[0] && <> Latest: <a href={`/bridge/${deals[0].id}/`}>{deals[0].data.title}</a>.</>}
+          </p>
+        </li>
+        <li>
+          <a href="/games/">Games</a>
+          <p>
+            A running log of Connections, Wordle and other daily games.
+            {plays.length > 0 && <> {plays.length} results so far.</>}
+          </p>
+        </li>
+        <li>
+          <a href="/writing/">Writing</a>
+          <p>
+            Notes on projects and things I’m learning.
+            {posts[0] && <> Latest: <a href={`/writing/${posts[0].id}/`}>{posts[0].data.title}</a>, {formatDate(posts[0].data.date)}.</>}
+          </p>
+        </li>
+      </ul>
+    </section>
+
+    <div class="piece-8">
+      <p class="context">
+        Hiring for a quant or ML role, or want to argue about a puzzle? {site.email ? 'Email is quickest.' : 'GitHub is the best place to find me for now.'}
+      </p>
+      <div class="action">
+        {
+          site.email ? (
+            <a class="btn" href={`mailto:${site.email}`}>Email me</a>
+          ) : (
+            <a class="btn" href={site.github}>GitHub profile</a>
+          )
+        }
+        <a class="btn quiet" href="/cv/">CV</a>
+        {site.email && site.github && <a href={site.github}>GitHub</a>}
+        {site.linkedin && <a href={site.linkedin}>LinkedIn</a>}
+      </div>
+    </div>
+  </div>
+</Base>
+
+<style>
+  .home-open { --mark: var(--ink); }
+  .home-open .title { font-size: clamp(1.9rem, 5.2vw, 7rem); }
+  .home-open .action { justify-content: start; align-items: center; }
+  .quiet-link { font-size: clamp(1rem, 1.2vw, 1.25rem); }
+  .home-open .work { margin-block-start: clamp(.5rem, 2vw, 2rem); }
+
+  .home-flow { padding-block-end: clamp(2rem, 5vw, 5rem); }
+  .dev-wrap { padding-inline: var(--side); }
+
+  /* piece-2: the engine as a sequence */
+  .stages {
+    list-style: none; margin: 0; padding: clamp(1.5rem, 3vw, 3rem) var(--side);
+    display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: clamp(1rem, 2vw, 2.5rem);
+    background: var(--sheet);
+  }
+  .stages li { display: grid; gap: .5rem; align-content: start; }
+  .stages h3 { font-size: var(--step-1); font-weight: 560; color: var(--green); }
+  .stages p { font-size: var(--step--1); line-height: 1.45; }
+  @media (max-width: 1100px) { .stages { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+  @media (max-width: 560px) { .stages { grid-template-columns: minmax(0, 1fr); } }
+
+  .ts-flow .piece-3 .heading, .ts-flow .piece-5 .heading, .ts-flow .piece-7 .heading { font-weight: 520; }
+  .detail-heading { font-size: var(--step-1); font-weight: 560; margin-block-end: 1rem; }
+
+  /* piece-5 */
+  .compare { display: grid; gap: 1.25rem; margin: 0; }
+  .compare div { display: grid; gap: .25rem; padding-block-start: 1rem; border-block-start: 1px solid var(--line); }
+  .compare dt { color: var(--muted); }
+  .compare dd { margin: 0; font-size: var(--step-1); }
+  .compare strong { font-size: var(--step-3); font-weight: 520; line-height: 1; margin-inline-end: .35rem; }
+  .compare .better strong { color: var(--green); }
+
+  /* piece-6 */
+  @media (max-width: 760px) {
+    .ts-flow > .piece-6 { grid-template-areas: "work work work" "context context context" "records records records"; }
+  }
+  .preview { display: grid; gap: .5rem; padding: clamp(1.25rem, 2.5vw, 2rem); background: var(--ink); color: var(--paper); text-decoration: none; border-radius: 3px; }
+  .preview:hover { color: var(--paper); background: var(--green); }
+  .preview-title { font-size: var(--step-1); font-weight: 560; }
+  .preview-text { opacity: .85; }
+
+  /* now */
+  .ts-flow > .piece-now {
+    margin-block-start: clamp(4rem, 9vw, 10rem);
+    grid-template-areas: ". heading heading context context context" ". . . records records records";
+    align-items: baseline;
+  }
+  .piece-now .heading { grid-area: heading; font-size: var(--step-2); font-weight: 520; }
+  .piece-now .context { grid-area: context; font-size: var(--step-1); line-height: 1.4; max-inline-size: 38ch; }
+  .piece-now .records { grid-area: records; display: grid; gap: 1rem; margin-block-start: 1rem; }
+  .piece-now .more { font-size: var(--step--1); }
+  @media (max-width: 760px) {
+    .ts-flow > .piece-now { grid-template-columns: minmax(0, 1fr); grid-template-areas: "heading" "context" "records"; }
+  }
+
+  /* piece-7 */
+  .offdesk { list-style: none; margin: 0; padding: 0; display: grid; gap: 1.5rem; }
+  .offdesk > li { display: grid; gap: .25rem; }
+  .offdesk > li > a { font-size: var(--step-1); font-weight: 560; }
+  .offdesk p { color: var(--muted); max-inline-size: 52ch; }
+  .offdesk p a { color: var(--ink); }
+
+  /* piece-8 */
+  .piece-8 .action { display: flex; flex-wrap: wrap; align-items: center; gap: .75rem 1.25rem; }
+  .piece-8 .context { font-size: var(--step-1); line-height: 1.35; }
+</style>

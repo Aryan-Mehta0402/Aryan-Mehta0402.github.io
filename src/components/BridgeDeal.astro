@@ -1,0 +1,221 @@
+---
+// Draws a deal as a compass diagram with the auction beside it.
+// Hands listed in `hide` stay face down until the reader asks to see them.
+import {
+  parseDeal, auctionRows, parseCard, hcp, rankLabel,
+  SEAT_NAMES, SUIT_KEYS, SUIT_SYMBOLS, SUIT_NAMES, type Seat,
+} from '../lib/bridge';
+
+interface Props {
+  deal: string;
+  dealer: Seat;
+  vul?: 'None' | 'NS' | 'EW' | 'All';
+  auction?: string;
+  contract?: string;
+  declarer?: Seat;
+  lead?: string;
+  result?: string;
+  you?: Seat;
+  hide?: Seat[];
+  where?: string;
+  compact?: boolean;
+}
+
+const { deal, dealer, vul = 'None', auction, contract, declarer, lead, result, you, hide = [], where = 'deal', compact = false } = Astro.props;
+const hands = parseDeal(deal, where);
+const hidden = new Set(hide.filter((s) => s !== you));
+const rows = auction ? auctionRows(auction, dealer) : [];
+const leadCard = lead ? parseCard(lead) : null;
+const vulSeats = new Set<Seat>(vul === 'All' ? ['N', 'E', 'S', 'W'] : vul === 'NS' ? ['N', 'S'] : vul === 'EW' ? ['E', 'W'] : []);
+const vulText = { None: 'None vulnerable', NS: 'N–S vulnerable', EW: 'E–W vulnerable', All: 'All vulnerable' }[vul];
+const red = (s: string) => s === 'H' || s === 'D';
+const id = `deal-${where.replace(/[^a-z0-9]+/gi, '-')}`;
+const cm = contract?.trim().match(/^([1-7])(NT|N|[CDHS])(.*)$/i);
+const cSuit = cm && cm[2].length === 1 && cm[2].toUpperCase() !== 'N' ? (cm[2].toUpperCase() as 'C' | 'D' | 'H' | 'S') : null;
+---
+
+<figure class:list={['deal', { compact }]} data-deal id={id}>
+  <div class="compass">
+    <p class="info">
+      Dealer {SEAT_NAMES[dealer]}<br />{vulText}
+    </p>
+    {
+      (['N', 'W', 'E', 'S'] as Seat[]).map((seat) => {
+        const hand = hands[seat];
+        const isHidden = hidden.has(seat);
+        const points = hcp(hand);
+        return (
+          <div class:list={['hand', `seat-${seat}`, { you: seat === you }]} data-hidden={isHidden ? '' : undefined}>
+            <p class="seat">
+              {SEAT_NAMES[seat]}
+              {seat === you && <span class="you-label"> (you)</span>}
+              {points !== null && !isHidden && <span class="hcp"> · {points} HCP</span>}
+            </p>
+            {hand === null ? (
+              <p class="unknown">Not recorded</p>
+            ) : (
+              <>
+                <ul class="cards" hidden={isHidden}>
+                  {SUIT_KEYS.map((s) => (
+                    <li>
+                      <span class:list={['suit', red(s) ? 'suit-red' : 'suit-black']} aria-label={SUIT_NAMES[s]}>
+                        {SUIT_SYMBOLS[s]}
+                      </span>{' '}
+                      {hand[s].length ? hand[s].map(rankLabel).join(' ') : '—'}
+                    </li>
+                  ))}
+                </ul>
+                {isHidden && <p class="face-down">Face down</p>}
+              </>
+            )}
+          </div>
+        );
+      })
+    }
+    <div class="table" aria-hidden="true">
+      {(['N', 'E', 'S', 'W'] as Seat[]).map((s) => <span class:list={[`t-${s}`, { vul: vulSeats.has(s) }]}>{s}</span>)}
+    </div>
+  </div>
+
+  {
+    rows.length > 0 && (
+      <table class="auction">
+        <caption class="visually-hidden">Auction</caption>
+        <thead>
+          <tr>
+            <th scope="col">West</th>
+            <th scope="col">North</th>
+            <th scope="col">East</th>
+            <th scope="col">South</th>
+          </tr>
+        </thead>
+        <tbody>
+          {rows.map((row) => (
+            <tr>
+              {[0, 1, 2, 3].map((k) => {
+                const call = row[k];
+                if (!call) return <td />;
+                return (
+                  <td class={call.kind}>
+                    {call.text}
+                    {call.suit && (
+                      <span class:list={['suit', call.red ? 'suit-red' : 'suit-black']} aria-label={SUIT_NAMES[call.suit]}>
+                        {SUIT_SYMBOLS[call.suit]}
+                      </span>
+                    )}
+                  </td>
+                );
+              })}
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    )
+  }
+
+  {
+    (contract || leadCard || result) && (
+      <figcaption class="facts">
+        {contract && (
+          <span>
+            Contract{' '}
+            {cm ? (
+              <>
+                {cm[1]}
+                {cSuit ? (
+                  <span class:list={['suit', red(cSuit) ? 'suit-red' : 'suit-black']} aria-label={SUIT_NAMES[cSuit]}>
+                    {SUIT_SYMBOLS[cSuit]}
+                  </span>
+                ) : (
+                  'NT'
+                )}
+                {cm[3]}
+              </>
+            ) : (
+              contract
+            )}
+            {declarer && ` by ${SEAT_NAMES[declarer]}`}
+          </span>
+        )}
+        {leadCard && (
+          <span>
+            Lead{' '}
+            <span class:list={['suit', red(leadCard.suit) ? 'suit-red' : 'suit-black']} aria-label={SUIT_NAMES[leadCard.suit]}>
+              {SUIT_SYMBOLS[leadCard.suit]}
+            </span>
+            {rankLabel(leadCard.rank)}
+          </span>
+        )}
+        {result && <span>Result {result}</span>}
+      </figcaption>
+    )
+  }
+
+  {
+    hidden.size > 0 && (
+      <button type="button" class="btn quiet show-all" aria-controls={id} aria-expanded="false">
+        Show all hands
+      </button>
+    )
+  }
+</figure>
+
+<style>
+  .deal { margin: 0; display: grid; gap: 1.25rem 2.5rem; grid-template-columns: minmax(0, 1fr); align-items: start; }
+  @media (width > 900px) {
+    .deal:not(.compact) { grid-template-columns: minmax(0, 30rem) minmax(0, 18rem); }
+    .deal:not(.compact) .facts, .deal:not(.compact) .show-all { grid-column: 1 / -1; }
+  }
+  .compass {
+    display: grid; gap: .75rem 1rem; max-inline-size: 30rem;
+    grid-template-columns: 1fr auto 1fr;
+    grid-template-areas: "info n ." "w table e" ". s .";
+    align-items: center; font-variant-numeric: tabular-nums;
+  }
+  .info { grid-area: info; font-size: var(--step--1); color: var(--muted); align-self: start; line-height: 1.35; }
+  .seat-N { grid-area: n; } .seat-S { grid-area: s; } .seat-W { grid-area: w; } .seat-E { grid-area: e; }
+  .hand { min-inline-size: 6.5rem; }
+  .hand .seat { font-size: var(--step--1); color: var(--muted); }
+  .hand .hcp { color: var(--muted); }
+  .hand.you .seat { color: var(--green); font-weight: 560; }
+  .cards { list-style: none; padding: 0; margin: .15rem 0 0; line-height: 1.4; white-space: nowrap; }
+  .cards .suit { display: inline-block; inline-size: 1.1em; }
+  .face-down, .unknown { margin-block-start: .25rem; color: var(--muted); font-style: normal; }
+  .table {
+    grid-area: table; position: relative; inline-size: 4.75rem; aspect-ratio: 1;
+    background: var(--green); border-radius: 4px; color: var(--paper); font-size: .8rem; font-weight: 560;
+  }
+  .table span { position: absolute; }
+  .table .vul { color: #ffb4ab; }
+  .t-N { inset-block-start: .3rem; inset-inline-start: 50%; translate: -50% 0; }
+  .t-S { inset-block-end: .3rem; inset-inline-start: 50%; translate: -50% 0; }
+  .t-W { inset-inline-start: .4rem; inset-block-start: 50%; translate: 0 -50%; }
+  .t-E { inset-inline-end: .4rem; inset-block-start: 50%; translate: 0 -50%; }
+  .auction { border-collapse: collapse; font-variant-numeric: tabular-nums; inline-size: 100%; max-inline-size: 18rem; }
+  .auction th { font-weight: 420; font-size: var(--step--1); color: var(--muted); text-align: start; padding: 0 .5rem .35rem 0; border-block-end: 1px solid var(--line); }
+  .auction td { padding: .3rem .5rem .3rem 0; }
+  .auction td.pass, .auction td.allpass { color: var(--muted); }
+  .facts { display: flex; flex-wrap: wrap; gap: .25rem 1.5rem; font-size: var(--step--1); }
+  .show-all { justify-self: start; }
+  @media (max-width: 420px) {
+    .compass { gap: .5rem .5rem; font-size: .95rem; }
+    .hand { min-inline-size: 5.5rem; }
+    .table { inline-size: 3.5rem; }
+  }
+</style>
+
+<script>
+  for (const button of document.querySelectorAll<HTMLButtonElement>('.deal .show-all')) {
+    button.addEventListener('click', () => {
+      const fig = button.closest('[data-deal]')!;
+      const showing = button.getAttribute('aria-expanded') === 'true';
+      for (const hand of fig.querySelectorAll<HTMLElement>('.hand[data-hidden]')) {
+        hand.querySelector<HTMLElement>('.cards')!.hidden = showing;
+        const label = hand.querySelector<HTMLElement>('.face-down');
+        if (label) label.hidden = !showing;
+      }
+      button.setAttribute('aria-expanded', String(!showing));
+      button.textContent = showing ? 'Show all hands' : 'Hide them again';
+    });
+  }
+</script>

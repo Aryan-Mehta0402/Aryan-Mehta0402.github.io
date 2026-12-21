@@ -1,0 +1,38 @@
+---
+// Dated news from src/data/updates.yaml, newest first.
+import { getCollection } from 'astro:content';
+import { formatDate, isoDate } from '../lib/content';
+
+interface Props {
+  limit?: number;
+  kind?: 'news' | 'award';
+}
+const { limit, kind } = Astro.props;
+const all = (await getCollection('updates', (u) => !kind || u.data.kind === kind)).sort(
+  (a, b) => b.data.date.getTime() - a.data.date.getTime(),
+);
+const items = limit ? all.slice(0, limit) : all;
+const month = new Intl.DateTimeFormat('en-GB', { month: 'short', year: 'numeric', timeZone: 'UTC' });
+---
+
+{
+  items.length > 0 && (
+    <ol class="updates">
+      {items.map((u) => (
+        <li>
+          <time datetime={isoDate(u.data.date)} title={formatDate(u.data.date)}>
+            {month.format(u.data.date)}
+          </time>
+          <span>{u.data.link ? <a href={u.data.link}>{u.data.text}</a> : u.data.text}</span>
+        </li>
+      ))}
+    </ol>
+  )
+}
+
+<style>
+  .updates { list-style: none; margin: 0; padding: 0; display: grid; gap: .75rem; }
+  .updates li { display: grid; grid-template-columns: 5.5rem minmax(0, 1fr); gap: 1rem; align-items: baseline; }
+  .updates time { font-size: var(--step--1); color: var(--muted); font-variant-numeric: tabular-nums; white-space: nowrap; }
+  @media (max-width: 420px) { .updates li { grid-template-columns: minmax(0, 1fr); gap: .1rem; } }
+</style>

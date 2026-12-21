@@ -1,0 +1,159 @@
+---
+import Base from '../../layouts/Base.astro';
+import Puzzle from '../../components/Puzzle.astro';
+import { getCollection } from 'astro:content';
+import { isVisible } from '../../lib/content';
+
+const order = { easy: 0, medium: 1, hard: 2 };
+const puzzles = (await getCollection('puzzles', isVisible)).sort(
+  (a, b) => b.data.added.getTime() - a.data.added.getTime() || order[a.data.difficulty] - order[b.data.difficulty],
+);
+const tags = [...new Set(puzzles.flatMap((p) => p.data.tags))].sort();
+const levels = (['easy', 'medium', 'hard'] as const).filter((l) => puzzles.some((p) => p.data.difficulty === l));
+---
+
+<Base title="Puzzles" description="Probability and logic puzzles with hints, full solutions and an answer checker.">
+  <div class="page">
+    <h1 class="page-title">Puzzles</h1>
+    <p class="page-lede">
+      Problems I’ve enjoyed, mostly probability and logic. Try one before opening the hint. Where there’s a single answer,
+      you can check yours.
+    </p>
+
+    <div class="page-body layout">
+      <aside class="controls" aria-label="Filter puzzles">
+        <p class="progress" data-progress>{puzzles.length} puzzles</p>
+        <button type="button" class="btn" data-random>Give me a random unsolved one</button>
+
+        <fieldset>
+          <legend>Difficulty</legend>
+          <div class="choices">
+            <button type="button" class="chip" data-filter="level" data-value="" aria-pressed="true">Any</button>
+            {levels.map((l) => (
+              <button type="button" class="chip" data-filter="level" data-value={l} aria-pressed="false">
+                {l[0].toUpperCase() + l.slice(1)}
+              </button>
+            ))}
+          </div>
+        </fieldset>
+
+        {
+          tags.length > 1 && (
+            <fieldset>
+              <legend>Topic</legend>
+              <div class="choices">
+                <button type="button" class="chip" data-filter="tag" data-value="" aria-pressed="true">Any</button>
+                {tags.map((t) => (
+                  <button type="button" class="chip" data-filter="tag" data-value={t} aria-pressed="false">
+                    {t}
+                  </button>
+                ))}
+              </div>
+            </fieldset>
+          )
+        }
+
+        <label class="toggle"><input type="checkbox" data-hide-solved /> Hide the ones I’ve solved</label>
+        <p class="muted small">Progress is saved in this browser only.</p>
+      </aside>
+
+      <div class="list">
+        {puzzles.length === 0 && <p class="empty">No puzzles yet.</p>}
+        {puzzles.map((p) => <Puzzle puzzle={p} />)}
+        <p class="empty" data-none hidden>No puzzles match. Try another filter.</p>
+      </div>
+    </div>
+  </div>
+</Base>
+
+<style>
+  .layout { display: grid; gap: 2rem clamp(2rem, 5vw, 6rem); grid-template-columns: minmax(0, 1fr); }
+  @media (width > 960px) {
+    .layout { grid-template-columns: minmax(14rem, 18rem) minmax(0, 1fr); align-items: start; }
+    .controls { position: sticky; inset-block-start: 1.5rem; }
+  }
+  .controls { display: grid; gap: 1.25rem; align-content: start; }
+  .progress { font-size: var(--step-1); font-weight: 560; }
+  fieldset { border: 0; padding: 0; margin: 0; display: grid; gap: .5rem; }
+  legend { font-size: var(--step--1); color: var(--muted); padding: 0; margin-block-end: .5rem; }
+  .choices { display: flex; flex-wrap: wrap; gap: .4rem; }
+  .chip {
+    min-block-size: 40px; padding: .3rem .8rem; border-radius: 3px; cursor: pointer;
+    font: inherit; font-size: var(--step--1); color: var(--ink); background: transparent; border: 1.5px solid var(--line);
+  }
+  .chip:hover { border-color: var(--ink); }
+  @media (max-width: 960px) {
+    .choices { flex-wrap: nowrap; overflow-x: auto; padding-block-end: .25rem; scrollbar-width: thin; }
+    .chip { flex: none; }
+  }
+  .chip[aria-pressed="true"] { background: var(--ink); border-color: var(--ink); color: var(--paper); }
+  .toggle { display: flex; gap: .6rem; align-items: center; min-block-size: 44px; font-size: var(--step--1); cursor: pointer; }
+  .toggle input { inline-size: 1.15rem; block-size: 1.15rem; accent-color: var(--green); margin: 0; }
+  .small { font-size: var(--step--1); }
+  .list { border-block-start: 1px solid var(--line); }
+  .list > :global(.puzzle) { border-block-end: 1px solid var(--line); }
+  .list > :global(.puzzle[hidden]) { display: none; }
+</style>
+
+<script>
+  const cards = [...document.querySelectorAll<HTMLElement>('[data-puzzle]')];
+  const state = { level: '', tag: '', hideSolved: false };
+  const progress = document.querySelector<HTMLElement>('[data-progress]')!;
+  const none = document.querySelector<HTMLElement>('[data-none]')!;
+
+  const solvedSet = () => {
+    try {
+      return new Set<string>(JSON.parse(localStorage.getItem('puzzles:solved') || '[]'));
+    } catch {
+      return new Set<string>();
+    }
+  };
+
+  function apply() {
+    const solved = solvedSet();
+    let shown = 0;
+    for (const card of cards) {
+      const ok =
+        (!state.level || card.dataset.difficulty === state.level) &&
+        (!state.tag || (card.dataset.tags || '').split('|').includes(state.tag)) &&
+        !(state.hideSolved && solved.has(card.dataset.puzzle!));
+      card.hidden = !ok;
+      if (ok) shown++;
+    }
+    none.hidden = shown > 0 || cards.length === 0;
+    const done = cards.filter((c) => solved.has(c.dataset.puzzle!)).length;
+    const filtered = shown !== cards.length ? `, ${shown} showing` : '';
+    progress.textContent = `${done} of ${cards.length} solved${filtered}`;
+  }
+
+  for (const button of document.querySelectorAll<HTMLButtonElement>('[data-filter]')) {
+    button.addEventListener('click', () => {
+      const key = button.dataset.filter as 'level' | 'tag';
+      state[key] = button.dataset.value || '';
+      for (const b of document.querySelectorAll<HTMLButtonElement>(`[data-filter="${key}"]`)) {
+        b.setAttribute('aria-pressed', String(b === button));
+      }
+      apply();
+    });
+  }
+
+  document.querySelector<HTMLInputElement>('[data-hide-solved]')!.addEventListener('change', (e) => {
+    state.hideSolved = (e.target as HTMLInputElement).checked;
+    apply();
+  });
+
+  document.querySelector('[data-random]')!.addEventListener('click', () => {
+    const solved = solvedSet();
+    const visible = cards.filter((c) => !c.hidden);
+    const unsolved = visible.filter((c) => !solved.has(c.dataset.puzzle!));
+    const from = unsolved.length ? unsolved : visible;
+    const pick = from[Math.floor(Math.random() * from.length)];
+    if (!pick) return;
+    const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    pick.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'start' });
+    pick.focus({ preventScroll: true });
+  });
+
+  document.addEventListener('puzzles:changed', apply);
+  apply();
+</script>

@@ -1,0 +1,77 @@
+---
+import Base from '../layouts/Base.astro';
+import Updates from '../components/Updates.astro';
+import DevNote from '../components/DevNote.astro';
+import { getCollection } from 'astro:content';
+import { site, now } from '../site.config';
+
+const awards = await getCollection('updates', (u) => u.data.kind === 'award');
+---
+
+<Base title="About" description={`About ${site.name}: background, updates and how to get in touch.`}>
+  <div class="page">
+    <h1 class="page-title">About</h1>
+    <p class="page-lede">
+      I’m an undergraduate in the Department of Artificial Intelligence at IIT Hyderabad, working on quantitative research
+      and machine learning.
+    </p>
+    <DevNote
+      items={[
+        'Add two or three sentences in your own words: your year, what you want to work on, what you are good at.',
+        'Add awards, ranks and competitions to src/data/updates.yaml with kind: award. They show up under Achievements.',
+        'Optional: add a photo at public/images/me.jpg and an <img> here.',
+      ]}
+    />
+
+    <div class="page-body grid">
+      <section>
+        <h2>Right now</h2>
+        <p>{now.text}</p>
+        <p class="muted small">Updated {now.updated}</p>
+      </section>
+
+      <section>
+        <h2>Updates</h2>
+        <Updates />
+      </section>
+
+      {
+        awards.length > 0 && (
+          <section>
+            <h2>Achievements</h2>
+            <Updates kind="award" />
+          </section>
+        )
+      }
+
+      <section>
+        <h2>Away from the desk</h2>
+        <p>
+          I play contract bridge and keep a <a href="/bridge/">diary of hands</a>. I collect <a href="/puzzles/">puzzles</a>,
+          mostly probability and logic, and play daily word games like Connections, <a href="/games/">logged here</a>.
+        </p>
+      </section>
+
+      <section id="contact">
+        <h2>Get in touch</h2>
+        <p>
+          {site.email ? 'Email is the quickest way to reach me.' : 'GitHub is the best place to find me for now.'}
+        </p>
+        <p class="actions">
+          {site.email && <a class="btn" href={`mailto:${site.email}`}>Email me</a>}
+          <a class:list={['btn', { quiet: !!site.email }]} href={site.github}>GitHub</a>
+          {site.linkedin && <a class="btn quiet" href={site.linkedin}>LinkedIn</a>}
+          <a class="btn quiet" href="/cv/">CV</a>
+        </p>
+      </section>
+    </div>
+  </div>
+</Base>
+
+<style>
+  .grid { display: grid; gap: clamp(2.5rem, 5vw, 4rem); max-inline-size: var(--measure); }
+  section { display: grid; gap: .85rem; align-content: start; }
+  h2 { font-size: var(--step-1); font-weight: 560; }
+  .small { font-size: var(--step--1); }
+  .actions { display: flex; flex-wrap: wrap; gap: .75rem; }
+</style>

@@ -1,0 +1,14 @@
+# Dated news for the home page and the About page, newest first is not required (the site sorts).
+# kind: news (default) or award. Awards also appear under "Achievements" on the About page.
+#
+# - date: 2027-01-15
+#   text: Started a quant research internship at ...
+#   link: /projects/...        # optional, internal or external
+#   kind: news
+
+- date: 2026-12-21
+  text: Ran the one-time out-of-sample test (2024–2026) of my NIFTY options volatility engine.
+  link: /projects/nifty-volatility-engine/
+
+- date: 2026-12-21
+  text: Started this site, with projects, puzzles, bridge hands and a games log.

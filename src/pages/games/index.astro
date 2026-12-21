@@ -1,0 +1,143 @@
+---
+import Base from '../../layouts/Base.astro';
+import { getCollection } from 'astro:content';
+import { games as known } from '../../site.config';
+import { isVisible, formatDate, isoDate } from '../../lib/content';
+import { readConnections, readWordle, gridRows, streak } from '../../lib/games';
+
+const plays = (await getCollection('games', isVisible)).sort((a, b) => b.data.date.getTime() - a.data.date.getTime());
+
+const kindOf = (name: string) =>
+  known.find((g) => g.id === name.toLowerCase() || g.name.toLowerCase() === name.toLowerCase())?.kind ?? 'plain';
+const nameOf = (name: string) =>
+  known.find((g) => g.id === name.toLowerCase() || g.name.toLowerCase() === name.toLowerCase())?.name ?? name;
+
+const names = [...new Set([...known.map((g) => g.name), ...plays.map((p) => nameOf(p.data.game))])];
+const summary = names.map((name) => {
+  const mine = plays.filter((p) => nameOf(p.data.game) === name);
+  const kind = kindOf(name);
+  const link = known.find((g) => g.name === name)?.url;
+  let detail = '';
+  if (kind === 'connections' && mine.length) {
+    const reads = mine.map((p) => readConnections(p.data.result));
+    const solved = reads.filter((r) => r.solved).length;
+    const perfect = reads.filter((r) => r.solved && r.mistakes === 0).length;
+    detail = `${solved} of ${mine.length} solved, ${perfect} without a mistake`;
+  } else if (kind === 'wordle' && mine.length) {
+    const reads = mine.map((p) => readWordle(p.data.result));
+    const got = reads.filter((r) => r.guesses !== null).map((r) => r.guesses!);
+    detail = got.length ? `average ${(got.reduce((s, x) => s + x, 0) / got.length).toFixed(2)} guesses, ${mine.length - got.length} missed` : `${mine.length} missed`;
+  }
+  return { name, link, count: mine.length, run: streak(mine.map((p) => p.data.date)), detail };
+});
+
+const COLOURS: Record<string, string> = {
+  '🟥': 'red', '🟦': 'blue', '🟧': 'orange', '🟨': 'yellow', '🟩': 'green', '🟪': 'purple', '🟫': 'brown', '⬛': 'dark', '⬜': 'light',
+};
+const days = [...new Set(plays.map((p) => isoDate(p.data.date)))];
+---
+
+<Base title="Games" description="A running log of daily word and logic games: Connections, Wordle and more.">
+  <div class="page">
+    <h1 class="page-title">Games</h1>
+    <p class="page-lede">Daily word and logic games, logged as I play them. Each result is pasted straight from the game’s share button.</p>
+
+    <div class="page-body">
+      <dl class="totals">
+        {
+          summary.map((g) => (
+            <div>
+              <dt>{g.link ? <a href={g.link}>{g.name}</a> : g.name}</dt>
+              <dd>
+                <strong>{g.count}</strong> played{g.run > 1 && <>, {g.run} days in a row</>}
+                {g.detail && <span class="detail">{g.detail}</span>}
+              </dd>
+            </div>
+          ))
+        }
+      </dl>
+
+      {
+        plays.length === 0 ? (
+          <p class="empty">The log starts soon.</p>
+        ) : (
+          <ol class="log">
+            {days.map((day) => (
+              <li>
+                <h2>
+                  <time datetime={day}>{formatDate(new Date(day))}</time>
+                </h2>
+                <div class="day">
+                  {plays
+                    .filter((p) => isoDate(p.data.date) === day)
+                    .map((p) => {
+                      const kind = kindOf(p.data.game);
+                      const rows = gridRows(p.data.result);
+                      const c = kind === 'connections' ? readConnections(p.data.result) : null;
+                      const w = kind === 'wordle' ? readWordle(p.data.result) : null;
+                      const verdict = c
+                        ? c.solved
+                          ? c.mistakes === 0 ? 'Solved, no mistakes' : `Solved with ${c.mistakes} mistake${c.mistakes > 1 ? 's' : ''}`
+                          : `Found ${c.found} of 4 groups`
+                        : w
+                          ? w.guesses ? `${w.guesses} guess${w.guesses > 1 ? 'es' : ''}` : 'Missed'
+                          : '';
+                      return (
+                        <article class="play">
+                          <h3>
+                            {nameOf(p.data.game)}
+                            {p.data.number !== undefined && <span class="muted"> #{p.data.number}</span>}
+                            {p.data.sample && <span class="sample-label">Sample</span>}
+                          </h3>
+                          {rows.length > 0 ? (
+                            <div class="grid" role="img" aria-label={verdict || `${nameOf(p.data.game)} result`}>
+                              {rows.map((row) => (
+                                <div class="grid-row">
+                                  {row.map((ch) => (
+                                    <span class={`sq ${COLOURS[ch] ?? 'light'}`} />
+                                  ))}
+                                </div>
+                              ))}
+                            </div>
+                          ) : (
+                            <pre class="raw">{p.data.result}</pre>
+                          )}
+                          {verdict && <p class="verdict">{verdict}</p>}
+                          {p.data.note && <p class="note">{p.data.note}</p>}
+                        </article>
+                      );
+                    })}
+                </div>
+              </li>
+            ))}
+          </ol>
+        )
+      }
+    </div>
+  </div>
+</Base>
+
+<style>
+  .totals { display: flex; flex-wrap: wrap; gap: 1.5rem clamp(2rem, 6vw, 6rem); margin: 0 0 clamp(2.5rem, 6vw, 5rem); }
+  .totals div { display: grid; gap: .25rem; }
+  .totals dt { font-size: var(--step-1); font-weight: 560; }
+  .totals dd { margin: 0; color: var(--muted); font-variant-numeric: tabular-nums; }
+  .totals strong { color: var(--ink); font-weight: 600; }
+  .detail { display: block; font-size: var(--step--1); }
+  .log { list-style: none; padding: 0; margin: 0; border-block-start: 1px solid var(--line); }
+  .log > li { display: grid; gap: 1rem 3rem; padding-block: 1.5rem; border-block-end: 1px solid var(--line); }
+  @media (width > 760px) { .log > li { grid-template-columns: 10rem minmax(0, 1fr); } }
+  .log h2 { font-size: var(--step-0); font-weight: 560; }
+  .day { display: flex; flex-wrap: wrap; gap: 2rem 3rem; }
+  .play { display: grid; gap: .6rem; align-content: start; }
+  .play h3 { font-size: var(--step-0); font-weight: 560; }
+  .grid { display: grid; gap: 4px; inline-size: max-content; }
+  .grid-row { display: flex; gap: 4px; }
+  .sq { inline-size: 1.4rem; block-size: 1.4rem; border-radius: 3px; display: inline-block; }
+  .sq.yellow { background: #f2d65c; } .sq.green { background: #8fb84a; } .sq.blue { background: #a8bfee; }
+  .sq.purple { background: #b47cc0; } .sq.red { background: #d9614c; } .sq.orange { background: #eb9a4b; }
+  .sq.brown { background: #9b6a43; } .sq.dark { background: #787c7e; } .sq.light { background: #e3e2dc; border: 1px solid var(--line); }
+  .verdict { font-size: var(--step--1); }
+  .note { font-size: var(--step--1); color: var(--muted); max-inline-size: 36ch; }
+  .raw { font: inherit; white-space: pre-wrap; }
+</style>

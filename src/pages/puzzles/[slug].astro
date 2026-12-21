@@ -1,0 +1,32 @@
+---
+import Base from '../../layouts/Base.astro';
+import Puzzle from '../../components/Puzzle.astro';
+import { getCollection } from 'astro:content';
+import { isVisible } from '../../lib/content';
+
+export async function getStaticPaths() {
+  const puzzles = (await getCollection('puzzles', isVisible)).sort((a, b) => a.data.added.getTime() - b.data.added.getTime() || a.id.localeCompare(b.id));
+  return puzzles.map((p, i) => ({
+    params: { slug: p.id },
+    props: { puzzle: p, prev: puzzles[i - 1], next: puzzles[i + 1] },
+  }));
+}
+
+const { puzzle, prev, next } = Astro.props;
+---
+
+<Base title={puzzle.data.title} description={`A ${puzzle.data.difficulty} puzzle: ${puzzle.data.tags.join(', ')}.`}>
+  <div class="page">
+    <Puzzle puzzle={puzzle} headingLevel={1} link={false} />
+    <nav class="pager" aria-label="More puzzles">
+      {prev && <a href={`/puzzles/${prev.id}/`}>Previous: {prev.data.title}</a>}
+      <a href="/puzzles/">All puzzles</a>
+      {next && <a href={`/puzzles/${next.id}/`}>Next: {next.data.title}</a>}
+    </nav>
+  </div>
+</Base>
+
+<style>
+  .page > :global(.puzzle) { padding-block-start: 0; }
+  .pager { display: flex; flex-wrap: wrap; gap: .75rem 2rem; margin-block-start: clamp(2rem, 5vw, 4rem); padding-block-start: 1.5rem; border-block-start: 1px solid var(--line); }
+</style>

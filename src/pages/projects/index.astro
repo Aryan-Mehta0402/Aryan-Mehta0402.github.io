@@ -1,0 +1,40 @@
+---
+import Base from '../../layouts/Base.astro';
+import { getCollection } from 'astro:content';
+import { isVisible } from '../../lib/content';
+
+const projects = (await getCollection('projects', isVisible)).sort((a, b) => a.data.order - b.data.order);
+---
+
+<Base title="Work" description="Projects in volatility research, NLP, computer vision and multi-agent systems.">
+  <div class="page">
+    <h1 class="page-title">Work</h1>
+    <p class="page-lede">Research tools, models and course projects. Each page says what I did, how it was checked, and where the code is.</p>
+    <div class="page-body">
+      <ul class="rows">
+        {
+          projects.map((p) => (
+            <li>
+              <a class="row-link" href={`/projects/${p.id}/`}>
+                <span class="row-title">
+                  {p.data.title}
+                  {p.data.draft && <span class="sample-label">Draft</span>}
+                </span>
+                <span class="row-text">
+                  {p.data.summary}
+                  {p.data.tools.length > 0 && <span class="tools">{p.data.tools.join(', ')}</span>}
+                </span>
+                <span class="row-meta">{p.data.period}</span>
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </div>
+</Base>
+
+<style>
+  .tools { display: block; margin-block-start: .35rem; font-size: var(--step--1); color: var(--muted); }
+  .row-text { display: block; }
+</style>

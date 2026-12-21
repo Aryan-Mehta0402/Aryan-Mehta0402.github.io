@@ -1,0 +1,35 @@
+---
+import Base from '../../layouts/Base.astro';
+import { getCollection, render } from 'astro:content';
+import { isVisible, formatDate, isoDate } from '../../lib/content';
+
+export async function getStaticPaths() {
+  const posts = await getCollection('posts', isVisible);
+  return posts.map((p) => ({ params: { slug: p.id }, props: { post: p } }));
+}
+
+const { post } = Astro.props;
+const { Content } = await render(post);
+const d = post.data;
+---
+
+<Base title={d.title} description={d.summary} type="article">
+  <article class="page">
+    <p class="muted dateline">
+      <time datetime={isoDate(d.date)}>{formatDate(d.date)}</time>
+      {d.tags.length > 0 && <span>{d.tags.join(', ')}</span>}
+      {(d.draft || d.sample) && <span class="sample-label">{d.sample ? 'Sample' : 'Draft'}</span>}
+    </p>
+    <h1 class="page-title">{d.title}</h1>
+    {d.summary && <p class="page-lede">{d.summary}</p>}
+    <div class="page-body prose">
+      <Content />
+    </div>
+    <p class="back"><a href="/writing/">All writing</a></p>
+  </article>
+</Base>
+
+<style>
+  .dateline { display: flex; gap: 1rem; flex-wrap: wrap; margin-block-end: 1rem; font-size: var(--step--1); }
+  .back { margin-block-start: clamp(3rem, 6vw, 5rem); }
+</style>

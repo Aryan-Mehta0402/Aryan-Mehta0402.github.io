@@ -1,0 +1,15 @@
+# build output
+dist/
+.astro/
+
+# dependencies
+node_modules/
+
+# the design skill's scratch output (art-direction drafts, browser screenshots)
+.taste-skill/
+
+# logs and local env
+npm-debug.log*
+.env
+.env.*
+.DS_Store

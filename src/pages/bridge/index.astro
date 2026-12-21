@@ -1,0 +1,70 @@
+---
+import Base from '../../layouts/Base.astro';
+import BridgeDeal from '../../components/BridgeDeal.astro';
+import { getCollection } from 'astro:content';
+import { isVisible, byDateDesc, formatDate, isoDate } from '../../lib/content';
+
+const deals = (await getCollection('bridge', isVisible)).sort(byDateDesc);
+const [latest, ...older] = deals;
+---
+
+<Base title="Bridge" description="A diary of bridge hands: the deal, the auction, the lead and what happened.">
+  <div class="page">
+    <h1 class="page-title">Bridge</h1>
+    <p class="page-lede">
+      I play contract bridge. These are hands worth remembering, with the deal, the auction and what happened at the
+      table.
+    </p>
+
+    <div class="page-body">
+      {
+        !latest ? (
+          <p class="empty">No hands written up yet.</p>
+        ) : (
+          <>
+            <section class="latest" aria-labelledby="latest-title">
+              <p class="muted when">
+                <time datetime={isoDate(latest.data.date)}>{formatDate(latest.data.date)}</time>
+                {latest.data.event && <span>{latest.data.event}</span>}
+                {latest.data.sample && <span class="sample-label">Sample, replace with your own</span>}
+              </p>
+              <h2 id="latest-title">
+                <a href={`/bridge/${latest.id}/`}>{latest.data.title}</a>
+              </h2>
+              <BridgeDeal {...latest.data} where={latest.id} />
+              <p>
+                <a href={`/bridge/${latest.id}/`}>Read the full write-up</a>
+              </p>
+            </section>
+            {older.length > 0 && (
+              <section class="older">
+                <h2>Earlier hands</h2>
+                <ul class="rows">
+                  {older.map((d) => (
+                    <li>
+                      <a class="row-link" href={`/bridge/${d.id}/`}>
+                        <span class="row-title">{d.data.title}</span>
+                        <span class="row-text">{[d.data.contract, d.data.event, d.data.tags.join(', ')].filter(Boolean).join(' · ')}</span>
+                        <time class="row-meta" datetime={isoDate(d.data.date)}>{formatDate(d.data.date)}</time>
+                      </a>
+                    </li>
+                  ))}
+                </ul>
+              </section>
+            )}
+          </>
+        )
+      }
+    </div>
+  </div>
+</Base>
+
+<style>
+  .latest { display: grid; gap: 1.25rem; }
+  .latest h2 { font-size: var(--step-2); font-weight: 540; }
+  .latest h2 a { text-decoration: none; }
+  .latest h2 a:hover { text-decoration: underline; }
+  .when { display: flex; gap: 1rem; flex-wrap: wrap; font-size: var(--step--1); align-items: baseline; }
+  .older { margin-block-start: clamp(3rem, 7vw, 6rem); display: grid; gap: 1rem; }
+  .older h2 { font-size: var(--step-1); }
+</style>

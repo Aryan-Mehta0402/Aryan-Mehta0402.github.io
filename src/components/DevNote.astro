@@ -1,0 +1,22 @@
+---
+// Reminders for you while editing. Never rendered on the built site.
+import { showDrafts } from '../lib/content';
+
+interface Props {
+  items: string[];
+}
+const { items } = Astro.props;
+---
+
+{
+  showDrafts && items.length > 0 && (
+    <aside class="dev-note" aria-label="Notes for the site owner">
+      <strong>To do before publishing (only you see this, in dev):</strong>
+      <ul>
+        {items.map((t) => (
+          <li>{t}</li>
+        ))}
+      </ul>
+    </aside>
+  )
+}

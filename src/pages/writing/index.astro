@@ -1,0 +1,35 @@
+---
+import Base from '../../layouts/Base.astro';
+import { getCollection } from 'astro:content';
+import { isVisible, byDateDesc, formatDate, isoDate } from '../../lib/content';
+
+const posts = (await getCollection('posts', isVisible)).sort(byDateDesc);
+---
+
+<Base title="Writing" description="Notes on projects, markets, puzzles and things I'm learning.">
+  <div class="page">
+    <h1 class="page-title">Writing</h1>
+    <p class="page-lede">Notes on projects, markets, puzzles and whatever I’m learning. <a href="/rss.xml">RSS</a> if you want new posts.</p>
+    <div class="page-body">
+      {
+        posts.length === 0 ? (
+          <p class="empty">Nothing published yet. The first post is on its way.</p>
+        ) : (
+          <ul class="rows">
+            {posts.map((p) => (
+              <li>
+                <a class="row-link" href={`/writing/${p.id}/`}>
+                  <span class="row-title">
+                    {p.data.title} {(p.data.draft || p.data.sample) && <span class="sample-label">{p.data.sample ? 'Sample' : 'Draft'}</span>}
+                  </span>
+                  <span class="row-text">{p.data.summary}</span>
+                  <time class="row-meta" datetime={isoDate(p.data.date)}>{formatDate(p.data.date)}</time>
+                </a>
+              </li>
+            ))}
+          </ul>
+        )
+      }
+    </div>
+  </div>
+</Base>

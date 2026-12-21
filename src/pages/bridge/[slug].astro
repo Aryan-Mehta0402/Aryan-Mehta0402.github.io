@@ -1,0 +1,40 @@
+---
+import Base from '../../layouts/Base.astro';
+import BridgeDeal from '../../components/BridgeDeal.astro';
+import { getCollection, render } from 'astro:content';
+import { isVisible, formatDate, isoDate } from '../../lib/content';
+
+export async function getStaticPaths() {
+  const deals = await getCollection('bridge', isVisible);
+  return deals.map((d) => ({ params: { slug: d.id }, props: { deal: d } }));
+}
+
+const { deal } = Astro.props;
+const { Content } = await render(deal);
+const d = deal.data;
+---
+
+<Base title={d.title} description={`Bridge hand${d.contract ? `: ${d.contract}` : ''}${d.event ? `, ${d.event}` : ''}.`} type="article">
+  <article class="page">
+    <p class="muted when">
+      <time datetime={isoDate(d.date)}>{formatDate(d.date)}</time>
+      {d.event && <span>{d.event}</span>}
+      {d.tags.length > 0 && <span>{d.tags.join(', ')}</span>}
+      {d.sample && <span class="sample-label">Sample, replace with your own</span>}
+    </p>
+    <h1 class="page-title">{d.title}</h1>
+    <div class="page-body">
+      <BridgeDeal {...d} where={deal.id} />
+      <div class="prose story">
+        <Content />
+      </div>
+    </div>
+    <p class="back"><a href="/bridge/">All hands</a></p>
+  </article>
+</Base>
+
+<style>
+  .when { display: flex; gap: 1rem; flex-wrap: wrap; margin-block-end: 1rem; font-size: var(--step--1); align-items: baseline; }
+  .story { margin-block-start: clamp(2rem, 4vw, 3.5rem); }
+  .back { margin-block-start: clamp(3rem, 6vw, 5rem); }
+</style>

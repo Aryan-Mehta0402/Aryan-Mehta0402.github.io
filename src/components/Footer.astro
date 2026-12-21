@@ -1,0 +1,15 @@
+---
+import { site } from '../site.config';
+const year = new Date().getFullYear();
+---
+
+<footer class="site-foot">
+  <span>© {year} {site.name}</span>
+  <span class="links">
+    {site.email && <a href={`mailto:${site.email}`}>Email</a>}
+    {site.github && <a href={site.github}>GitHub</a>}
+    {site.linkedin && <a href={site.linkedin}>LinkedIn</a>}
+    <a href="/rss.xml">RSS</a>
+  </span>
+  <span>Set in Instrument Sans. Built with Astro, hosted on GitHub Pages.</span>
+</footer>

@@ -1,0 +1,95 @@
+---
+// Dot plot: each replica variant's error before and after 2024, on one shared scale.
+import { variants, filters, rolls } from '../data/vix-variants';
+
+const max = Math.ceil(Math.max(...variants.map((v) => Math.max(v.inSample, v.outOfSample))) * 4) / 4;
+const pct = (x: number) => `${((x / max) * 100).toFixed(2)}%`;
+const ticks = [0, 0.25, 0.5, 0.75, 1, 1.25].filter((t) => t <= max);
+const groups = Object.keys(filters) as (keyof typeof filters)[];
+---
+
+<div class="variants">
+  <div class="legend" aria-hidden="true">
+    <span><i class="dot in"></i>2019–2023, used to choose</span>
+    <span><i class="dot out"></i>2024–2026, held out</span>
+  </div>
+  <div class="scroll">
+  <table>
+    <caption class="visually-hidden">
+      Replica error against India VIX (RMSE, vol points) for nine variants, chosen on 2019–2023 only.
+    </caption>
+    <thead>
+      <tr>
+        <th scope="col">Strikes and roll</th>
+        <th scope="col" class="num">2019–23</th>
+        <th scope="col" class="num">2024–26</th>
+        <th scope="col" class="plot-head" aria-hidden="true">
+          <div class="scale">
+            {ticks.map((t) => <span style={`inset-inline-start:${pct(t)}`}>{t}</span>)}
+          </div>
+        </th>
+      </tr>
+    </thead>
+    {
+      groups.map((g) => (
+        <tbody>
+          <tr class="group">
+            <th scope="rowgroup" colspan="4">{filters[g]}</th>
+          </tr>
+          {variants
+            .filter((v) => v.filter === g)
+            .map((v) => (
+              <tr class:list={{ chosen: v.chosen }}>
+                <th scope="row">
+                  {rolls[v.roll]}
+                  {v.chosen && <span class="pick">, used</span>}
+                </th>
+                <td class="num">{v.inSample.toFixed(2)}</td>
+                <td class="num">{v.outOfSample.toFixed(2)}</td>
+                <td class="plot" aria-hidden="true">
+                  <span class="track">
+                    {ticks.map((t) => <i class="tick" style={`inset-inline-start:${pct(t)}`} />)}
+                    <span class="span" style={`inset-inline-start:${pct(Math.min(v.inSample, v.outOfSample))};inline-size:${pct(Math.abs(v.inSample - v.outOfSample))}`} />
+                    <i class="dot in" style={`inset-inline-start:${pct(v.inSample)}`} />
+                    <i class="dot out" style={`inset-inline-start:${pct(v.outOfSample)}`} />
+                  </span>
+                </td>
+              </tr>
+            ))}
+        </tbody>
+      ))
+    }
+  </table>
+  </div>
+  <p class="unit">Root-mean-square gap to the official index, vol points. Lower is closer.</p>
+</div>
+
+<style>
+  .variants { display: grid; gap: .75rem; font-variant-numeric: tabular-nums; }
+  .legend { display: flex; flex-wrap: wrap; gap: .5rem 1.5rem; font-size: var(--step--1); }
+  .legend span { display: inline-flex; align-items: center; gap: .45rem; }
+  .scroll { overflow-x: auto; }
+  table { border-collapse: collapse; inline-size: 100%; font-size: var(--step--1); }
+  th, td { padding: .4rem .75rem .4rem 0; text-align: start; font-weight: 420; vertical-align: middle; }
+  thead th { color: var(--muted); border-block-end: 1px solid var(--ink); padding-block-end: .5rem; }
+  .num { text-align: end; inline-size: 4.5rem; white-space: nowrap; }
+  .group th { padding-block-start: 1rem; font-weight: 560; color: var(--ink); }
+  tbody tr:not(.group) th { color: var(--muted); padding-inline-start: 1rem; }
+  tr.chosen th, tr.chosen td { color: var(--ink); font-weight: 600; }
+  tr.chosen { background: var(--green-tint); }
+  .pick { color: var(--green); }
+  .plot, .plot-head { inline-size: 45%; padding-inline: .5rem 1rem; }
+  .scale { position: relative; block-size: 1.2em; }
+  .scale span { position: absolute; translate: -50% 0; font-weight: 420; white-space: nowrap; }
+  .track { position: relative; display: block; block-size: 1.25rem; }
+  .tick { position: absolute; inset-block: 0; inline-size: 1px; background: var(--line); }
+  .span { position: absolute; inset-block-start: 50%; block-size: 2px; translate: 0 -50%; background: var(--muted); opacity: .5; }
+  .dot { position: absolute; inset-block-start: 50%; inline-size: .7rem; block-size: .7rem; border-radius: 50%; translate: -50% -50%; display: inline-block; }
+  .legend .dot { position: static; translate: none; }
+  .dot.in { background: var(--paper); border: 2px solid var(--ink); }
+  .dot.out { background: var(--green); }
+  .unit { font-size: var(--step--1); color: var(--muted); }
+  @media (max-width: 600px) {
+    .plot, .plot-head { display: none; }
+  }
+</style>

@@ -1,0 +1,216 @@
+---
+// India VIX rebuilt from NIFTY option closes (CBOE/NSE formula), drawn over the official index.
+// Two drawings share one control: a wide one for screens, a tall one for phones.
+import { vixRows as rows, vixStats as stats } from '../lib/vix';
+
+const n = rows.length;
+const V = rows.map((x) => x.v);
+const R = rows.map((x) => x.r);
+const G = rows.map((x) => x.r - x.v);
+const peak = V.indexOf(Math.max(...V));
+
+// Keep the envelope: the lowest and highest official close in each bucket of 6 days.
+const keep = new Set<number>([0, n - 1, peak]);
+for (let i = 0; i < n; i += 6) {
+  let lo = i, hi = i;
+  for (let j = i; j < Math.min(i + 6, n); j++) {
+    if (V[j] < V[lo]) lo = j;
+    if (V[j] > V[hi]) hi = j;
+  }
+  keep.add(lo).add(hi);
+}
+const idx = [...keep].sort((a, b) => a - b);
+
+const yMax = Math.ceil(Math.max(...V, ...R) / 10) * 10;
+const gMin = Math.min(-1, Math.floor(Math.min(...G)));
+const gMax = Math.max(1, Math.ceil(Math.max(...G)));
+
+const years = rows
+  .map((x, i) => ({ y: x.d.slice(0, 4), i }))
+  .filter((x, k, a) => k === 0 || x.y !== a[k - 1].y);
+
+const day = (d: string, opts: Intl.DateTimeFormatOptions) =>
+  new Date(d + 'T00:00:00Z').toLocaleDateString('en-GB', { ...opts, timeZone: 'UTC' });
+
+function frame(w: number, h: number, left: number, gapH: number, font: number) {
+  const top = 14, right = 10, bottom = 30, between = font * 2.6;
+  const mainH = h - top - bottom - gapH - between;
+  const x = (i: number) => left + (i / (n - 1)) * (w - left - right);
+  const y = (v: number) => top + mainH - (v / yMax) * mainH;
+  const g0 = top + mainH + between;
+  const gy = (v: number) => g0 + gapH - ((v - gMin) / (gMax - gMin)) * gapH;
+  const path = (f: (i: number) => number) =>
+    idx.map((i, k) => `${k ? 'L' : 'M'}${x(i).toFixed(1)},${f(i).toFixed(1)}`).join('');
+  const yTicks: number[] = [];
+  for (let t = 0; t <= yMax; t += yMax > 60 ? 20 : 10) yTicks.push(t);
+  return {
+    w, h, left, right: w - right, top, mainH, g0, gapH, font, x, y, gy,
+    official: path((i) => y(V[i])),
+    replica: path((i) => y(R[i])),
+    gap: path((i) => gy(G[i])),
+    yTicks,
+  };
+}
+
+const views = [
+  { f: frame(1200, 470, 44, 74, 15), attr: { 'data-ts-wide': '' }, short: false },
+  { f: frame(600, 660, 40, 96, 20), attr: { 'data-ts-tall': '' }, short: true },
+];
+const points = idx.map((i) => [i, rows[i].d, rows[i].r, rows[i].v]);
+const last = rows[n - 1];
+const signed = (x: number) => (x >= 0 ? '+' : '−') + Math.abs(x).toFixed(2);
+const initial = `${day(last.d, { day: 'numeric', month: 'short', year: 'numeric' })}: replica ${last.r.toFixed(2)}, India VIX ${last.v.toFixed(2)}, gap ${signed(last.r - last.v)}`;
+---
+
+<figure class="vix" data-vix data-n={n} data-points={JSON.stringify(points)}>
+  {
+    views.map(({ f, attr, short }) => (
+      <svg
+        {...attr}
+        viewBox={`0 0 ${f.w} ${f.h}`}
+        data-left={f.left}
+        data-right={f.right}
+        data-top={f.top}
+        data-main={f.mainH}
+        data-ymax={yMax}
+        aria-hidden="true"
+        focusable="false"
+        style={`--font:${f.font}px`}
+      >
+        <g class="axis">
+          {f.yTicks.map((t) => (
+            <g>
+              <line x1={f.left} x2={f.right} y1={f.y(t)} y2={f.y(t)} class={t === 0 ? 'base' : 'grid'} />
+              <text x={f.left - 8} y={f.y(t)} dy="0.35em" text-anchor="end">{t}</text>
+            </g>
+          ))}
+          {years.map((yr) => (
+            <text x={f.x(yr.i)} y={f.h - 8} text-anchor="start">{short ? `’${yr.y.slice(2)}` : yr.y}</text>
+          ))}
+        </g>
+        <path d={f.official} class="official" />
+        <path d={f.replica} class="replica" pathLength="1" />
+        <text x={f.x(peak) + f.font * 0.8} y={f.y(V[peak]) + f.font * 0.4} class="note">
+          {day(rows[peak].d, { month: 'short', year: 'numeric' })}: {V[peak].toFixed(1)}
+        </text>
+        <g>
+          <text x={f.left} y={f.g0 - f.font * 0.9} class="panel-label">{short ? 'Gap, replica minus official' : 'Gap, replica minus official (vol points)'}</text>
+          <line x1={f.left} x2={f.right} y1={f.gy(0)} y2={f.gy(0)} class="base" />
+          <text x={f.left - 8} y={f.gy(0)} dy="0.35em" text-anchor="end">0</text>
+          <text x={f.left - 8} y={f.gy(gMax)} dy="0.35em" text-anchor="end">{gMax}</text>
+          <path d={f.gap} class="gap" />
+        </g>
+        <g class="cursor" visibility="hidden">
+          <line y1={f.top} y2={f.g0 + f.gapH} />
+          <circle r={f.font * 0.34} class="dot-official" />
+          <circle r={f.font * 0.24} class="dot-replica" />
+        </g>
+      </svg>
+    ))
+  }
+  <figcaption>
+    <span class="key"><span class="swatch replica" aria-hidden="true"></span>Rebuilt from NIFTY option closes</span>
+    <span class="key"><span class="swatch official" aria-hidden="true"></span>Official India VIX</span>
+  </figcaption>
+  <div class="probe">
+    <label for="vix-day">Pick a day</label>
+    <input id="vix-day" type="range" min="0" max={points.length - 1} step="1" value={points.length - 1} />
+    <output for="vix-day" aria-live="polite">{initial}</output>
+  </div>
+  <p class="visually-hidden">
+    Line chart of daily India VIX, {stats.firstYear} to {stats.lastYear}: the official index and a replica rebuilt from
+    option prices. The two lines overlap almost everywhere (correlation {stats.corr.toFixed(3)}). The highest close is
+    {V[peak].toFixed(1)}, in {day(rows[peak].d, { month: 'long', year: 'numeric' })}.
+  </p>
+</figure>
+
+<style>
+  .vix { display: grid; gap: .75rem; margin: 0; }
+  .vix svg { display: block; inline-size: 100%; block-size: auto; overflow: visible; font-family: inherit; touch-action: pan-y; }
+  .vix svg[data-ts-tall] { display: none; }
+  @media (max-width: 1024px) and (max-aspect-ratio: 4/5) {
+    .vix svg[data-ts-wide] { display: none; }
+    .vix svg[data-ts-tall] { display: block; }
+  }
+  .vix svg text { font-size: var(--font); fill: var(--muted); font-variant-numeric: tabular-nums; }
+  .vix svg .note { fill: var(--ink); font-weight: 560; }
+  .vix svg .panel-label { fill: var(--ink); }
+  .vix .grid { stroke: var(--line); stroke-width: 1; }
+  .vix .base { stroke: var(--ink); stroke-width: 1; opacity: .45; }
+  .vix .official { fill: none; stroke: var(--ink); stroke-opacity: .2; stroke-width: 6; stroke-linejoin: round; stroke-linecap: round; }
+  .vix .replica { fill: none; stroke: var(--green); stroke-width: 1.6; stroke-linejoin: round; }
+  .vix .gap { fill: none; stroke: var(--green); stroke-width: 1.2; }
+  .vix .cursor line { stroke: var(--ink); stroke-width: 1; }
+  .vix .cursor .dot-official { fill: var(--paper); stroke: var(--ink); stroke-width: 1.5; }
+  .vix .cursor .dot-replica { fill: var(--green); }
+  .vix figcaption { display: flex; flex-wrap: wrap; gap: .5rem 1.5rem; font-size: var(--step--1); }
+  .vix .key { display: inline-flex; align-items: center; gap: .5rem; }
+  .vix .swatch { display: inline-block; inline-size: 1.75rem; block-size: 6px; border-radius: 3px; }
+  .vix .swatch.replica { block-size: 2px; background: var(--green); }
+  .vix .swatch.official { background: rgb(21 23 26 / .2); }
+  .vix .probe { display: grid; grid-template-columns: auto minmax(8rem, 22rem) 1fr; align-items: center; gap: .25rem 1rem; font-size: var(--step--1); }
+  .vix .probe output { font-variant-numeric: tabular-nums; }
+  .vix input[type="range"] { inline-size: 100%; accent-color: var(--green); min-block-size: 44px; margin: 0; }
+  @media (max-width: 760px) {
+    .vix .probe { grid-template-columns: 1fr; }
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .vix .replica { stroke-dasharray: 1; stroke-dashoffset: 1; animation: vix-draw 1.8s cubic-bezier(.4, .1, .2, 1) .2s forwards; }
+    @keyframes vix-draw { to { stroke-dashoffset: 0; } }
+  }
+</style>
+
+<script>
+  for (const fig of document.querySelectorAll<HTMLElement>('[data-vix]')) {
+    const n = Number(fig.dataset.n);
+    const pts: [number, string, number, number][] = JSON.parse(fig.dataset.points || '[]');
+    const input = fig.querySelector<HTMLInputElement>('input[type=range]')!;
+    const out = fig.querySelector('output')!;
+    const fmt = new Intl.DateTimeFormat('en-GB', { day: 'numeric', month: 'short', year: 'numeric', timeZone: 'UTC' });
+    const views = [...fig.querySelectorAll<SVGSVGElement>('svg')].map((svg) => {
+      const num = (k: string) => Number(svg.dataset[k]);
+      return { svg, left: num('left'), right: num('right'), top: num('top'), main: num('main'), ymax: num('ymax') };
+    });
+
+    function show(k: number) {
+      const [i, d, r, v] = pts[k];
+      const gap = r - v;
+      out.textContent = `${fmt.format(new Date(d + 'T00:00:00Z'))}: replica ${r.toFixed(2)}, India VIX ${v.toFixed(2)}, gap ${gap >= 0 ? '+' : '−'}${Math.abs(gap).toFixed(2)}`;
+      for (const view of views) {
+        const x = String(view.left + (i / (n - 1)) * (view.right - view.left));
+        const y = (val: number) => String(view.top + view.main - (val / view.ymax) * view.main);
+        const cursor = view.svg.querySelector<SVGGElement>('.cursor')!;
+        cursor.setAttribute('visibility', 'visible');
+        const line = cursor.querySelector('line')!;
+        line.setAttribute('x1', x);
+        line.setAttribute('x2', x);
+        const o = cursor.querySelector('.dot-official')!;
+        o.setAttribute('cx', x);
+        o.setAttribute('cy', y(v));
+        const rp = cursor.querySelector('.dot-replica')!;
+        rp.setAttribute('cx', x);
+        rp.setAttribute('cy', y(r));
+      }
+    }
+
+    input.addEventListener('input', () => show(Number(input.value)));
+
+    for (const view of views) {
+      view.svg.addEventListener('pointermove', (event) => {
+        const ctm = view.svg.getScreenCTM();
+        if (!ctm) return;
+        const p = new DOMPoint(event.clientX, event.clientY).matrixTransform(ctm.inverse());
+        const target = ((p.x - view.left) / (view.right - view.left)) * (n - 1);
+        let lo = 0, hi = pts.length - 1;
+        while (hi - lo > 1) {
+          const mid = (lo + hi) >> 1;
+          if (pts[mid][0] < target) lo = mid;
+          else hi = mid;
+        }
+        const k = Math.abs(pts[lo][0] - target) < Math.abs(pts[hi][0] - target) ? lo : hi;
+        input.value = String(k);
+        show(k);
+      });
+    }
+  }
+</script>

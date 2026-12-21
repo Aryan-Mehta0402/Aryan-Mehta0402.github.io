@@ -1,0 +1,23 @@
+---
+// Direct links, name first. public/js/menu.js folds them into a "Menu" button
+// only when they no longer fit on one line.
+import { site, menu } from '../site.config';
+
+interface Props {
+  class?: string;
+}
+const { class: className } = Astro.props;
+const path = Astro.url.pathname;
+const current = (href: string) => (path === href || (href !== '/' && path.startsWith(href)) ? 'page' : undefined);
+---
+
+<nav class:list={['menu', className]} data-ts-menu aria-label="Main">
+  <a href="/" rel="home" aria-current={path === '/' ? 'page' : undefined}>{site.name}</a>
+  {
+    menu.map((item, i) => (
+      <a href={item.href} aria-current={current(item.href)} data-ts-keep={i === menu.length - 1 ? '' : undefined}>
+        {item.label}
+      </a>
+    ))
+  }
+</nav>
